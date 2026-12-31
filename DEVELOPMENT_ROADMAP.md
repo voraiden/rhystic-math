@@ -1,21 +1,22 @@
 # Development roadmap
 
-Candidates only; none is started. Each needs a derivation, independent verification and stated assumptions.
+Candidates only unless marked done. Each needs a derivation, independent verification and stated assumptions.
 
 ## Phase 1: audit the inherited mathematics
-Division by division, derive each result, verify it against an independent reference and record discrepancies. Start with Research Methodology, since later work depends on it.
+Done once by AI ([audit registry](docs/audit-registry.md)). Still needed: review by a person, starting with
+Research Methodology, and derivations written out rather than cited.
 
 ## Phase 2: extend
 
-| Division | Candidates |
+| Division | Remaining candidates |
 |---|---|
-| I Foundations | Bayesian inference, heavy tails, information theory |
-| II Mathematical Methods | Numerical methods: convergence, variance reduction, finite differences |
-| III Financial Econometrics | HAC errors, structural breaks |
-| IV Stochastic Systems | Ornstein-Uhlenbeck, jump diffusion |
-| V Asset Pricing | Trees, dividends, American options |
-| VI Portfolio Science | Constraints, risk parity, estimation-error sensitivity |
-| VII Risk Analytics | Historical and Monte Carlo shortfall, VaR backtests |
-| VIII Market Dynamics | Queue models, order-flow imbalance |
-| IX Computational Intelligence | Purged cross-validation, leakage tests |
-| X Research Methodology | Reality check, false discovery rate, pre-registration |
+| I Foundations | Bootstrap intervals, general maximum likelihood, heavy tails |
+| II Mathematical Methods | PSD repair, Cholesky simulation, integration, root finding, regularised least squares |
+| III Financial Econometrics | Rolling and EW estimators, Hurst, structural breaks, Kalman filter |
+| IV Stochastic Systems | Ornstein-Uhlenbeck, jump diffusion, Euler-Maruyama, Milstein |
+| V Asset Pricing | Asian options, volatility surface checks, control variates |
+| VI Portfolio Science | Hierarchical risk parity, Black-Litterman, cost-aware optimisation |
+| VII Risk Analytics | Filtered historical simulation, extreme value theory, stress and liquidity adjustment |
+| VIII Market Dynamics | Order-flow imbalance, execution cost decomposition |
+| IX Computational Intelligence | Calibration curves, feature stability, model uncertainty |
+| X Research Methodology | Block bootstrap tests, reality check, power analysis |

@@ -14,7 +14,7 @@
 
 To make quantitative finance mathematics inspectable: every method with its assumptions stated, its numbers reproducible and its limits named. Rhystic Math is part of the Rhystic initiative, established 2026. It is an educational research library, not a source of trading advice.
 
-**Where the project stands.** The implementations and most explanations come from an upstream MIT project. Rhystic has so far contributed architecture, documentation, branding, tooling and a first verification check, all produced with AI assistance. It has **no original mathematical research yet**. The [contribution records](docs/contributions.md) track this as it changes.
+**Where the project stands.** 152 implementations and most explanations come from an upstream MIT project. Rhystic has added 32 established methods, an audit that corrected inherited defects, metadata, AI safety checks and draft studies, all produced with AI assistance and **none reviewed by a person**. It has **no original mathematical research yet**. The [contribution records](docs/contributions.md) track this as it changes.
 
 ## Maintainer
 
@@ -51,6 +51,13 @@ This project is an ongoing learning initiative. Its purpose is not to promise fi
 - **A strategy check** (`rhystic-check`) that asks whether a return series survives significance, selection-bias and drawdown tests.
 - **AI interfaces** (MCP, local REST, local models, tool schemas), so a model can call the functions instead of estimating numbers.
 - **A [formula reference](docs/formula-reference.md)** of 50 results with notes in each division.
+- **[Metadata for every function](integrations/schemas/registry.json)**: formula, units, domain, assumptions, failure cases, references.
+
+| Status | What |
+|---|---|
+| Available | The library, `rhystic-check`, MCP, REST, the guarded local agent |
+| Experimental | [Research sessions](docs/ai-integration/research-sessions.md), [draft studies](research/README.md) |
+| Planned | Human review, original investigations, the [roadmap](DEVELOPMENT_ROADMAP.md) candidates |
 
 ## Installation
 
@@ -134,13 +141,30 @@ A passing test shows that code matches the values written in the test. It does n
 
 | Claim | Level |
 |---|---|
-| Inherited functions match their tests | Tested |
-| Black-Scholes call and put prices agree with direct numerical integration on 360 cases | [Independently verified](benchmarks/black-scholes-verification.md) (AI-run, not yet human-reviewed) |
-| Everything else | Not independently verified |
+| 184 functions agree with an independent method on the tested inputs, 56 of them after a correction | Independently verified on those inputs (AI-run); [audit registry](docs/audit-registry.md) |
+| Black-Scholes call and put prices agree with direct numerical integration on 360 cases | [Independently verified](benchmarks/black-scholes-verification.md) (AI-run) |
+| Any function, derivation or study | **Not** human-reviewed |
+
+<img alt="Selected functions that cross-check or build on one another" src="assets/brand/diagrams/function-relationships.svg" width="100%">
+
+## Research
+
+<img alt="Library, draft studies and model sessions, with review by a person before anything moves into the library" src="assets/brand/diagrams/research-lab.svg" width="100%">
+
+Four draft studies on synthetic data, each with its script, seed and limitations:
+
+| Study | One result |
+|---|---|
+| [Pricing convergence](research/studies/001-option-pricing-convergence/README.md) | Tree error shrinks at first order but oscillates |
+| [Sharpe significance](research/studies/002-sharpe-significance/README.md) | The best of 100 skill-free strategies passed PSR 99.8% of the time |
+| [Portfolio robustness](research/studies/003-portfolio-robustness/README.md) | With 30 observations of 20 assets, sample minimum variance was worse than equal weight |
+| [Volatility estimation](research/studies/004-volatility-estimation/README.md) | Range estimators are efficient but biased low |
+
+<img alt="Portfolio volatility and weight stability by estimation window for four allocation rules, synthetic data" src="research/studies/003-portfolio-robustness/robustness.png" width="100%">
 
 ## Roadmap
 
-First audit the inherited mathematics division by division, then build new work on what survives. Details are in the [development roadmap](DEVELOPMENT_ROADMAP.md) and [open questions](research/open-questions.md).
+The audit is done once by AI and needs human review. See the [development roadmap](DEVELOPMENT_ROADMAP.md) and [open questions](research/open-questions.md).
 
 ## Contribution records
 
@@ -148,7 +172,7 @@ First audit the inherited mathematics division by division, then build new work 
 
 ## Documentation
 
-[Documentation index](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Brand guidelines](BRAND_GUIDELINES.md) · [Research](research/README.md) · [Publications](publications/README.md)
+[Documentation index](docs/README.md) · [Audit registry](docs/audit-registry.md) · [Learning guide](docs/learning-guide.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Brand guidelines](BRAND_GUIDELINES.md) · [Research](research/README.md) · [Publications](publications/README.md)
 
 ## License and attribution
 

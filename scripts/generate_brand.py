@@ -164,7 +164,7 @@ def main(font_dir):
         x, y = 68 + (i % 5) * 214, 306 + (i // 5) * 66
         arch += rect(x, y, 204, 56, GRAPHITE, DEEP, 4) + mono.text(numeral, x + 102, y + 21, 13, ORBITAL, 0, "middle")
         arch += body.text(title, x + 102, y + 43, 14, PLATINUM, 0, "middle")
-    arch += arrow(600, 450, 600, 488) + box(300, 490, 600, 76, "Implementations", "rhystic_math/_inherited (upstream, MIT)", True)
+    arch += arrow(600, 450, 600, 488) + box(300, 490, 600, 76, "Implementations", "_inherited (upstream, audited) · native (Rhystic)", True)
     svg("diagrams/architecture.svg", 1200, 600, arch, "Rhystic Math architecture")
 
     pipe = header("METHOD", "Research pipeline")
@@ -181,7 +181,7 @@ def main(font_dir):
 
     mcp = header("INTEGRATION", "Model Context Protocol")
     mcp += box(48, 170, 260, 110, "AI client", "asks in plain words") + box(470, 170, 260, 110, "rhystic-mcp", "182 tools · stdio", True)
-    mcp += box(892, 170, 260, 110, "rhystic_math", "tested functions")
+    mcp += box(892, 170, 260, 110, "rhystic_math", "library functions")
     mcp += arrow(308, 205, 470, 205) + arrow(470, 248, 308, 248) + arrow(730, 205, 892, 205) + arrow(892, 248, 730, 248)
     mcp += mono.text("tools/call", 389, 193, 13, SILVER, 0, "middle") + mono.text("result", 389, 270, 13, SILVER, 0, "middle")
     mcp += mono.text("arguments", 811, 193, 13, SILVER, 0, "middle") + mono.text("value", 811, 270, 13, SILVER, 0, "middle")
@@ -197,6 +197,30 @@ def main(font_dir):
     ai += arrow(600, 356, 600, 400) + box(300, 402, 600, 80, "rhystic_math", "one implementation per function")
     ai += mono.text("runs offline · loopback only by default · no API key required", 600, 526, 15, SILVER, 0, "middle")
     svg("diagrams/ai-integration.svg", 1200, 560, ai, "AI integration architecture")
+
+    lab = header("RESEARCH", "Where a claim can live")
+    lab += box(48, 140, 300, 84, "Library", "audited, reference checks") + box(450, 140, 300, 84, "Draft studies", "seeded, synthetic data")
+    lab += box(852, 140, 300, 84, "Model sessions", "bounded, unverified")
+    lab += arrow(348, 182, 450, 182) + mono.text("tested by", 399, 170, 12, SILVER, 0, "middle")
+    lab += box(450, 300, 300, 84, "Review by a person", "not yet done for any item", True)
+    lab += arrow(600, 224, 600, 300) + line(1002, 224, 1002, 342, ORBITAL) + arrow(1002, 342, 750, 342)
+    lab += line(450, 342, 198, 342, ORBITAL) + arrow(198, 342, 198, 224)
+    lab += mono.text("nothing moves into the library without review", 600, 430, 15, SILVER, 0, "middle")
+    svg("diagrams/research-lab.svg", 1200, 460, lab, "Library, studies and model sessions")
+
+    rel = header("RELATIONSHIPS", "Functions that check one another")
+    for y, label, chain in ((150, "PRICING", ("black_scholes_call", "binomial_option_price", "monte_carlo_option_price")),
+                            (270, "SIGNIFICANCE", ("sharpe_t_stat", "probabilistic_sharpe_ratio", "deflated_sharpe_ratio")),
+                            (390, "ALLOCATION", ("ledoit_wolf_covariance", "min_variance_weights", "risk_contributions"))):
+        rel += mono.text(label, 48, y - 14, 13, ORBITAL, 0.24)
+        for i, name in enumerate(chain):
+            x = 48 + i * 392
+            rel += rect(x, y, 320, 56, GRAPHITE, DEEP, 4) + mono.text(name, x + 160, y + 35, 15, PLATINUM, 0, "middle")
+            if i < 2:
+                rel += arrow(x + 320, y + 28, x + 392, y + 28)
+    rel += mono.text("same model, other numerics  ·  stricter hurdle at each step  ·  estimate, allocate, inspect",
+                     600, 492, 15, SILVER, 0, "middle")
+    svg("diagrams/function-relationships.svg", 1200, 520, rel, "How selected functions relate")
 
     cover = (orbits(620, 560, 300) + emblem(620, 540, 420) + wordmark(620, 150, 62, "middle")
              + mono.text("RESEARCH PUBLICATION TEMPLATE", 96, 1000, 20, ORBITAL, 0.24)
