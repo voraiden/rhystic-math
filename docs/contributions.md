@@ -1,7 +1,23 @@
 # Contribution records
 
-One row per original Rhystic contribution, using the [template](templates/contribution-record.md) for anything substantial.
+## Inherited mathematical implementations
+All 152 public functions, their original tests and the formula explanations, from the upstream project. See [ATTRIBUTION.md](../ATTRIBUTION.md).
 
-| ID | Date | Contribution | Type | AI assistance | Verification |
-|---|---|---|---|---|---|
-| C000 | 2026-12-31 | M000: branding, documentation, templates, metadata, CI, publication check | Infrastructure | Produced by Claude under maintainer direction | Test suite and publication check |
+## New Rhystic implementations
+No new mathematical functions.
+
+| ID | Date | Contribution | AI assistance | Verification |
+|---|---|---|---|---|
+| C000 | 2026-12-31 | Project setup: documentation, templates, CI, publication check | Produced by Claude | Tests |
+| C001 | 2026-12-31 | Identity, ten-division architecture, `rhystic_math` interface, compatibility aliases, graphics | Produced by Claude; emblem and specification from the maintainer | Tests, visual inspection |
+| C002 | 2026-12-31 | Selection-bias and volatility-drag examples | Produced by Claude | Tests |
+| C003 | 2026-12-31 | Black-Scholes price verification | Produced by Claude | Numerical integration |
+
+## The maintainer's mathematical investigations
+None recorded yet. An entry here needs work the maintainer did and can explain, using the [template](templates/contribution-record.md).
+
+## Independently verified results
+[Black-Scholes call and put prices](../benchmarks/black-scholes-verification.md) (AI-run, not human-reviewed).
+
+## Open research questions
+[research/open-questions.md](../research/open-questions.md)

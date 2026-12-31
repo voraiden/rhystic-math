@@ -1,12 +1,11 @@
 # Documentation
 
-- [Mathematical and research standards](math-standards.md)
-- [Visual identity](branding.md)
-- [Contribution records](contributions.md)
-- [M000 setup report](reports/M000-setup-report.md)
+**Start:** [Installation](installation.md) · [Getting started](tutorials/getting-started.md) · [MCP and AI](mcp.md)
 
-## Templates
-- [Research paper](templates/research-paper.md)
-- [Mathematical derivation](templates/derivation.md)
-- [Experiment report](templates/experiment-report.md)
-- [Original contribution record](templates/contribution-record.md)
+**Reference:** [Research divisions](divisions/README.md) · [Formula reference](formula-reference.md)
+
+**Standards:** [Mathematical standards](math-standards.md) · [Verification levels](verification.md) · [Contribution records](contributions.md)
+
+**Templates:** [Paper](templates/research-paper.md) · [Derivation](templates/derivation.md) · [Experiment](templates/experiment-report.md) · [Contribution](templates/contribution-record.md)
+
+**Reports:** [M000](reports/M000-setup-report.md) · [M000.1](reports/M000.1-report.md)

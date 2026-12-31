@@ -1,32 +1,35 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "quant-trading-math"
-version = "1.2.0"
+name = "rhystic-math"
+version = "1.3.0"
 description = "Rhystic Math: an open-source quantitative finance research library."
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "scipy>=1.10"]
 authors = [{name = "51bodila"}]
 maintainers = [{name = "Aiden Yeung"}]
-keywords = ["quant", "trading", "finance", "math", "black-scholes", "kelly", "sharpe", "backtesting", "mcp", "claude", "cursor"]
+keywords = ["quantitative-finance", "mathematics", "statistics", "derivatives", "risk", "portfolio", "econometrics", "research", "mcp"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
 
 [project.scripts]
-qtmath-mcp = "qtmath.mcp_server:main"
-qtmath-check = "qtmath.check:main"
+rhystic-mcp = "rhystic_math.mcp_server:main"
+rhystic-check = "rhystic_math.check:main"
+qtmath-mcp = "rhystic_math.mcp_server:main"
+qtmath-check = "rhystic_math.check:main"
 
 [project.urls]
 Homepage = "https://github.com/voraiden/rhystic-math"
 Upstream = "https://github.com/51bodila/quant-trading-math"
 
 [tool.setuptools]
-packages = ["qtmath"]
+packages = ["rhystic_math", "rhystic_math._inherited", "qtmath"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

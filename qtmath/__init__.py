@@ -1,17 +1,5 @@
-"""qtmath: the math behind quant trading bots.
+"""Compatibility package. New code should use ``import rhystic_math as rm``."""
 
-10 levels, 50 formulas, each one a small tested function you can drop into any
-trading system. Only numpy and scipy are needed.
-
-    import qtmath as qm
-    qm.kelly_fraction(p=0.55, b=1.0)        # 0.10
-    qm.black_scholes_call(S=100, K=100, r=0.05, sigma=0.2, T=1)   # 10.45
-    qm.sharpe_t_stat(0.2, 36)               # 1.2
-
-Every level is also available as a submodule:
-probability, statistics, linear_algebra, optimization, time_series,
-stochastic, derivatives, risk, microstructure, research.
-"""
 
 from . import level01_probability as probability
 from . import level02_statistics as statistics
@@ -45,4 +33,4 @@ from .level09_microstructure import spread_bps, book_imbalance, sqrt_impact, imp
 kelly_fraction = kelly_bet_fraction
 """Alias of :func:`kelly_bet_fraction`: f* = (b*p - q) / b."""
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"

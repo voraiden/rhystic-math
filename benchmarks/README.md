@@ -1,3 +1,7 @@
-# Benchmarks and experiments
+# Benchmarks and verification
 
-Performance measurements and experiment reports, from the [template](../docs/templates/experiment-report.md). Each must name the commit, environment and command. None yet.
+| Report | Script | Status |
+|---|---|---|
+| [Black-Scholes prices](black-scholes-verification.md) | `verify_black_scholes.py` | Independently verified (AI-run) |
+
+New reports use the [template](../docs/templates/experiment-report.md).

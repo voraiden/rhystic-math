@@ -1,34 +1,21 @@
 # Contributing to Rhystic Math
 
-Corrections, tests, derivations and clearly scoped functions are welcome.
+Verification of existing functions, corrections, derivations and clearly scoped additions are welcome.
 
-## Setup
+## Workflow
+1. Set up as in [installation](docs/installation.md).
+2. Put new functions in the relevant division module, with a docstring stating formula, units, assumptions and source, and add the name to `__all__`.
+3. Add tests with expected values from an independent source.
+4. Run `python scripts/generate_docs.py`, `pytest -q` and `python scripts/publication_check.py`.
+5. Add a row to [contribution records](docs/contributions.md) and an entry in [CHANGELOG.md](CHANGELOG.md).
 
-Follow the Development section of the [README](README.md).
+## Standards
+[Mathematical standards](docs/math-standards.md), [verification levels](docs/verification.md) and [brand guidelines](BRAND_GUIDELINES.md).
 
-## Before opening a pull request
-
-1. `pytest -q` passes.
-2. `python scripts/publication_check.py` passes.
-3. The change follows the [mathematical standards](docs/math-standards.md).
-4. A new contribution has an entry in [docs/contributions.md](docs/contributions.md).
-5. `CHANGELOG.md` is updated.
-
-## Honesty rules
-
-- Say where code and mathematics come from. Cite sources.
-- Disclose AI assistance: which tool, and which parts.
-- Report results that were actually run, including failures and null results.
-- No performance promises and no trading advice.
+## Honesty
+Cite sources, disclose AI assistance, report failures and null results, and make no performance promises.
 
 ## Never commit
-
-Credentials, private or licensed datasets, personal financial information or private notes. Keep local data in `local_data/` or `private/`, which Git ignores.
-
-## Scope and compatibility
-
-Do not rename or remove public `qtmath` functions without a deprecation note. Keep runtime dependencies to NumPy and SciPy unless there is a strong reason.
-
-## Licensing
+Credentials, private or licensed data, personal financial information or private notes. Use `local_data/` or `private/`, which Git ignores.
 
 Contributions are accepted under the [MIT License](LICENSE).

@@ -1,19 +1,23 @@
 # Instructions for AI agents
 
-## Project
-Rhystic Math, a quantitative finance research library. Python package `qtmath`, derived from an upstream MIT project (see `ATTRIBUTION.md`).
+Read `RESUME.md` first and update it before stopping.
+
+## Layout
+- `rhystic_math/<division>.py`: public interface. New implementations go here.
+- `rhystic_math/_inherited/`: upstream code. Change only to fix a verified defect, and record it.
+- `qtmath/`: aliases only. Never add logic.
+- `docs/divisions/`, `data/`: notes and formula data.
 
 ## Commands
-- Install: `pip install -e ".[dev]"`
-- Test: `pytest -q`
-- Publication check: `python scripts/publication_check.py` (add `--history` before publishing)
+- `pip install -e ".[dev]"`
+- `pytest -q`
+- `python scripts/generate_docs.py` after changing functions, docstrings or formula data
+- `python scripts/publication_check.py --history` before publishing
 
 ## Rules
-- Read `RESUME.md` first and update it before stopping.
 - Work only inside this repository.
-- Never fabricate results, test output, citations or credentials.
-- Never present inherited or AI-generated work as independently authored human work; log it in `docs/contributions.md`.
-- Keep `LICENSE`, the Git history and attribution intact.
-- Keep `qtmath` backward compatible.
-- Follow `docs/math-standards.md` for any mathematical change.
-- Do not delete or recreate the repository, rewrite published history or enable paid services without the maintainer's approval.
+- Never fabricate results, citations or credentials.
+- Log every contribution and its AI assistance in `docs/contributions.md`.
+- Keep `LICENSE`, history and attribution intact.
+- Follow `BRAND_GUIDELINES.md` and `docs/math-standards.md`.
+- No repository deletion, history rewrite or paid service without the maintainer's approval.

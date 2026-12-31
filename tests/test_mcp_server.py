@@ -33,7 +33,7 @@ def call(i, name, **arguments):
 def test_handshake_and_tool_list():
     out = _session(INIT, READY, {"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     info = out[1]["result"]
-    assert info["serverInfo"]["name"] == "quant-trading-math"
+    assert info["serverInfo"]["name"] == "rhystic-math"
     assert "tools" in info["capabilities"]
     tools = out[2]["result"]["tools"]
     names = {t["name"] for t in tools}
