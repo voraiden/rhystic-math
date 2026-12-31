@@ -32,7 +32,8 @@ Windows 11, Git 2.56.1, Python 3.12.10, GitHub CLI 2.108.0 (installed during set
 The repository is currently a fork. No command-line or REST method for detaching it was found. GitHub offers it in the web interface: repository **Settings**, **General**, **Danger Zone**, **Leave fork network**. See [GitHub's documentation](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/detaching-a-fork). It is irreversible and left to the maintainer. Deleting and recreating the repository is not needed and was not done.
 
 ## Open items
-- [ ] Push to GitHub and confirm CI passes
-- [ ] Set repository description, topics and homepage
+- [x] Push to GitHub
+- [ ] Confirm CI passes
+- [x] Set repository description and topics, clear the upstream homepage link, enable Issues
 - [ ] Maintainer: leave the fork network
 - [ ] Maintainer: upload `assets/brand/social-preview.png` as the social preview (Settings, General)
