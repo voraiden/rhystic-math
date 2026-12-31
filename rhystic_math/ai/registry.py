@@ -6,23 +6,18 @@ A field is null when the source does not document it. Nothing is filled in by gu
 from __future__ import annotations
 
 import inspect
-import re
 
-from .. import DIVISIONS
-from ._verification import TESTED
+from .. import DIVISIONS, metadata
+from ..metadata.parameters import lookup
+from ._verification import TESTED, VERIFIED
 from .core import tools
 
-INDEPENDENTLY_VERIFIED = {
-    "black_scholes_call": "benchmarks/black-scholes-verification.md",
-    "black_scholes_put": "benchmarks/black-scholes-verification.md",
-}
-CONVENTIONS = "Rates, returns and volatilities are decimals (0.2 = 20%); time is in years unless the description says otherwise."
 
-
-def _sentences(doc: str, pattern: str) -> list[str] | None:
-    flat = " ".join(line for line in doc.splitlines() if not line.lstrip().startswith(">>>"))
-    found = [s.strip() for s in re.split(r"(?<=[.!?])\s+", flat) if re.search(pattern, s, re.I)]
-    return found or None
+def status_of(name: str) -> str:
+    """Audit status, derived from evidence: a reference check, a correction, or neither."""
+    if name in VERIFIED:
+        return "corrected" if name in metadata.CORRECTIONS else "verified_against_reference"
+    return "under_review"
 
 
 def record(name: str) -> dict:
@@ -35,25 +30,34 @@ def record(name: str) -> dict:
     returns = signature.return_annotation
     slug = division.__name__.split(".")[-1].replace("_", "-")
     page = f"docs/divisions/{DIVISIONS.index(division) + 1:02d}-{slug}.md"
-    status = ("independently_verified" if name in INDEPENDENTLY_VERIFIED else "tested" if name in TESTED else "unverified")
+    meta = metadata.get(name)
+    parameters = []
+    for p in signature.parameters.values():
+        meaning, unit = lookup(name, p.name) or (props.get(p.name, {}).get("description"), None)
+        parameters.append({
+            "name": p.name,
+            "schema": {k: v for k, v in props.get(p.name, {}).items() if k != "description"} or None,
+            "required": p.default is p.empty, "description": meaning, "unit": unit})
+    native = ".native." in fn.__module__
     return {
         "name": name,
         "division": division.TITLE,
         "signature": f"{name}{signature}",
+        "latex": meta["latex"],
         "definition": doc or None,
-        "parameters": [
-            {"name": p.name, "schema": {k: v for k, v in props.get(p.name, {}).items() if k != "description"} or None,
-             "required": p.default is p.empty, "description": props.get(p.name, {}).get("description")}
-            for p in signature.parameters.values()
-        ],
-        "units": CONVENTIONS,
-        "valid_ranges": _sentences(doc, r"must be|between|[<>]=?\s*\d|non-?negative|positive"),
-        "assumptions": _sentences(doc, r"assum|i\.i\.d|independent|normal|stationar"),
+        "parameters": parameters,
+        "output_unit": meta["output_unit"],
         "returns": None if returns is signature.empty else str(returns),
-        "limitations": _sentences(doc, r"limit|only|not valid|cannot|approximat|ignores"),
-        "references": [page, "https://github.com/51bodila/quant-trading-math"],
+        "domain": meta["domain"],
+        "assumptions": meta["assumptions"],
+        "failure_cases": meta["failure_cases"],
+        "complexity": meta["complexity"],
+        "references": meta["references"],
+        "documentation": page,
         "examples": [line.strip() for line in doc.splitlines() if line.strip().startswith(">>>")] or None,
-        "verification": {"status": status, "evidence": INDEPENDENTLY_VERIFIED.get(name)},
+        "provenance": "rhystic (AI-assisted)" if native else "inherited from 51bodila/quant-trading-math",
+        "verification": {"status": status_of(name), "method": VERIFIED.get(name), "tested": name in TESTED,
+                         "correction": meta["corrections"], "reviewed_by_person": False},
         "callable_from_json": entry is not None,
     }
 

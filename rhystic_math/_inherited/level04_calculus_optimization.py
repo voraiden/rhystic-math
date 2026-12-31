@@ -164,6 +164,13 @@ def equality_constrained_quadratic(Q, c, A, b):
         raise ValueError("shape mismatch")
     if not np.allclose(Q, Q.T):
         raise ValueError("Q must be symmetric")
+    _, singular, vt = np.linalg.svd(A)
+    rank = int(np.sum(singular > 1e-10 * singular.max(initial=0.0)))
+    if rank < m:
+        raise ValueError("constraints are redundant or inconsistent (A lacks full row rank)")
+    Z = vt[rank:].T  # directions that keep A x = b
+    if Z.size and np.linalg.eigvalsh(Z.T @ Q @ Z).min() <= 0:
+        raise ValueError("Q is not positive definite on the feasible directions: there is no unique minimum")
     K = np.block([[Q, A.T], [A, np.zeros((m, m))]])
     rhs = np.concatenate([c, b])
     try:

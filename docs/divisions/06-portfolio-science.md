@@ -15,6 +15,8 @@ Module: `rhystic_math.portfolio_science`
 |---|---|
 | `annualize_sharpe` | SR_year = SR_period * sqrt(periods per year). |
 | `constant_correlation_target` | Target F: same variances as S, every pair has the average correlation. |
+| `diversification_ratio` | Weighted average volatility divided by portfolio volatility (Choueifaty). Long-only. |
+| `effective_number_of_assets` | Inverse Herfindahl index of gross weights: 1 / sum(s_i^2), s_i = \|w_i\| / sum\|w\|. |
 | `kelly_bet_fraction` | Kelly for a bet: f* = (b*p - q) / b with q = 1 - p, b = net odds. |
 | `kelly_continuous` | Kelly leverage for a continuous asset: f* = (mu - rf) / sigma^2. |
 | `ledoit_wolf_covariance` | Ledoit-Wolf shrunk covariance (toward scaled identity) and its delta. |
@@ -24,6 +26,8 @@ Module: `rhystic_math.portfolio_science`
 | `min_variance_weights` | Fully-invested minimum variance weights: Sigma^-1 1 / (1' Sigma^-1 1). |
 | `portfolio_variance` | Portfolio variance w' Sigma w. |
 | `portfolio_volatility` | Portfolio volatility sqrt(w' Sigma w). |
+| `risk_contributions` | Each asset's share of portfolio variance, w_i (Cov w)_i / (w' Cov w). Shares sum to 1. |
+| `risk_parity_weights` | Long-only, fully invested weights with equal risk contributions. |
 | `round_trip_return` | Compound a sequence of simple returns and return the total return. |
 | `scaled_identity_target` | Target F = mean variance * identity (the Ledoit-Wolf 2004 target). |
 | `sharpe_ratio` | Sharpe ratio = mean(R - rf) / std(R) (sample std, per period). |

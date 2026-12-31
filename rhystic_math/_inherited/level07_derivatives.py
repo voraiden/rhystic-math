@@ -31,11 +31,11 @@ __all__ = [
 
 def _check(S, K, T, sigma):
     S, K, T, sigma = (np.asarray(x, dtype=float) for x in (S, K, T, sigma))
-    if np.any(S <= 0) or np.any(K <= 0):
+    if not (np.all(S > 0) and np.all(K > 0) and np.all(np.isfinite(S)) and np.all(np.isfinite(K))):
         raise ValueError("S and K must be positive")
-    if np.any(T <= 0):
+    if not (np.all(T > 0) and np.all(np.isfinite(T))):
         raise ValueError("T must be positive")
-    if np.any(sigma <= 0):
+    if not (np.all(sigma > 0) and np.all(np.isfinite(sigma))):
         raise ValueError("sigma must be positive")
     return S, K, T, sigma
 
@@ -51,6 +51,8 @@ def d1_d2(S, K, r, sigma, T, q=0.0):
     """
     S, K, T, sigma = _check(S, K, T, sigma)
     r = np.asarray(r, dtype=float) - np.asarray(q, dtype=float)
+    if not np.all(np.isfinite(r)):
+        raise ValueError("r and q must be finite")
     d1 = (np.log(S / K) + (r + 0.5 * sigma**2) * T) / (sigma * np.sqrt(T))
     return d1, d1 - sigma * np.sqrt(T)
 
@@ -82,7 +84,7 @@ def black_scholes_put(S, K, r, sigma, T, q=0.0):
     return float(out) if np.ndim(out) == 0 else out
 
 
-def put_from_call(call, S, K, r, T):
+def put_from_call(call, S, K, r, T, q=0.0):
     """Put price from put-call parity, P = C - S + K exp(-rT).
 
     >>> round(float(put_from_call(10.45, 100, 100, 0.05, 1)), 2)
@@ -90,11 +92,11 @@ def put_from_call(call, S, K, r, T):
     """
     if np.any(np.asarray(call) < 0):
         raise ValueError("call price cannot be negative")
-    out = np.asarray(call, float) - S + K * np.exp(-np.asarray(r) * T)
+    out = np.asarray(call, float) - S * np.exp(-np.asarray(q, float) * T) + K * np.exp(-np.asarray(r) * T)
     return float(out) if np.ndim(out) == 0 else out
 
 
-def call_from_put(put, S, K, r, T):
+def call_from_put(put, S, K, r, T, q=0.0):
     """Call price from put-call parity, C = P + S - K exp(-rT).
 
     >>> round(float(call_from_put(5.57, 100, 100, 0.05, 1)), 2)
@@ -102,11 +104,11 @@ def call_from_put(put, S, K, r, T):
     """
     if np.any(np.asarray(put) < 0):
         raise ValueError("put price cannot be negative")
-    out = np.asarray(put, float) + S - K * np.exp(-np.asarray(r) * T)
+    out = np.asarray(put, float) + S * np.exp(-np.asarray(q, float) * T) - K * np.exp(-np.asarray(r) * T)
     return float(out) if np.ndim(out) == 0 else out
 
 
-def parity_gap(call, put, S, K, r, T):
+def parity_gap(call, put, S, K, r, T, q=0.0):
     """Arbitrage gap (C - P) - (S - K exp(-rT)). Zero means no arbitrage.
 
     Positive: calls rich vs puts (sell call, buy put, buy stock, borrow).
@@ -116,7 +118,7 @@ def parity_gap(call, put, S, K, r, T):
     0.0
     """
     out = (np.asarray(call, float) - np.asarray(put, float)) - (
-        S - K * np.exp(-np.asarray(r) * T)
+        S * np.exp(-np.asarray(q, float) * T) - K * np.exp(-np.asarray(r) * T)
     )
     return float(out) if np.ndim(out) == 0 else out
 
@@ -228,7 +230,13 @@ def implied_vol(price, S, K, r, T, kind: str = "call", lo: float = 1e-6, hi: flo
         hi *= 2.0
     if g(lo) > 0 or g(hi) < 0:
         raise ValueError("no implied vol in [lo, hi]")
-    return float(brentq(g, lo, hi, xtol=1e-12))
+    root = float(brentq(g, lo, hi, xtol=1e-12))
+    # If vega is so small that rounding in the price moves sigma by more than 1e-4,
+    # the price does not determine a volatility.
+    resolution = 16 * np.finfo(float).eps * max(S, K)
+    if resolution > 1e-4 * vega(S, K, r, root, T, q):
+        raise ValueError("implied volatility is not identifiable: the price has no measurable time value")
+    return root
 
 
 def gamma_pnl(gamma_, S, realized_vol, implied_vol_, dt):

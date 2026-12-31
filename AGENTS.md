@@ -3,7 +3,8 @@
 Read `RESUME.md` first and update it before stopping.
 
 ## Layout
-- `rhystic_math/<division>.py`: public interface. New implementations go here.
+- `rhystic_math/<division>.py`: public interface.
+- `rhystic_math/native/`: new Rhystic implementations. `rhystic_math/metadata/`: one registry entry per function.
 - `rhystic_math/_inherited/`: upstream code. Change only to fix a verified defect, and record it.
 - `qtmath/`: aliases only. Never add logic.
 - `rhystic_math/ai/`: integration layer. No math here; it must keep calling the division functions.

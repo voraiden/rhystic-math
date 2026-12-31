@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rhystic-math"
-version = "1.3.0"
+version = "1.4.0"
 description = "Rhystic Math: an open-source quantitative finance research library."
 readme = "README.md"
 license = "MIT"
@@ -16,7 +16,7 @@ maintainers = [{name = "Aiden Yeung"}]
 keywords = ["quantitative-finance", "mathematics", "statistics", "derivatives", "risk", "portfolio", "econometrics", "research", "mcp"]
 
 [project.optional-dependencies]
-dev = ["pytest>=7"]
+dev = ["pytest>=7", "statsmodels>=0.14", "scikit-learn>=1.3"]
 
 [project.scripts]
 rhystic-mcp = "rhystic_math.mcp_server:main"
@@ -30,7 +30,7 @@ Homepage = "https://github.com/voraiden/rhystic-math"
 Upstream = "https://github.com/51bodila/quant-trading-math"
 
 [tool.setuptools]
-packages = ["rhystic_math", "rhystic_math._inherited", "rhystic_math.ai", "qtmath"]
+packages = ["rhystic_math", "rhystic_math._inherited", "rhystic_math.ai", "rhystic_math.native", "rhystic_math.metadata", "qtmath"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

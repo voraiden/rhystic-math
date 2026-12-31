@@ -54,6 +54,15 @@ def _as_vector(v, name: str = "vector") -> np.ndarray:
     return a
 
 
+def _require_psd(s: np.ndarray) -> None:
+    """Raise unless s is symmetric with no eigenvalue below rounding noise."""
+    if not np.allclose(s, s.T, rtol=1e-8, atol=1e-12 * np.abs(s).max(initial=0.0)):
+        raise ValueError("matrix must be symmetric")
+    lam = np.linalg.eigvalsh(s)
+    if lam.min() < -1e-8 * np.abs(lam).max():
+        raise ValueError("matrix is not positive semi-definite")
+
+
 # ---------------------------------------------------------------- 3.1
 def covariance_matrix(returns, ddof: int = 1) -> np.ndarray:
     """Sample covariance matrix of asset returns.
@@ -93,6 +102,9 @@ def covariance_from_vols_corr(vols, corr) -> np.ndarray:
         raise ValueError("volatilities must be non-negative")
     if np.any(np.abs(c) > 1 + 1e-12) or not np.allclose(c, c.T):
         raise ValueError("corr must be symmetric with entries in [-1, 1]")
+    if not np.allclose(np.diag(c), 1.0):
+        raise ValueError("corr must have ones on the diagonal")
+    _require_psd(c)
     return c * np.outer(v, v)
 
 
@@ -109,7 +121,9 @@ def is_positive_semidefinite(sigma, tol: float = 1e-10) -> bool:
     s = _as_matrix(sigma, "sigma")
     if not np.allclose(s, s.T, atol=1e-10):
         return False
-    return bool(np.linalg.eigvalsh(s).min() >= -tol)
+    lam = np.linalg.eigvalsh(s)
+    # tolerance relative to the matrix's own scale
+    return bool(lam.min() >= -tol * np.abs(lam).max())
 
 
 # ---------------------------------------------------------------- 3.2
@@ -123,6 +137,7 @@ def portfolio_variance(weights, sigma) -> float:
     s = _as_matrix(sigma, "sigma")
     if s.shape[0] != w.size:
         raise ValueError("weights and sigma size mismatch")
+    _require_psd(s)
     var = float(w @ s @ w)
     if var < -1e-12:
         raise ValueError("sigma is not positive semi-definite")
@@ -178,6 +193,7 @@ def pca_explained_variance(sigma) -> np.ndarray:
     [0.75, 0.25]
     """
     lam, _ = eigen_decomposition(sigma)
+    _require_psd(_as_matrix(sigma, "sigma"))
     lam = np.clip(lam, 0.0, None)
     total = lam.sum()
     if total <= 0:
@@ -216,7 +232,9 @@ def condition_number(sigma) -> float:
     >>> round(condition_number([[1, 0.99], [0.99, 1]]), 1)
     199.0
     """
-    lam = np.linalg.eigvalsh(_as_matrix(sigma, "sigma"))
+    s = _as_matrix(sigma, "sigma")
+    _require_psd(s)
+    lam = np.linalg.eigvalsh(s)
     lo, hi = lam.min(), lam.max()
     if hi <= 0:
         raise ValueError("matrix must have a positive eigenvalue")

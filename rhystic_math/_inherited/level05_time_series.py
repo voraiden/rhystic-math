@@ -119,7 +119,7 @@ def autocorrelation(x, lag: int = 1) -> float:
         raise ValueError("lag must be smaller than the series length")
     d = a - a.mean()
     den = float(np.dot(d, d))
-    if den == 0.0:
+    if np.ptp(a) == 0:
         raise ValueError("series has zero variance")
     if lag == 0:
         return 1.0
@@ -139,8 +139,18 @@ def acf(x, nlags: int = 10) -> np.ndarray:
 
 
 # ---------------------------------------------------------------- 5.3
-# MacKinnon asymptotic critical values, regression with constant, no trend.
-_ADF_CRIT = {"1%": -3.43, "5%": -2.86, "10%": -2.57}
+# MacKinnon (2010) response surface, one series with a constant:
+# crit(T) = b0 + b1/T + b2/T^2 + b3/T^3.
+_ADF_CRIT = {
+    "1%": (-3.43035, -6.5393, -16.786, -79.433),
+    "5%": (-2.86154, -2.8903, -4.234, -40.040),
+    "10%": (-2.56677, -1.5384, -2.809, 0.0),
+}
+
+
+def _adf_crit(n_obs: int) -> Dict[str, float]:
+    T = float(n_obs)
+    return {k: b[0] + b[1] / T + b[2] / T ** 2 + b[3] / T ** 3 for k, b in _ADF_CRIT.items()}
 
 
 def adf_statistic(y, lags: int = 0) -> float:
@@ -187,7 +197,8 @@ def adf_test(y, lags: int = 0) -> Dict[str, object]:
     True
     """
     s = adf_statistic(y, lags)
-    return {"stat": s, "crit": dict(_ADF_CRIT), "stationary_5pct": bool(s < _ADF_CRIT["5%"])}
+    crit = _adf_crit(_arr(y, "y", 10).size - 1 - lags)
+    return {"stat": s, "crit": crit, "stationary_5pct": bool(s < crit["5%"])}
 
 
 # ---------------------------------------------------------------- 5.4
@@ -202,7 +213,7 @@ def hedge_ratio(log_a, log_b) -> Tuple[float, float]:
     if a.size != b.size:
         raise ValueError("series must have equal length")
     vb = float(np.var(b))
-    if vb == 0:
+    if np.ptp(b) == 0:
         raise ValueError("log_b has zero variance")
     beta = float(np.cov(a, b, bias=True)[0, 1] / vb)
     return beta, float(a.mean() - beta * b.mean())
@@ -284,7 +295,7 @@ def mean_reversion_speed(s) -> float:
     a = _arr(s, "s", 5)
     ds = np.diff(a)
     lag = a[:-1]
-    if np.var(lag) == 0:
+    if np.ptp(lag) == 0:
         raise ValueError("series is constant")
     lam = float(np.cov(ds, lag, bias=True)[0, 1] / np.var(lag))
     return lam
@@ -326,7 +337,7 @@ def half_life_from_series(s) -> float:
 
 
 def _check_garch(omega: float, alpha: float, beta: float) -> None:
-    if omega <= 0 or alpha < 0 or beta < 0:
+    if not (omega > 0 and alpha >= 0 and beta >= 0):
         raise ValueError("need omega > 0, alpha >= 0, beta >= 0")
 
 
@@ -387,6 +398,8 @@ def garch_forecast(omega: float, alpha: float, beta: float,
     """
     if horizon < 1:
         raise ValueError("horizon must be >= 1")
+    if not var_now >= 0:
+        raise ValueError("var_now cannot be negative")
     V = garch_long_run_variance(omega, alpha, beta)
     h = np.arange(horizon)
     return V + (alpha + beta) ** h * (var_now - V)

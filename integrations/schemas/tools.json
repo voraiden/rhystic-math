@@ -7,11 +7,11 @@
    "type": "object",
    "properties": {
     "x": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "observed series [any consistent unit]"
     },
     "nlags": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "highest autocorrelation lag [periods]",
      "default": 10
     }
    },
@@ -28,11 +28,11 @@
    "type": "object",
    "properties": {
     "y": {
-     "description": "series (levels, not returns)."
+     "description": "series (levels, not returns). target series [any consistent unit]"
     },
     "lags": {
      "type": "integer",
-     "description": "number of lagged differences to include.",
+     "description": "number of lagged differences to include. Returns: t-statistic of gamma. More negative means stronger evidence of stationarity. number of lags [count]",
      "default": 0
     }
    },
@@ -49,11 +49,11 @@
    "type": "object",
    "properties": {
     "y": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "target series [any consistent unit]"
     },
     "lags": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "number of lags [count]",
      "default": 0
     }
    },
@@ -71,19 +71,19 @@
    "properties": {
     "realized_return": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "realised asset return over the period [decimal]"
     },
     "beta_i": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "asset beta to the market [dimensionless]"
     },
     "rf": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "risk-free rate, same period as the returns [decimal per period]"
     },
     "market_return": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "market return over the period [decimal]"
     }
    },
    "required": [
@@ -91,6 +91,26 @@
     "beta_i",
     "rf",
     "market_return"
+   ]
+  }
+ },
+ {
+  "name": "amihud_illiquidity",
+  "title": "VIII. Market Dynamics: amihud_illiquidity",
+  "description": "[Market Dynamics] Amihud (2002): mean |return| / traded value. Units: 1 / currency; higher is less liquid.\n\n>>> round(amihud_illiquidity([0.01, -0.02], [1e6, 1e6]) * 1e8, 4)\n1.5",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "description": "series of per-period returns, decimals [decimal]"
+    },
+    "dollar_volume": {
+     "description": "traded value per period [currency]"
+    }
+   },
+   "required": [
+    "returns",
+    "dollar_volume"
    ]
   }
  },
@@ -103,11 +123,11 @@
    "properties": {
     "sr_period": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "per-period Sharpe ratio [dimensionless]"
     },
     "periods_per_year": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "observations per year [count]",
      "default": 252
     }
    },
@@ -124,11 +144,11 @@
    "type": "object",
    "properties": {
     "sigma_daily": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "per-period volatility [decimal per period]"
     },
     "periods": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "number of observation periods [count]",
      "default": 252
     }
    },
@@ -145,22 +165,22 @@
    "type": "object",
    "properties": {
     "mid": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "mid price [currency]"
     },
     "inventory": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "signed inventory held [units]"
     },
     "gamma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "risk aversion coefficient [1 / currency]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "mid-price volatility, absolute not percentage [currency per square-root time]"
     },
     "time_left": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time remaining to the horizon, T - t [same time unit as sigma]"
     },
     "k": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "decay of fill intensity with quote distance [1 / currency]"
     }
    },
    "required": [
@@ -181,11 +201,11 @@
    "type": "object",
    "properties": {
     "x": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "observed series [any consistent unit]"
     },
     "lag": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "lag [periods]",
      "default": 1
     }
    },
@@ -203,15 +223,15 @@
    "properties": {
     "prior": {
      "type": "number",
-     "description": "P(A), e.g. share of sick people or probability of a regime change."
+     "description": "P(A), e.g. share of sick people or probability of a regime change. prior probability P(A) [probability in [0, 1]]"
     },
     "p_pos_given_a": {
      "type": "number",
-     "description": "P(positive | A), the hit rate."
+     "description": "P(positive | A), the hit rate. true positive rate [probability in [0, 1]]"
     },
     "p_pos_given_not_a": {
      "type": "number",
-     "description": "P(positive | not A), the false alarm rate."
+     "description": "P(positive | not A), the false alarm rate. Returns: P(A | positive). false positive rate [probability in [0, 1]]"
     }
    },
    "required": [
@@ -230,21 +250,37 @@
    "properties": {
     "p_b_given_a": {
      "type": "number",
-     "description": "likelihood P(B | A), in [0, 1]."
+     "description": "likelihood P(B | A), in [0, 1]. likelihood P(B given A) [probability in [0, 1]]"
     },
     "p_a": {
      "type": "number",
-     "description": "prior P(A), in [0, 1]."
+     "description": "prior P(A), in [0, 1]. prior P(A) [probability in [0, 1]]"
     },
     "p_b": {
      "type": "number",
-     "description": "evidence P(B), in (0, 1]."
+     "description": "evidence P(B), in (0, 1]. Returns: Posterior P(A | B). evidence P(B) [probability in (0, 1]]"
     }
    },
    "required": [
     "p_b_given_a",
     "p_a",
     "p_b"
+   ]
+  }
+ },
+ {
+  "name": "benjamini_hochberg",
+  "title": "X. Research Methodology: benjamini_hochberg",
+  "description": "[Research Methodology] Benjamini-Hochberg adjusted p-values: controls the false discovery rate.\n\nValid for independent or positively dependent tests.\n\n>>> [round(x, 3) for x in benjamini_hochberg([0.01, 0.04, 0.03])]\n[0.03, 0.04, 0.04]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "p_values": {
+     "description": "raw p-values [probability in [0, 1]]"
+    }
+   },
+   "required": [
+    "p_values"
    ]
   }
  },
@@ -264,7 +300,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "asset return series [decimal per period]"
     },
     "market_returns": {
      "anyOf": [
@@ -275,12 +311,101 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "market return series [decimal per period]"
     }
    },
    "required": [
     "asset_returns",
     "market_returns"
+   ]
+  }
+ },
+ {
+  "name": "beta_binomial_posterior",
+  "title": "I. Foundations: beta_binomial_posterior",
+  "description": "[Foundations] Posterior of a success probability: Beta(a + successes, b + failures).\n\nAssumes independent trials with one fixed probability. Returns the posterior\nparameters, mean and an equal-tailed credible interval. The default prior is uniform.\n\n>>> round(beta_binomial_posterior(7, 10)[\"mean\"], 4)\n0.6667",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "successes": {
+     "type": "integer",
+     "description": "number of successful trials [count]"
+    },
+    "trials": {
+     "type": "integer",
+     "description": "number of Bernoulli trials [count]"
+    },
+    "prior_a": {
+     "type": "number",
+     "description": "Beta prior shape a [dimensionless]",
+     "default": 1.0
+    },
+    "prior_b": {
+     "type": "number",
+     "description": "Beta prior shape b [dimensionless]",
+     "default": 1.0
+    },
+    "confidence": {
+     "type": "number",
+     "description": "confidence level [fraction in (0, 1)]",
+     "default": 0.95
+    }
+   },
+   "required": [
+    "successes",
+    "trials"
+   ]
+  }
+ },
+ {
+  "name": "binomial_option_price",
+  "title": "V. Asset Pricing: binomial_option_price",
+  "description": "[Asset Pricing] Cox-Ross-Rubinstein binomial tree price, European or American.\n\nu = exp(sigma sqrt(dt)), d = 1/u, p = (exp((r-q) dt) - d) / (u - d).\nThe European value converges to Black-Scholes with error of order 1/steps,\noscillating with the parity of steps.\n\n>>> round(binomial_option_price(100, 100, 0.05, 0.2, 1, 2000), 2)\n10.45",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "S": {
+     "description": "spot price [currency]"
+    },
+    "K": {
+     "description": "strike price [currency]"
+    },
+    "r": {
+     "description": "continuously compounded risk-free rate [decimal per year]"
+    },
+    "sigma": {
+     "description": "volatility [decimal per square-root year]"
+    },
+    "T": {
+     "description": "time to expiry [years]"
+    },
+    "steps": {
+     "type": "integer",
+     "description": "number of tree steps [count]",
+     "default": 500
+    },
+    "kind": {
+     "type": "string",
+     "description": "'call' or 'put' [text]",
+     "default": "call"
+    },
+    "american": {
+     "type": "boolean",
+     "description": "allow early exercise [true or false]",
+     "default": false
+    },
+    "q": {
+     "type": "number",
+     "description": "continuous dividend yield [decimal per year]",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "S",
+    "K",
+    "r",
+    "sigma",
+    "T"
    ]
   }
  },
@@ -292,22 +417,22 @@
    "type": "object",
    "properties": {
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "K": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "strike price [currency]"
     },
     "r": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "continuously compounded risk-free rate [decimal per year]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "volatility [decimal per square-root year]"
     },
     "T": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time to expiry [years]"
     },
     "q": {
-     "description": "A number, or a list of numbers for many values at once.",
+     "description": "continuous dividend yield [decimal per year]",
      "default": 0.0
     }
    },
@@ -328,22 +453,22 @@
    "type": "object",
    "properties": {
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "K": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "strike price [currency]"
     },
     "r": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "continuously compounded risk-free rate [decimal per year]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "volatility [decimal per square-root year]"
     },
     "T": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time to expiry [years]"
     },
     "q": {
-     "description": "A number, or a list of numbers for many values at once.",
+     "description": "continuous dividend yield [decimal per year]",
      "default": 0.0
     }
    },
@@ -365,11 +490,11 @@
    "properties": {
     "alpha": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "significance level [probability in [0, 1]]"
     },
     "n_tests": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "number of hypotheses tested [count]"
     }
    },
    "required": [
@@ -386,10 +511,10 @@
    "type": "object",
    "properties": {
     "bid_size": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "size at best bid [units]"
     },
     "ask_size": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "size at best ask [units]"
     }
    },
    "required": [
@@ -406,19 +531,39 @@
    "type": "object",
    "properties": {
     "sigma_implied": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "implied volatility [decimal per square-root year]"
     },
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "dt": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time step [years]"
     }
    },
    "required": [
     "sigma_implied",
     "S",
     "dt"
+   ]
+  }
+ },
+ {
+  "name": "brier_score",
+  "title": "IX. Computational Intelligence: brier_score",
+  "description": "[Computational Intelligence] Mean squared error of probability forecasts for 0/1 outcomes; 0 is perfect.\n\n>>> brier_score([1.0, 0.0], [1, 0])\n0.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "probabilities": {
+     "description": "forecast probabilities [probability in [0, 1]]"
+    },
+    "outcomes": {
+     "description": "realised outcomes [0 or 1]"
+    }
+   },
+   "required": [
+    "probabilities",
+    "outcomes"
    ]
   }
  },
@@ -431,16 +576,16 @@
    "properties": {
     "n_steps": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "number of time steps [count]"
     },
     "t": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "time horizon [years or steps]",
      "default": 1.0
     },
     "n_paths": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "number of simulated paths [count]",
      "default": 1
     },
     "seed": {
@@ -452,7 +597,7 @@
        "type": "null"
       }
      ],
-     "description": "See the formula in the tool description.",
+     "description": "random generator seed [integer]",
      "default": null
     }
    },
@@ -469,19 +614,23 @@
    "type": "object",
    "properties": {
     "put": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "put price [currency]"
     },
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "K": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "strike price [currency]"
     },
     "r": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "continuously compounded risk-free rate [decimal per year]"
     },
     "T": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time to expiry [years]"
+    },
+    "q": {
+     "description": "continuous dividend yield [decimal per year]",
+     "default": 0.0
     }
    },
    "required": [
@@ -502,15 +651,15 @@
    "properties": {
     "beta_i": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "asset beta to the market [dimensionless]"
     },
     "rf": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "risk-free rate, same period as the returns [decimal per period]"
     },
     "market_return": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "market return over the period [decimal]"
     }
    },
    "required": [
@@ -529,16 +678,16 @@
    "properties": {
     "returns": {
      "type": "array",
-     "description": "periodic strategy returns as decimals (0.01 = 1%), at least 10 values."
+     "description": "periodic strategy returns as decimals (0.01 = 1%), at least 10 values. series of per-period returns, decimals [decimal]"
     },
     "periods_per_year": {
      "type": "number",
-     "description": "252 daily, 52 weekly, 12 monthly.",
+     "description": "252 daily, 52 weekly, 12 monthly. observations per year [count]",
      "default": 252
     },
     "n_trials": {
      "type": "integer",
-     "description": "how many strategy variants/parameters you tried before picking this one.",
+     "description": "how many strategy variants/parameters you tried before picking this one. number of strategies or configurations tried [count]",
      "default": 1
     },
     "trials_sharpe_std": {
@@ -550,22 +699,38 @@
        "type": "null"
       }
      ],
-     "description": "std of the ANNUALIZED Sharpe across your trials. Default: the standard error of this series' Sharpe, 1/sqrt(n_obs - 1) per period, which is the spread of Sharpes from pure noise strategies of the same length.",
+     "description": "std of the ANNUALIZED Sharpe across your trials. Default: the standard error of this series' Sharpe, 1/sqrt(n_obs - 1) per period, which is the spread of Sharpes from pure noise strategies of the same length. standard deviation of per-period Sharpe across trials [dimensionless]",
      "default": null
     },
     "risk_free": {
      "type": "number",
-     "description": "annual risk-free rate (decimal), subtracted from returns.",
+     "description": "annual risk-free rate (decimal), subtracted from returns. risk-free rate per period [decimal per period]",
      "default": 0.0
     },
     "confidence": {
      "type": "number",
-     "description": "confidence for VaR/ES and for the minimum track record length. Returns a dict with n_obs, ann_return, ann_vol, sharpe, sharpe_t, sharpe_p, psr, dsr (None if n_trials == 1), min_track_record, max_drawdown, longest_drawdown_periods, var/es (historical and parametric, fractions of capital), skew, kurtosis (raw), kelly_full, kelly_half, verdict and reasons. A statistical check only, never proof.",
+     "description": "confidence for VaR/ES and for the minimum track record length. Returns a dict with n_obs, ann_return, ann_vol, sharpe, sharpe_t, sharpe_p, psr, dsr (None if n_trials == 1), min_track_record, max_drawdown, longest_drawdown_periods, var/es (historical and parametric, fractions of capital), skew, kurtosis (raw), kelly_full, kelly_half, verdict and reasons. A statistical check only, never proof. confidence level [fraction in (0, 1)]",
      "default": 0.95
     }
    },
    "required": [
     "returns"
+   ]
+  }
+ },
+ {
+  "name": "christoffersen_test",
+  "title": "VII. Risk Analytics: christoffersen_test",
+  "description": "[Risk Analytics] Christoffersen independence test: do VaR exceptions cluster? (LR, chi-squared 1.)\n\nArgs:\n    hits: 0/1 series, 1 where the loss exceeded VaR.\n\n>>> christoffersen_test([0] * 45 + [1] * 5 + [0] * 50)[\"p_value\"] < 0.001\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "hits": {
+     "description": "0/1 series, 1 where the loss exceeded VaR. VaR exception indicator [0 or 1]"
+    }
+   },
+   "required": [
+    "hits"
    ]
   }
  },
@@ -577,10 +742,10 @@
    "type": "object",
    "properties": {
     "y_true": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "true labels [0 or 1]"
     },
     "y_pred": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "predicted values or labels [same units as y (0 or 1 for classification)]"
     }
    },
    "required": [
@@ -597,14 +762,14 @@
    "type": "object",
    "properties": {
     "log_a": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "log price of asset A [log currency]"
     },
     "log_b": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "log price of asset B [log currency]"
     },
     "lags": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "number of lags [count]",
      "default": 0
     }
    },
@@ -622,11 +787,32 @@
    "type": "object",
    "properties": {
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "covariance matrix [squared return units]"
     }
    },
    "required": [
     "sigma"
+   ]
+  }
+ },
+ {
+  "name": "conditional_entropy",
+  "title": "I. Foundations: conditional_entropy",
+  "description": "[Foundations] H(Y | X) for a joint table with X along rows and Y along columns.\n\n>>> conditional_entropy([[0.5, 0.0], [0.0, 0.5]])\n0.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "joint": {
+     "description": "joint probability table [probabilities summing to 1]"
+    },
+    "base": {
+     "type": "number",
+     "description": "logarithm base [dimensionless]",
+     "default": 2.0
+    }
+   },
+   "required": [
+    "joint"
    ]
   }
  },
@@ -638,7 +824,7 @@
    "type": "object",
    "properties": {
     "sample": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "sample covariance matrix [squared return units]"
     }
    },
    "required": [
@@ -662,7 +848,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "observed series [any consistent unit]"
     },
     "y": {
      "anyOf": [
@@ -673,7 +859,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "target series [any consistent unit]"
     }
    },
    "required": [
@@ -691,7 +877,7 @@
    "properties": {
     "n": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "count [count]"
     }
    },
    "required": [
@@ -707,10 +893,10 @@
    "type": "object",
    "properties": {
     "vols": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "asset volatilities [decimal per period]"
     },
     "corr": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "correlation matrix [dimensionless]"
     }
    },
    "required": [
@@ -727,11 +913,11 @@
    "type": "object",
    "properties": {
     "returns": {
-     "description": "array of shape (T, N): T observations of N assets."
+     "description": "array of shape (T, N): T observations of N assets. series of per-period returns, decimals [decimal]"
     },
     "ddof": {
      "type": "integer",
-     "description": "1 for the unbiased estimator (default), 0 for the plain mean.",
+     "description": "1 for the unbiased estimator (default), 0 for the plain mean. delta degrees of freedom [0 or 1]",
      "default": 1
     }
    },
@@ -748,22 +934,22 @@
    "type": "object",
    "properties": {
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "K": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "strike price [currency]"
     },
     "r": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "continuously compounded risk-free rate [decimal per year]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "volatility [decimal per square-root year]"
     },
     "T": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time to expiry [years]"
     },
     "q": {
-     "description": "A number, or a list of numbers for many values at once.",
+     "description": "continuous dividend yield [decimal per year]",
      "default": 0.0
     }
    },
@@ -784,11 +970,11 @@
    "type": "object",
    "properties": {
     "sigma_annual": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "annualised volatility [decimal per square-root year]"
     },
     "periods": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "number of observation periods [count]",
      "default": 252
     }
    },
@@ -806,28 +992,28 @@
    "properties": {
     "sr": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "observed per-period Sharpe ratio, not annualised [dimensionless]"
     },
     "n_trials": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "number of strategies or configurations tried [count]"
     },
     "sr_std": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "standard deviation of per-period Sharpe across trials [dimensionless]"
     },
     "n_obs": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "number of observations [count]"
     },
     "skew": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "skewness [dimensionless]",
      "default": 0.0
     },
     "kurtosis": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "raw kurtosis, 3 for a normal [dimensionless]",
      "default": 3.0
     }
    },
@@ -847,27 +1033,27 @@
    "type": "object",
    "properties": {
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "K": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "strike price [currency]"
     },
     "r": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "continuously compounded risk-free rate [decimal per year]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "volatility [decimal per square-root year]"
     },
     "T": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time to expiry [years]"
     },
     "kind": {
      "type": "string",
-     "description": "See the formula in the tool description.",
+     "description": "'call' or 'put' [text]",
      "default": "call"
     },
     "q": {
-     "description": "A number, or a list of numbers for many values at once.",
+     "description": "continuous dividend yield [decimal per year]",
      "default": 0.0
     }
    },
@@ -881,6 +1067,73 @@
   }
  },
  {
+  "name": "digital_option_price",
+  "title": "V. Asset Pricing: digital_option_price",
+  "description": "[Asset Pricing] Cash-or-nothing European option: payout * exp(-rT) N(±d2).\n\n>>> round(digital_option_price(100, 100, 0.05, 0.2, 1), 4)\n0.5323",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "S": {
+     "description": "spot price [currency]"
+    },
+    "K": {
+     "description": "strike price [currency]"
+    },
+    "r": {
+     "description": "continuously compounded risk-free rate [decimal per year]"
+    },
+    "sigma": {
+     "description": "volatility [decimal per square-root year]"
+    },
+    "T": {
+     "description": "time to expiry [years]"
+    },
+    "kind": {
+     "type": "string",
+     "description": "'call' or 'put' [text]",
+     "default": "call"
+    },
+    "q": {
+     "type": "number",
+     "description": "continuous dividend yield [decimal per year]",
+     "default": 0.0
+    },
+    "payout": {
+     "type": "number",
+     "description": "cash paid if the option finishes in the money [currency]",
+     "default": 1.0
+    }
+   },
+   "required": [
+    "S",
+    "K",
+    "r",
+    "sigma",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "diversification_ratio",
+  "title": "VI. Portfolio Science: diversification_ratio",
+  "description": "[Portfolio Science] Weighted average volatility divided by portfolio volatility (Choueifaty). Long-only.\n\n>>> round(diversification_ratio([0.5, 0.5], [[0.04, 0], [0, 0.04]]), 4)\n1.4142",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "weights": {
+     "description": "portfolio weights [fraction of capital]"
+    },
+    "cov": {
+     "description": "covariance matrix [N by N matrix, squared return units per period]"
+    }
+   },
+   "required": [
+    "weights",
+    "cov"
+   ]
+  }
+ },
+ {
   "name": "doubling_strategy_ruin_probability",
   "title": "IV. Stochastic Systems: doubling_strategy_ruin_probability",
   "description": "[Stochastic Systems] Probability that a double-after-loss strategy hits a bankroll it cannot\ncover: losing streaks of length k where first_bet * (2^k - 1) > bankroll.\nEach round ends with a win (+first_bet) or a wipe-out; in a fair game the\nexpected profit stays 0 (martingale), the rare wipe-out cancels the small wins.\n\nReturns the chance that one round ends in wipe-out.\n\n>>> round(doubling_strategy_ruin_probability(1023, 1.0, 0.5), 6)\n0.000977",
@@ -889,21 +1142,37 @@
    "properties": {
     "bankroll": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "starting capital [currency]"
     },
     "first_bet": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "initial stake [currency]",
      "default": 1.0
     },
     "p": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "probability of success [probability in [0, 1]]",
      "default": 0.5
     }
    },
    "required": [
     "bankroll"
+   ]
+  }
+ },
+ {
+  "name": "effective_number_of_assets",
+  "title": "VI. Portfolio Science: effective_number_of_assets",
+  "description": "[Portfolio Science] Inverse Herfindahl index of gross weights: 1 / sum(s_i^2), s_i = |w_i| / sum|w|.\n\n>>> effective_number_of_assets([0.25, 0.25, 0.25, 0.25])\n4.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "weights": {
+     "description": "portfolio weights [fraction of capital]"
+    }
+   },
+   "required": [
+    "weights"
    ]
   }
  },
@@ -915,7 +1184,7 @@
    "type": "object",
    "properties": {
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "covariance matrix [squared return units]"
     }
    },
    "required": [
@@ -931,16 +1200,16 @@
    "type": "object",
    "properties": {
     "Q": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "quadratic term matrix [objective units per squared unit of x]"
     },
     "c": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "linear term vector [objective units per unit of x]"
     },
     "A": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "constraint matrix [constraint units per unit of x]"
     },
     "b": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "constraint right-hand side [units of Ax]"
     }
    },
    "required": [
@@ -959,7 +1228,7 @@
    "type": "object",
    "properties": {
     "P": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "row-stochastic transition matrix [probability in [0, 1]]"
     }
    },
    "required": [
@@ -976,11 +1245,11 @@
    "properties": {
     "n_tests": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "number of hypotheses tested [count]"
     },
     "alpha": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "significance level [probability in [0, 1]]",
      "default": 0.05
     }
    },
@@ -998,7 +1267,7 @@
    "properties": {
     "n": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "count [count]"
     }
    },
    "required": [
@@ -1015,11 +1284,11 @@
    "properties": {
     "n_trials": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "number of strategies or configurations tried [count]"
     },
     "sr_std": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "standard deviation of per-period Sharpe across trials [dimensionless]"
     }
    },
    "required": [
@@ -1037,11 +1306,11 @@
    "properties": {
     "weights": {
      "type": "array",
-     "description": "List of numbers (nested lists for a matrix)."
+     "description": "number or weight of each position [multiplier]"
     },
     "expected_pnls": {
      "type": "array",
-     "description": "List of numbers (nested lists for a matrix)."
+     "description": "expected P&L per position [currency]"
     }
    },
    "required": [
@@ -1059,7 +1328,7 @@
    "properties": {
     "means": {
      "type": "array",
-     "description": "List of numbers (nested lists for a matrix)."
+     "description": "expected value of each term [unit of X]"
     }
    },
    "required": [
@@ -1076,7 +1345,7 @@
    "properties": {
     "p": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "probability of success [probability in [0, 1]]"
     }
    },
    "required": [
@@ -1093,15 +1362,15 @@
    "properties": {
     "tp": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "true positives [count]"
     },
     "fp": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "false positives [count]"
     },
     "fn": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "false negatives [count]"
     }
    },
    "required": [
@@ -1120,31 +1389,31 @@
    "properties": {
     "alpha_i": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "asset's abnormal return [decimal per period]"
     },
     "b": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "market factor loading [dimensionless]"
     },
     "s": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "size factor loading [dimensionless]"
     },
     "h": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "value factor loading [dimensionless]"
     },
     "mkt": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "market excess factor return or loading [decimal or dimensionless]"
     },
     "smb": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "size factor return or loading [decimal or dimensionless]"
     },
     "hml": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "value factor return or loading [decimal or dimensionless]"
     }
    },
    "required": [
@@ -1166,21 +1435,21 @@
    "type": "object",
    "properties": {
     "returns": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "series of per-period returns, decimals [decimal]"
     },
     "n_states": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "number of hidden states [count]",
      "default": 2
     },
     "n_iter": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "number of EM iterations [count]",
      "default": 100
     },
     "seed": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "random generator seed [integer]",
      "default": 0
     }
    },
@@ -1198,15 +1467,15 @@
    "properties": {
     "start": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "starting capital in bet units [count]"
     },
     "target": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "goal capital in bet units [count]"
     },
     "p": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "probability of success [probability in [0, 1]]"
     }
    },
    "required": [
@@ -1225,11 +1494,11 @@
    "properties": {
     "start": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "starting capital in bet units [count]"
     },
     "target": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "goal capital in bet units [count]"
     }
    },
    "required": [
@@ -1246,22 +1515,22 @@
    "type": "object",
    "properties": {
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "K": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "strike price [currency]"
     },
     "r": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "continuously compounded risk-free rate [decimal per year]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "volatility [decimal per square-root year]"
     },
     "T": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time to expiry [years]"
     },
     "q": {
-     "description": "A number, or a list of numbers for many values at once.",
+     "description": "continuous dividend yield [decimal per year]",
      "default": 0.0
     }
    },
@@ -1282,19 +1551,19 @@
    "type": "object",
    "properties": {
     "gamma_": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "option gamma [delta per unit of spot]"
     },
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "realized_vol": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "realised volatility [decimal per square-root year]"
     },
     "implied_vol_": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "implied volatility [decimal per square-root year]"
     },
     "dt": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time step [years]"
     }
    },
    "required": [
@@ -1315,23 +1584,23 @@
    "properties": {
     "omega": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "GARCH constant [variance units]"
     },
     "alpha": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "ARCH coefficient, weight on the last squared shock [dimensionless]"
     },
     "beta": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "GARCH coefficient, weight on the last variance [dimensionless]"
     },
     "var_now": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "current conditional variance [squared decimal return]"
     },
     "horizon": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "forecast horizon [periods]"
     }
    },
    "required": [
@@ -1352,15 +1621,15 @@
    "properties": {
     "omega": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "GARCH constant [variance units]"
     },
     "alpha": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "ARCH coefficient, weight on the last squared shock [dimensionless]"
     },
     "beta": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "GARCH coefficient, weight on the last variance [dimensionless]"
     }
    },
    "required": [
@@ -1378,10 +1647,10 @@
    "type": "object",
    "properties": {
     "params": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "(omega, alpha, beta) [variance units, dimensionless, dimensionless]"
     },
     "returns": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "series of per-period returns, decimals [decimal]"
     }
    },
    "required": [
@@ -1399,23 +1668,23 @@
    "properties": {
     "omega": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "GARCH constant [variance units]"
     },
     "alpha": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "ARCH coefficient, weight on the last squared shock [dimensionless]"
     },
     "beta": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "GARCH coefficient, weight on the last variance [dimensionless]"
     },
     "eps_prev": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "previous innovation [decimal return]"
     },
     "var_prev": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "previous conditional variance [squared decimal return]"
     }
    },
    "required": [
@@ -1435,19 +1704,19 @@
    "type": "object",
    "properties": {
     "returns": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "series of per-period returns, decimals [decimal]"
     },
     "omega": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "GARCH constant [variance units]"
     },
     "alpha": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "ARCH coefficient, weight on the last squared shock [dimensionless]"
     },
     "beta": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "GARCH coefficient, weight on the last variance [dimensionless]"
     },
     "init_var": {
      "anyOf": [
@@ -1458,7 +1727,7 @@
        "type": "null"
       }
      ],
-     "description": "See the formula in the tool description.",
+     "description": "initial conditional variance [squared decimal return]",
      "default": null
     }
    },
@@ -1471,6 +1740,39 @@
   }
  },
  {
+  "name": "garman_klass_volatility",
+  "title": "VIII. Market Dynamics: garman_klass_volatility",
+  "description": "[Market Dynamics] Garman-Klass (1980): 0.5 ln(H/L)^2 - (2 ln 2 - 1) ln(C/O)^2, averaged over bars.\n\n>>> round(garman_klass_volatility([100], [101], [99], [100], 252), 4)\n0.2245",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "open_": {
+     "description": "bar open [currency]"
+    },
+    "high": {
+     "description": "bar high [currency]"
+    },
+    "low": {
+     "description": "bar low [currency]"
+    },
+    "close": {
+     "description": "bar close [currency]"
+    },
+    "periods_per_year": {
+     "type": "number",
+     "description": "observations per year [count]",
+     "default": 252
+    }
+   },
+   "required": [
+    "open_",
+    "high",
+    "low",
+    "close"
+   ]
+  }
+ },
+ {
   "name": "gbm_expected_price",
   "title": "IV. Stochastic Systems: gbm_expected_price",
   "description": "[Stochastic Systems] E[S_t] = S0 * exp(mu t).\n\n>>> round(gbm_expected_price(100, 0.1, 1.0), 4)\n110.5171",
@@ -1479,15 +1781,15 @@
    "properties": {
     "s0": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "initial price or state [currency or state units]"
     },
     "mu": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "drift or expected return [decimal per year]"
     },
     "t": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "time horizon [years or steps]"
     }
    },
    "required": [
@@ -1506,11 +1808,11 @@
    "properties": {
     "mu": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "drift or expected return [decimal per year]"
     },
     "sigma": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "volatility [decimal per square-root year]"
     }
    },
    "required": [
@@ -1535,19 +1837,19 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "initial price or state [currency or state units]"
     },
     "mu": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "drift or expected return [decimal per year]"
     },
     "sigma": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "volatility [decimal per square-root year]"
     },
     "t": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "time horizon [years or steps]"
     },
     "w_t": {
      "anyOf": [
@@ -1558,7 +1860,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "Brownian motion value W_t [square-root time]"
     }
    },
    "required": [
@@ -1579,11 +1881,11 @@
    "properties": {
     "lr": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "learning rate [parameter units squared per objective unit]"
     },
     "curvature": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "second derivative of the quadratic objective [objective units per parameter squared]"
     }
    },
    "required": [
@@ -1601,11 +1903,11 @@
    "properties": {
     "k": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "count or index [count]"
     },
     "p": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "probability of success [probability in [0, 1]]"
     }
    },
    "required": [
@@ -1623,7 +1925,7 @@
    "properties": {
     "lam": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "mean reversion speed, negative when reverting [per bar]"
     }
    },
    "required": [
@@ -1639,7 +1941,7 @@
    "type": "object",
    "properties": {
     "s": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spread series [any consistent unit]"
     }
    },
    "required": [
@@ -1655,10 +1957,10 @@
    "type": "object",
    "properties": {
     "bid": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "best bid [currency]"
     },
     "ask": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "best ask [currency]"
     }
    },
    "required": [
@@ -1675,15 +1977,57 @@
    "type": "object",
    "properties": {
     "log_a": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "log price of asset A [log currency]"
     },
     "log_b": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "log price of asset B [log currency]"
     }
    },
    "required": [
     "log_a",
     "log_b"
+   ]
+  }
+ },
+ {
+  "name": "historical_expected_shortfall",
+  "title": "VII. Risk Analytics: historical_expected_shortfall",
+  "description": "[Risk Analytics] Average loss over exactly the worst (1 - confidence) fraction of observations.\n\nThe boundary observation gets fractional weight (Acerbi-Tasche), which keeps\nthe estimator coherent for any sample size.\n\n>>> round(historical_expected_shortfall([-0.05, -0.02] + [0.01] * 18, 0.95), 4)\n0.05",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "description": "series of per-period returns, decimals [decimal]"
+    },
+    "confidence": {
+     "type": "number",
+     "description": "confidence level [fraction in (0, 1)]",
+     "default": 0.95
+    }
+   },
+   "required": [
+    "returns"
+   ]
+  }
+ },
+ {
+  "name": "historical_var",
+  "title": "VII. Risk Analytics: historical_var",
+  "description": "[Risk Analytics] Historical value at risk: minus the empirical (1 - confidence) quantile (linear interpolation).\n\nRefuses samples with less than one expected observation in the tail.\n\n>>> round(historical_var([-0.05, -0.02] + [0.01] * 18, 0.95), 4)\n0.0215",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "description": "series of per-period returns, decimals [decimal]"
+    },
+    "confidence": {
+     "type": "number",
+     "description": "confidence level [fraction in (0, 1)]",
+     "default": 0.95
+    }
+   },
+   "required": [
+    "returns"
    ]
   }
  },
@@ -1695,19 +2039,19 @@
    "type": "object",
    "properties": {
     "returns": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "series of per-period returns, decimals [decimal]"
     },
     "P": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "row-stochastic transition matrix [probability in [0, 1]]"
     },
     "means": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "state mean returns [decimal per period]"
     },
     "stds": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "state standard deviations [decimal per period]"
     },
     "init": {
-     "description": "A number, or a list of numbers for many values at once.",
+     "description": "initial state probabilities [probabilities summing to 1]",
      "default": null
     }
    },
@@ -1720,6 +2064,22 @@
   }
  },
  {
+  "name": "holm_adjust",
+  "title": "X. Research Methodology: holm_adjust",
+  "description": "[Research Methodology] Holm step-down adjusted p-values: controls the family-wise error under any dependence.\n\n>>> [round(x, 3) for x in holm_adjust([0.01, 0.04, 0.03])]\n[0.03, 0.06, 0.06]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "p_values": {
+     "description": "raw p-values [probability in [0, 1]]"
+    }
+   },
+   "required": [
+    "p_values"
+   ]
+  }
+ },
+ {
   "name": "implementation_shortfall",
   "title": "VIII. Market Dynamics: implementation_shortfall",
   "description": "[Market Dynamics] Shortfall = paper P&L - real P&L, as a cost in currency (positive = you lost).\n\nside is \"buy\" or \"sell\". Paper trade: the whole order at decision_price.\nReal trade: the fills. Unfilled quantity (if total_quantity is larger than\nthe filled amount) is charged against final_price (opportunity cost).\n\n>>> round(implementation_shortfall(\"buy\", 100, [100.1, 100.3], [50, 50]), 6)\n20.0",
@@ -1728,17 +2088,17 @@
    "properties": {
     "side": {
      "type": "string",
-     "description": "See the formula in the tool description."
+     "description": "trade direction, 'buy' or 'sell' (or +1 / -1) [text]"
     },
     "decision_price": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "price when the trade was decided [currency]"
     },
     "fill_prices": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "price of each fill [currency]"
     },
     "fill_quantities": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "size of each fill [units]"
     },
     "total_quantity": {
      "anyOf": [
@@ -1749,7 +2109,7 @@
        "type": "null"
       }
      ],
-     "description": "See the formula in the tool description.",
+     "description": "intended order size [units]",
      "default": null
     },
     "final_price": {
@@ -1761,7 +2121,7 @@
        "type": "null"
       }
      ],
-     "description": "See the formula in the tool description.",
+     "description": "price at the end of the evaluation window [currency]",
      "default": null
     }
    },
@@ -1781,38 +2141,38 @@
    "type": "object",
    "properties": {
     "price": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "observed option price [currency]"
     },
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "K": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "strike price [currency]"
     },
     "r": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "continuously compounded risk-free rate [decimal per year]"
     },
     "T": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time to expiry [years]"
     },
     "kind": {
      "type": "string",
-     "description": "See the formula in the tool description.",
+     "description": "'call' or 'put' [text]",
      "default": "call"
     },
     "lo": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "lower search bound for volatility [decimal per square-root year]",
      "default": 1e-06
     },
     "hi": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "upper search bound for volatility [decimal per square-root year]",
      "default": 5.0
     },
     "q": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "continuous dividend yield [decimal per year]",
      "default": 0.0
     }
    },
@@ -1833,11 +2193,11 @@
    "type": "object",
    "properties": {
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "covariance matrix [squared return units]"
     },
     "tol": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "numerical convergence tolerance [absolute]",
      "default": 1e-10
     }
    },
@@ -1862,7 +2222,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "first derivative of f in x [unit of f per unit of x]"
     },
     "sigma": {
      "anyOf": [
@@ -1873,7 +2233,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "volatility [decimal per square-root year]"
     }
    },
    "required": [
@@ -1898,7 +2258,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "derivative of f in time [unit of f per unit time]"
     },
     "f_x": {
      "anyOf": [
@@ -1909,7 +2269,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "first derivative of f in x [unit of f per unit of x]"
     },
     "f_xx": {
      "anyOf": [
@@ -1920,7 +2280,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "second derivative of f in x [unit of f per squared unit of x]"
     },
     "mu": {
      "anyOf": [
@@ -1931,7 +2291,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "drift or expected return [decimal per year]"
     },
     "sigma": {
      "anyOf": [
@@ -1942,7 +2302,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "volatility [decimal per square-root year]"
     }
    },
    "required": [
@@ -1963,16 +2323,41 @@
    "properties": {
     "mu": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "drift or expected return [decimal per year]"
     },
     "sigma": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "volatility [decimal per square-root year]"
     }
    },
    "required": [
     "mu",
     "sigma"
+   ]
+  }
+ },
+ {
+  "name": "js_divergence",
+  "title": "I. Foundations: js_divergence",
+  "description": "[Foundations] Jensen-Shannon divergence: mean KL divergence of p and q from their midpoint.\n\nSymmetric and finite; at most 1 bit for base 2.\n\n>>> js_divergence([1.0, 0.0], [0.0, 1.0])\n1.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "p": {
+     "description": "first probability distribution [probabilities summing to 1]"
+    },
+    "q": {
+     "description": "second probability distribution [probabilities summing to 1]"
+    },
+    "base": {
+     "type": "number",
+     "description": "logarithm base [dimensionless]",
+     "default": 2.0
+    }
+   },
+   "required": [
+    "p",
+    "q"
    ]
   }
  },
@@ -1985,11 +2370,11 @@
    "properties": {
     "p": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "probability of success [probability in [0, 1]]"
     },
     "b": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "net odds received on a win [multiple of the stake]",
      "default": 1.0
     }
    },
@@ -2007,21 +2392,73 @@
    "properties": {
     "mu": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "drift or expected return [decimal per year]"
     },
     "rf": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "risk-free rate, same period as the returns [decimal per period]"
     },
     "sigma": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "volatility [decimal per square-root year]"
     }
    },
    "required": [
     "mu",
     "rf",
     "sigma"
+   ]
+  }
+ },
+ {
+  "name": "kl_divergence",
+  "title": "I. Foundations: kl_divergence",
+  "description": "[Foundations] Relative entropy D(p || q) = sum p log(p / q). Infinite if q is 0 where p is not.\n\n>>> kl_divergence([0.5, 0.5], [0.5, 0.5])\n0.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "p": {
+     "description": "first probability distribution [probabilities summing to 1]"
+    },
+    "q": {
+     "description": "second probability distribution [probabilities summing to 1]"
+    },
+    "base": {
+     "type": "number",
+     "description": "logarithm base [dimensionless]",
+     "default": 2.0
+    }
+   },
+   "required": [
+    "p",
+    "q"
+   ]
+  }
+ },
+ {
+  "name": "kupiec_test",
+  "title": "VII. Risk Analytics: kupiec_test",
+  "description": "[Risk Analytics] Kupiec proportion-of-failures test of VaR coverage (likelihood ratio, chi-squared 1).\n\nNull: the exception probability is 1 - confidence. Low power in short samples.\n\n>>> round(kupiec_test(5, 100, 0.95)[\"stat\"], 6)\n0.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "exceptions": {
+     "type": "integer",
+     "description": "number of VaR exceptions [count]"
+    },
+    "n_obs": {
+     "type": "integer",
+     "description": "number of observations [count]"
+    },
+    "confidence": {
+     "type": "number",
+     "description": "confidence level [fraction in (0, 1)]",
+     "default": 0.95
+    }
+   },
+   "required": [
+    "exceptions",
+    "n_obs"
    ]
   }
  },
@@ -2033,11 +2470,11 @@
    "type": "object",
    "properties": {
     "signal": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "position signal [fraction of capital]"
     },
     "lag": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "lag [periods]",
      "default": 1
     }
    },
@@ -2055,7 +2492,7 @@
    "properties": {
     "total": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "required sum of x and y [unit of x]"
     }
    },
    "required": [
@@ -2071,7 +2508,7 @@
    "type": "object",
    "properties": {
     "returns": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "series of per-period returns, decimals [decimal]"
     }
    },
    "required": [
@@ -2087,11 +2524,32 @@
    "type": "object",
    "properties": {
     "returns": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "series of per-period returns, decimals [decimal]"
     }
    },
    "required": [
     "returns"
+   ]
+  }
+ },
+ {
+  "name": "ljung_box",
+  "title": "III. Financial Econometrics: ljung_box",
+  "description": "[Financial Econometrics] Ljung-Box Q = n(n+2) sum rho_k^2/(n-k), chi-squared with `lags` degrees of freedom.\n\nNull: no autocorrelation up to `lags`. For residuals of a fitted model the\ndegrees of freedom would need reducing; this function does not do that.\n\n>>> ljung_box([1, -1] * 20, 1)[\"p_value\"] < 0.001\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "description": "observed series [any consistent unit]"
+    },
+    "lags": {
+     "type": "integer",
+     "description": "number of lags [count]",
+     "default": 10
+    }
+   },
+   "required": [
+    "x"
    ]
   }
  },
@@ -2103,7 +2561,7 @@
    "type": "object",
    "properties": {
     "prices": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "price series [currency]"
     }
    },
    "required": [
@@ -2120,7 +2578,7 @@
    "properties": {
     "n_obs": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "number of observations [count]"
     }
    },
    "required": [
@@ -2144,7 +2602,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "equity curve [currency or index level]"
     }
    },
    "required": [
@@ -2161,7 +2619,7 @@
    "properties": {
     "curvature": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "second derivative of the quadratic objective [objective units per parameter squared]"
     }
    },
    "required": [
@@ -2177,7 +2635,7 @@
    "type": "object",
    "properties": {
     "s": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spread series [any consistent unit]"
     }
    },
    "required": [
@@ -2194,14 +2652,14 @@
    "properties": {
     "mu": {
      "type": "array",
-     "description": "List of numbers (nested lists for a matrix)."
+     "description": "drift or expected return [decimal per year]"
     },
     "cov": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "covariance matrix [N by N matrix, squared return units per period]"
     },
     "gamma": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "risk aversion coefficient [1 / currency]",
      "default": 1.0
     }
    },
@@ -2220,14 +2678,14 @@
    "properties": {
     "mu": {
      "type": "array",
-     "description": "List of numbers (nested lists for a matrix)."
+     "description": "drift or expected return [decimal per year]"
     },
     "cov": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "covariance matrix [N by N matrix, squared return units per period]"
     },
     "gamma": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "risk aversion coefficient [1 / currency]",
      "default": 1.0
     }
    },
@@ -2245,10 +2703,10 @@
    "type": "object",
    "properties": {
     "bid": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "best bid [currency]"
     },
     "ask": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "best ask [currency]"
     }
    },
    "required": [
@@ -2266,25 +2724,25 @@
    "properties": {
     "sr": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "observed per-period Sharpe ratio [dimensionless]"
     },
     "sr_benchmark": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "benchmark per-period Sharpe ratio [dimensionless]"
     },
     "skew": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "skewness [dimensionless]",
      "default": 0.0
     },
     "kurtosis": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "raw kurtosis, 3 for a normal [dimensionless]",
      "default": 3.0
     },
     "confidence": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "confidence level [fraction in (0, 1)]",
      "default": 0.95
     }
    },
@@ -2302,11 +2760,119 @@
    "type": "object",
    "properties": {
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "covariance matrix [squared return units]"
     }
    },
    "required": [
     "sigma"
+   ]
+  }
+ },
+ {
+  "name": "monte_carlo_option_price",
+  "title": "V. Asset Pricing: monte_carlo_option_price",
+  "description": "[Asset Pricing] European price by exact simulation of the terminal price, with its standard error.\n\nWith antithetic=True, n_paths is rounded down to pairs and the standard error\nis computed on pair averages (the independent units).\n\n>>> out = monte_carlo_option_price(100, 100, 0.05, 0.2, 1, 200_000, seed=1)\n>>> abs(out[\"price\"] - 10.4506) < 4 * out[\"std_error\"]\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "S": {
+     "description": "spot price [currency]"
+    },
+    "K": {
+     "description": "strike price [currency]"
+    },
+    "r": {
+     "description": "continuously compounded risk-free rate [decimal per year]"
+    },
+    "sigma": {
+     "description": "volatility [decimal per square-root year]"
+    },
+    "T": {
+     "description": "time to expiry [years]"
+    },
+    "n_paths": {
+     "type": "integer",
+     "description": "number of simulated paths [count]",
+     "default": 100000
+    },
+    "seed": {
+     "type": "integer",
+     "description": "random generator seed [integer]",
+     "default": 0
+    },
+    "kind": {
+     "type": "string",
+     "description": "'call' or 'put' [text]",
+     "default": "call"
+    },
+    "antithetic": {
+     "type": "boolean",
+     "description": "use antithetic variates [true or false]",
+     "default": true
+    },
+    "q": {
+     "type": "number",
+     "description": "continuous dividend yield [decimal per year]",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "S",
+    "K",
+    "r",
+    "sigma",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "mutual_information",
+  "title": "I. Foundations: mutual_information",
+  "description": "[Foundations] I(X; Y) = sum p(x,y) log[p(x,y) / (p(x) p(y))] for a joint probability table.\n\nPlug-in estimates from sample frequencies are biased upward in small samples.\n\n>>> mutual_information([[0.25, 0.25], [0.25, 0.25]])\n0.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "joint": {
+     "description": "joint probability table [probabilities summing to 1]"
+    },
+    "base": {
+     "type": "number",
+     "description": "logarithm base [dimensionless]",
+     "default": 2.0
+    }
+   },
+   "required": [
+    "joint"
+   ]
+  }
+ },
+ {
+  "name": "newey_west_se",
+  "title": "III. Financial Econometrics: newey_west_se",
+  "description": "[Financial Econometrics] OLS with Newey-West (Bartlett kernel) heteroskedasticity and autocorrelation robust errors.\n\nArgs:\n    X: (n,) or (n, k) regressors.\n    y: (n,) target.\n    lags: kernel bandwidth; 0 gives White's heteroskedasticity-robust errors.\nReturns coefficients and standard errors (no small-sample correction).\n\n>>> round(newey_west_se([1, 2, 3, 4, 5], [1, 2, 3, 4, 6], 1)[\"coef\"][1], 2)\n1.2",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "X": {
+     "description": "(n,) or (n, k) regressors. regressor matrix [any consistent unit]"
+    },
+    "y": {
+     "description": "(n,) target. target series [any consistent unit]"
+    },
+    "lags": {
+     "type": "integer",
+     "description": "kernel bandwidth; 0 gives White's heteroskedasticity-robust errors. Returns coefficients and standard errors (no small-sample correction). number of lags [count]"
+    },
+    "add_intercept": {
+     "type": "boolean",
+     "description": "include an intercept term [true or false]",
+     "default": true
+    }
+   },
+   "required": [
+    "X",
+    "y",
+    "lags"
    ]
   }
  },
@@ -2319,7 +2885,7 @@
    "properties": {
     "k": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "count or index [count]"
     }
    },
    "required": [
@@ -2343,7 +2909,7 @@
        "type": "array"
       }
      ],
-     "description": "(n,) or (n, k) regressors."
+     "description": "(n,) or (n, k) regressors. regressor matrix [any consistent unit]"
     },
     "y": {
      "anyOf": [
@@ -2354,11 +2920,11 @@
        "type": "array"
       }
      ],
-     "description": "(n,) target."
+     "description": "(n,) target. target series [any consistent unit]"
     },
     "add_intercept": {
      "type": "boolean",
-     "description": "prepend a column of ones (first coefficient is the intercept).",
+     "description": "prepend a column of ones (first coefficient is the intercept). Returns: Array of coefficients. include an intercept term [true or false]",
      "default": false
     }
    },
@@ -2384,7 +2950,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "observed series [any consistent unit]"
     },
     "y": {
      "anyOf": [
@@ -2395,7 +2961,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "target series [any consistent unit]"
     }
    },
    "required": [
@@ -2420,7 +2986,7 @@
        "type": "array"
       }
      ],
-     "description": "shape (T,), asset return minus risk-free."
+     "description": "shape (T,), asset return minus risk-free. asset returns minus risk-free [decimal per period]"
     },
     "factors": {
      "anyOf": [
@@ -2431,7 +2997,7 @@
        "type": "array"
       }
      ],
-     "description": "shape (T, k) (or (T,) for one factor), e.g. columns MKT, SMB, HML."
+     "description": "shape (T, k) (or (T,) for one factor), e.g. columns MKT, SMB, HML. Returns: array [alpha, b_1, ..., b_k]. factor return matrix [decimal per period]"
     }
    },
    "required": [
@@ -2456,7 +3022,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "observed series [any consistent unit]"
     },
     "y": {
      "anyOf": [
@@ -2467,7 +3033,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "target series [any consistent unit]"
     }
    },
    "required": [
@@ -2484,16 +3050,16 @@
    "type": "object",
    "properties": {
     "gamma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "risk aversion coefficient [1 / currency]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "mid-price volatility, absolute not percentage [currency per square-root time]"
     },
     "time_left": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time remaining to the horizon, T - t [same time unit as sigma]"
     },
     "k": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "decay of fill intensity with quote distance [1 / currency]"
     }
    },
    "required": [
@@ -2513,22 +3079,22 @@
    "properties": {
     "delta": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "option delta [value per unit of spot]"
     },
     "gamma": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "option gamma [delta per unit of spot]"
     },
     "theta": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "option theta [currency per unit of dt]"
     },
     "d_s": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "price move [currency]"
     },
     "dt": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "time step [years]",
      "default": 0.0
     }
    },
@@ -2549,15 +3115,15 @@
    "properties": {
     "sigma": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "volatility over the shortfall horizon [decimal per horizon]"
     },
     "value": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "portfolio value [currency]"
     },
     "confidence": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "confidence level [fraction in (0, 1)]",
      "default": 0.95
     }
    },
@@ -2576,15 +3142,15 @@
    "properties": {
     "sigma": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "volatility over the VaR horizon [decimal per horizon]"
     },
     "value": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "portfolio value [currency]"
     },
     "confidence": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "confidence level [fraction in (0, 1)]",
      "default": 0.95
     }
    },
@@ -2602,22 +3168,26 @@
    "type": "object",
    "properties": {
     "call": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "call price [currency]"
     },
     "put": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "put price [currency]"
     },
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "K": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "strike price [currency]"
     },
     "r": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "continuously compounded risk-free rate [decimal per year]"
     },
     "T": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time to expiry [years]"
+    },
+    "q": {
+     "description": "continuous dividend yield [decimal per year]",
+     "default": 0.0
     }
    },
    "required": [
@@ -2631,6 +3201,31 @@
   }
  },
  {
+  "name": "parkinson_volatility",
+  "title": "VIII. Market Dynamics: parkinson_volatility",
+  "description": "[Market Dynamics] Parkinson (1980): sigma^2 = mean(ln(H/L)^2) / (4 ln 2).\n\n>>> round(parkinson_volatility([101], [99], 252), 4)\n0.1907",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "high": {
+     "description": "bar high [currency]"
+    },
+    "low": {
+     "description": "bar low [currency]"
+    },
+    "periods_per_year": {
+     "type": "number",
+     "description": "observations per year [count]",
+     "default": 252
+    }
+   },
+   "required": [
+    "high",
+    "low"
+   ]
+  }
+ },
+ {
   "name": "pca_components",
   "title": "II. Mathematical Methods: pca_components",
   "description": "[Mathematical Methods] Top-k principal components: (shares, loadings).\n\nloadings has shape (N, k); the sign is fixed so each column sums to >= 0.\n\n>>> shares, load = pca_components([[1, 0.5], [0.5, 1]], 1)\n>>> round(float(shares[0]), 2)\n0.75",
@@ -2638,11 +3233,11 @@
    "type": "object",
    "properties": {
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "covariance matrix [squared return units]"
     },
     "k": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "count or index [count]",
      "default": 1
     }
    },
@@ -2659,7 +3254,7 @@
    "type": "object",
    "properties": {
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "covariance matrix [squared return units]"
     }
    },
    "required": [
@@ -2676,11 +3271,11 @@
    "properties": {
     "sharpe": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "Sharpe ratio per period [dimensionless]"
     },
     "t_target": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "target t statistic [dimensionless]",
      "default": 2.0
     }
    },
@@ -2698,11 +3293,11 @@
    "properties": {
     "k": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "count or index [count]"
     },
     "lam": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "Poisson mean count [events per interval]"
     }
    },
    "required": [
@@ -2719,16 +3314,41 @@
    "type": "object",
    "properties": {
     "k": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "count or index [count]"
     },
     "lam": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "Poisson mean count [events per interval]"
     }
    },
    "required": [
     "k",
     "lam"
+   ]
+  }
+ },
+ {
+  "name": "population_stability_index",
+  "title": "IX. Computational Intelligence: population_stability_index",
+  "description": "[Computational Intelligence] PSI = sum (a_i - e_i) ln(a_i / e_i) over quantile bins of the reference sample.\n\nA heuristic drift measure, not a test; its value depends on the binning.\nRaises if any bin is empty in either sample instead of substituting a small number.\n\n>>> population_stability_index(list(range(100)), list(range(100)))\n0.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "expected": {
+     "description": "reference sample [any consistent unit]"
+    },
+    "actual": {
+     "description": "sample to compare [any consistent unit]"
+    },
+    "bins": {
+     "type": "integer",
+     "description": "number of histogram bins [count]",
+     "default": 10
+    }
+   },
+   "required": [
+    "expected",
+    "actual"
    ]
   }
  },
@@ -2740,10 +3360,10 @@
    "type": "object",
    "properties": {
     "weights": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "portfolio weights [fraction of capital]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "covariance matrix [squared return units]"
     }
    },
    "required": [
@@ -2760,10 +3380,10 @@
    "type": "object",
    "properties": {
     "weights": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "portfolio weights [fraction of capital]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "covariance matrix [squared return units]"
     }
    },
    "required": [
@@ -2781,11 +3401,11 @@
    "properties": {
     "tp": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "true positives [count]"
     },
     "fp": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "false positives [count]"
     }
    },
    "required": [
@@ -2810,11 +3430,11 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "number of hypotheses tested [count]"
     },
     "alpha": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "significance level [probability in [0, 1]]",
      "default": 0.05
     }
    },
@@ -2832,24 +3452,24 @@
    "properties": {
     "sr": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "observed per-period Sharpe ratio, not annualised [dimensionless]"
     },
     "sr_benchmark": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "benchmark per-period Sharpe ratio [dimensionless]"
     },
     "n_obs": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "number of observations [count]"
     },
     "skew": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "skewness [dimensionless]",
      "default": 0.0
     },
     "kurtosis": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "raw kurtosis, 3 for a normal [dimensionless]",
      "default": 3.0
     }
    },
@@ -2861,6 +3481,38 @@
   }
  },
  {
+  "name": "purged_kfold_splits",
+  "title": "X. Research Methodology: purged_kfold_splits",
+  "description": "[Research Methodology] K-fold splits of ordered data with contiguous test blocks, purging and an embargo.\n\nRemoves `purge` training points before each test block and `embargo` points\nafter it. Training data may come after the test block, so this measures\nmodel stability, not a tradable backtest.\n\n>>> [list(map(len, pair)) for pair in purged_kfold_splits(10, 5, 1, 1)]\n[[7, 2], [6, 2], [6, 2], [6, 2], [7, 2]]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "integer",
+     "description": "count [count]"
+    },
+    "n_splits": {
+     "type": "integer",
+     "description": "number of folds [count]",
+     "default": 5
+    },
+    "purge": {
+     "type": "integer",
+     "description": "observations removed before the test block [count]",
+     "default": 0
+    },
+    "embargo": {
+     "type": "integer",
+     "description": "observations dropped after each test block [count]",
+     "default": 0
+    }
+   },
+   "required": [
+    "n"
+   ]
+  }
+ },
+ {
   "name": "put_from_call",
   "title": "V. Asset Pricing: put_from_call",
   "description": "[Asset Pricing] Put price from put-call parity, P = C - S + K exp(-rT).\n\n>>> round(float(put_from_call(10.45, 100, 100, 0.05, 1)), 2)\n5.57",
@@ -2868,19 +3520,23 @@
    "type": "object",
    "properties": {
     "call": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "call price [currency]"
     },
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "K": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "strike price [currency]"
     },
     "r": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "continuously compounded risk-free rate [decimal per year]"
     },
     "T": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time to expiry [years]"
+    },
+    "q": {
+     "description": "continuous dividend yield [decimal per year]",
+     "default": 0.0
     }
    },
    "required": [
@@ -2908,7 +3564,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "sampled path [state units]"
     }
    },
    "required": [
@@ -2932,7 +3588,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "target series [any consistent unit]"
     },
     "y_pred": {
      "anyOf": [
@@ -2943,7 +3599,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "predicted values or labels [same units as y (0 or 1 for classification)]"
     }
    },
    "required": [
@@ -2968,11 +3624,11 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "number of steps [count]"
     },
     "sigma": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "standard deviation of one step [step units]",
      "default": 1.0
     }
    },
@@ -2997,16 +3653,37 @@
        "type": "array"
       }
      ],
-     "description": "number of steps (or time), >= 0."
+     "description": "number of steps (or time), >= 0. number of steps [count]"
     },
     "sigma": {
      "type": "number",
-     "description": "standard deviation of one step, >= 0.",
+     "description": "standard deviation of one step, >= 0. Returns: Variance of S_t - S_0. standard deviation of one step [step units]",
      "default": 1.0
     }
    },
    "required": [
     "t"
+   ]
+  }
+ },
+ {
+  "name": "realized_volatility",
+  "title": "VIII. Market Dynamics: realized_volatility",
+  "description": "[Market Dynamics] sqrt(mean(r^2) * periods_per_year): zero-mean realized volatility.\n\n>>> round(realized_volatility([0.01, -0.01], 252), 4)\n0.1587",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "description": "series of per-period returns, decimals [decimal]"
+    },
+    "periods_per_year": {
+     "type": "number",
+     "description": "observations per year [count]",
+     "default": 252
+    }
+   },
+   "required": [
+    "returns"
    ]
   }
  },
@@ -3019,11 +3696,11 @@
    "properties": {
     "tp": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "true positives [count]"
     },
     "fn": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "false negatives [count]"
     }
    },
    "required": [
@@ -3041,11 +3718,11 @@
    "properties": {
     "sigma": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "standard deviation of one observation [unit of the observations]"
     },
     "target_se": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "target standard error [unit of the observations]"
     }
    },
    "required": [
@@ -3062,19 +3739,19 @@
    "type": "object",
    "properties": {
     "mid": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "mid price [currency]"
     },
     "inventory": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "signed inventory held [units]"
     },
     "gamma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "risk aversion coefficient [1 / currency]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "mid-price volatility, absolute not percentage [currency per square-root time]"
     },
     "time_left": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time remaining to the horizon, T - t [same time unit as sigma]"
     }
    },
    "required": [
@@ -3094,27 +3771,27 @@
    "type": "object",
    "properties": {
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "K": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "strike price [currency]"
     },
     "r": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "continuously compounded risk-free rate [decimal per year]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "volatility [decimal per square-root year]"
     },
     "T": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time to expiry [years]"
     },
     "kind": {
      "type": "string",
-     "description": "See the formula in the tool description.",
+     "description": "'call' or 'put' [text]",
      "default": "call"
     },
     "q": {
-     "description": "A number, or a list of numbers for many values at once.",
+     "description": "continuous dividend yield [decimal per year]",
      "default": 0.0
     }
    },
@@ -3124,6 +3801,101 @@
     "r",
     "sigma",
     "T"
+   ]
+  }
+ },
+ {
+  "name": "risk_contributions",
+  "title": "VI. Portfolio Science: risk_contributions",
+  "description": "[Portfolio Science] Each asset's share of portfolio variance, w_i (Cov w)_i / (w' Cov w). Shares sum to 1.\n\n>>> [round(x, 2) for x in risk_contributions([0.5, 0.5], [[0.04, 0], [0, 0.01]])]\n[0.8, 0.2]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "weights": {
+     "description": "portfolio weights [fraction of capital]"
+    },
+    "cov": {
+     "description": "covariance matrix [N by N matrix, squared return units per period]"
+    }
+   },
+   "required": [
+    "weights",
+    "cov"
+   ]
+  }
+ },
+ {
+  "name": "risk_parity_weights",
+  "title": "VI. Portfolio Science: risk_parity_weights",
+  "description": "[Portfolio Science] Long-only, fully invested weights with equal risk contributions.\n\nCyclical coordinate descent on the convex problem 0.5 x'Cx - (1/N) sum ln x_i,\nthen normalised. Raises if it does not converge.\n\n>>> [round(x, 4) for x in risk_parity_weights([[0.04, 0], [0, 0.01]])]\n[0.3333, 0.6667]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "cov": {
+     "description": "covariance matrix [N by N matrix, squared return units per period]"
+    },
+    "tol": {
+     "type": "number",
+     "description": "numerical convergence tolerance [absolute]",
+     "default": 1e-10
+    },
+    "max_iter": {
+     "type": "integer",
+     "description": "maximum iterations [count]",
+     "default": 10000
+    }
+   },
+   "required": [
+    "cov"
+   ]
+  }
+ },
+ {
+  "name": "rogers_satchell_volatility",
+  "title": "VIII. Market Dynamics: rogers_satchell_volatility",
+  "description": "[Market Dynamics] Rogers-Satchell (1991): ln(H/C) ln(H/O) + ln(L/C) ln(L/O). Unaffected by drift.\n\n>>> rogers_satchell_volatility([100], [110], [100], [110], 252)\n0.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "open_": {
+     "description": "bar open [currency]"
+    },
+    "high": {
+     "description": "bar high [currency]"
+    },
+    "low": {
+     "description": "bar low [currency]"
+    },
+    "close": {
+     "description": "bar close [currency]"
+    },
+    "periods_per_year": {
+     "type": "number",
+     "description": "observations per year [count]",
+     "default": 252
+    }
+   },
+   "required": [
+    "open_",
+    "high",
+    "low",
+    "close"
+   ]
+  }
+ },
+ {
+  "name": "roll_spread",
+  "title": "VIII. Market Dynamics: roll_spread",
+  "description": "[Market Dynamics] Roll (1984) effective spread: 2 sqrt(-Cov(dp_t, dp_{t-1})), in price units.\n\nRaises when the covariance is positive, where the model has no real solution.\n\n>>> round(roll_spread([100, 101, 100, 101, 100, 101]), 4)\n2.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "prices": {
+     "description": "price series [currency]"
+    }
+   },
+   "required": [
+    "prices"
    ]
   }
  },
@@ -3163,7 +3935,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "observed series [any consistent unit]"
     }
    },
    "required": [
@@ -3179,11 +3951,32 @@
    "type": "object",
    "properties": {
     "sample": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "sample covariance matrix [squared return units]"
     }
    },
    "required": [
     "sample"
+   ]
+  }
+ },
+ {
+  "name": "shannon_entropy",
+  "title": "I. Foundations: shannon_entropy",
+  "description": "[Foundations] Shannon entropy H = -sum p log p, in bits for base 2.\n\n>>> shannon_entropy([0.5, 0.5])\n1.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "probs": {
+     "description": "probabilities [probabilities summing to 1]"
+    },
+    "base": {
+     "type": "number",
+     "description": "logarithm base [dimensionless]",
+     "default": 2.0
+    }
+   },
+   "required": [
+    "probs"
    ]
   }
  },
@@ -3196,15 +3989,15 @@
    "properties": {
     "sharpe": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "Sharpe ratio per period [dimensionless]"
     },
     "periods": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "number of observation periods [count]"
     },
     "two_sided": {
      "type": "boolean",
-     "description": "See the formula in the tool description.",
+     "description": "use a two-sided test [true or false]",
      "default": true
     }
    },
@@ -3230,11 +4023,11 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "series of per-period returns, decimals [decimal]"
     },
     "rf": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "risk-free rate, same period as the returns [decimal per period]",
      "default": 0.0
     }
    },
@@ -3259,7 +4052,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "Sharpe ratio per period [dimensionless, same period as `periods`]"
     },
     "periods": {
      "anyOf": [
@@ -3270,7 +4063,7 @@
        "type": "array"
       }
      ],
-     "description": "A number, or a list of numbers."
+     "description": "number of periods [count]"
     }
    },
    "required": [
@@ -3282,7 +4075,7 @@
  {
   "name": "sharpe_t_stat_autocorr",
   "title": "X. Research Methodology: sharpe_t_stat_autocorr",
-  "description": "[Research Methodology] Sharpe t-stat with Lo (2002) autocorrelation-adjusted standard error.\n\nLo's iid standard error ignores serial correlation, which inflates t for\ntrending (positively autocorrelated) returns. Here\nt = SR * sqrt(T) / eta, eta = sqrt(1 + 2 * sum_{k=1..q} (1 - k/(q+1)) rho_k),\nwith sample autocorrelations rho_k and Bartlett weights (keeps eta positive).\nPositive autocorrelation gives eta > 1 and a smaller t than ``sharpe_t_stat``.\nSR is per period (mean / sample std).\n\nArgs:\n    returns: per-period returns.\n    max_lag: q, number of autocorrelation lags (default int(T ** (1/3))).\n\n>>> r = 0.01 + 0.02 * np.sin(np.arange(60) / 3.0)  # smooth, trending returns\n>>> sharpe_t_stat_autocorr(r) < sharpe_t_stat(r.mean() / r.std(ddof=1), r.size)\nTrue",
+  "description": "[Research Methodology] Sharpe t-stat adjusted for autocorrelation with a Newey-West (Bartlett) correction.\n\nThis corrects the standard error of the mean only; it ignores the estimation\nerror of the standard deviation that Lo (2002) also treats. The iid formula ignores serial correlation, which inflates t for\ntrending (positively autocorrelated) returns. Here\nt = SR * sqrt(T) / eta, eta = sqrt(1 + 2 * sum_{k=1..q} (1 - k/(q+1)) rho_k),\nwith sample autocorrelations rho_k and Bartlett weights (keeps eta positive).\nPositive autocorrelation gives eta > 1 and a smaller t than ``sharpe_t_stat``.\nSR is per period (mean / sample std).\n\nArgs:\n    returns: per-period returns.\n    max_lag: q, number of autocorrelation lags (default int(T ** (1/3))).\n\n>>> r = 0.01 + 0.02 * np.sin(np.arange(60) / 3.0)  # smooth, trending returns\n>>> sharpe_t_stat_autocorr(r) < sharpe_t_stat(r.mean() / r.std(ddof=1), r.size)\nTrue",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -3295,7 +4088,7 @@
        "type": "array"
       }
      ],
-     "description": "per-period returns."
+     "description": "per-period returns. series of per-period returns, decimals [decimal]"
     },
     "max_lag": {
      "anyOf": [
@@ -3306,7 +4099,7 @@
        "type": "null"
       }
      ],
-     "description": "q, number of autocorrelation lags (default int(T ** (1/3))).",
+     "description": "q, number of autocorrelation lags (default int(T ** (1/3))). highest lag included [periods]",
      "default": null
     }
    },
@@ -3323,14 +4116,14 @@
    "type": "object",
    "properties": {
     "sample": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "sample covariance matrix [squared return units]"
     },
     "target": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "shrinkage target matrix [squared return units]"
     },
     "delta": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "shrinkage intensity [fraction in [0, 1]]"
     }
    },
    "required": [
@@ -3348,7 +4141,7 @@
    "type": "object",
    "properties": {
     "prices": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "price series [currency]"
     }
    },
    "required": [
@@ -3365,16 +4158,16 @@
    "properties": {
     "n_steps": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "number of time steps [count]"
     },
     "t": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "time horizon [years or steps]",
      "default": 1.0
     },
     "n_paths": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "number of simulated paths [count]",
      "default": 1
     },
     "seed": {
@@ -3386,7 +4179,7 @@
        "type": "null"
       }
      ],
-     "description": "See the formula in the tool description.",
+     "description": "random generator seed [integer]",
      "default": null
     }
    },
@@ -3404,20 +4197,20 @@
    "properties": {
     "start": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "starting capital in bet units [count]"
     },
     "target": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "goal capital in bet units [count]"
     },
     "p": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "probability of success [probability in [0, 1]]",
      "default": 0.5
     },
     "n_paths": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "number of simulated paths [count]",
      "default": 10000
     },
     "seed": {
@@ -3429,7 +4222,7 @@
        "type": "null"
       }
      ],
-     "description": "See the formula in the tool description.",
+     "description": "random generator seed [integer]",
      "default": null
     }
    },
@@ -3448,27 +4241,27 @@
    "properties": {
     "s0": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "initial price or state [currency or state units]"
     },
     "mu": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "drift or expected return [decimal per year]"
     },
     "sigma": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "volatility [decimal per square-root year]"
     },
     "t": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "time horizon [years or steps]"
     },
     "n_steps": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "number of time steps [count]"
     },
     "n_paths": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "number of simulated paths [count]",
      "default": 1
     },
     "seed": {
@@ -3480,7 +4273,7 @@
        "type": "null"
       }
      ],
-     "description": "See the formula in the tool description.",
+     "description": "random generator seed [integer]",
      "default": null
     }
    },
@@ -3502,16 +4295,16 @@
    "properties": {
     "n_steps": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "number of time steps [count]"
     },
     "n_paths": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "number of simulated paths [count]",
      "default": 1
     },
     "s0": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "initial price or state [currency or state units]",
      "default": 0.0
     },
     "seed": {
@@ -3523,7 +4316,7 @@
        "type": "null"
       }
      ],
-     "description": "See the formula in the tool description.",
+     "description": "random generator seed [integer]",
      "default": null
     }
    },
@@ -3540,10 +4333,10 @@
    "type": "object",
    "properties": {
     "price_a": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "price of asset A [currency]"
     },
     "price_b": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "price of asset B [currency]"
     },
     "beta": {
      "anyOf": [
@@ -3554,7 +4347,7 @@
        "type": "null"
       }
      ],
-     "description": "See the formula in the tool description.",
+     "description": "coefficient [dimensionless]",
      "default": null
     }
    },
@@ -3572,10 +4365,10 @@
    "type": "object",
    "properties": {
     "bid": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "best bid [currency]"
     },
     "ask": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "best ask [currency]"
     }
    },
    "required": [
@@ -3592,17 +4385,17 @@
    "type": "object",
    "properties": {
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "daily volatility [decimal per day]"
     },
     "order_size": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "order quantity [units]"
     },
     "daily_volume": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "average daily volume [units]"
     },
     "y": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "empirical impact coefficient [dimensionless]",
      "default": 1.0
     }
    },
@@ -3622,11 +4415,11 @@
    "properties": {
     "n": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "count [count]"
     },
     "base": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "logarithm base [dimensionless]"
     }
    },
    "required": [
@@ -3651,7 +4444,7 @@
        "type": "array"
       }
      ],
-     "description": "standard deviation of one observation (>= 0)."
+     "description": "standard deviation of one observation (>= 0). standard deviation of one observation [unit of the observations]"
     },
     "n": {
      "anyOf": [
@@ -3662,12 +4455,39 @@
        "type": "array"
       }
      ],
-     "description": "number of observations (> 0)."
+     "description": "number of observations (> 0). Returns: The uncertainty of the average. count [count]"
     }
    },
    "required": [
     "sigma",
     "n"
+   ]
+  }
+ },
+ {
+  "name": "stationary_bootstrap_indices",
+  "title": "X. Research Methodology: stationary_bootstrap_indices",
+  "description": "[Research Methodology] Indices for one stationary-bootstrap resample (Politis-Romano 1994).\n\nBlocks start uniformly at random, have geometric length with the given mean\nand wrap around the end of the series.\n\n>>> len(stationary_bootstrap_indices(50, 5, seed=1))\n50",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "integer",
+     "description": "count [count]"
+    },
+    "mean_block": {
+     "type": "number",
+     "description": "expected bootstrap block length [observations]"
+    },
+    "seed": {
+     "type": "integer",
+     "description": "random generator seed [integer]",
+     "default": 0
+    }
+   },
+   "required": [
+    "n",
+    "mean_block"
    ]
   }
  },
@@ -3679,7 +4499,7 @@
    "type": "object",
    "properties": {
     "P": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "row-stochastic transition matrix [probability in [0, 1]]"
     }
    },
    "required": [
@@ -3695,19 +4515,19 @@
    "type": "object",
    "properties": {
     "signal": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "position signal [fraction of capital]"
     },
     "asset_returns": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "asset return series [decimal per period]"
     },
     "cost": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "proportional trading cost per unit of turnover [decimal]",
      "default": 0.0
     },
     "lag": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "lag [periods]",
      "default": 1
     }
    },
@@ -3725,10 +4545,10 @@
    "type": "object",
    "properties": {
     "returns": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "series of per-period returns, decimals [decimal]"
     },
     "survived": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "whether each asset survived [true or false]"
     }
    },
    "required": [
@@ -3745,16 +4565,16 @@
    "type": "object",
    "properties": {
     "f0": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "f(x) [unit of f]"
     },
     "f1": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "first derivative f'(x) [unit of f per unit of x]"
     },
     "f2": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "second derivative f''(x) [unit of f per squared unit of x]"
     },
     "h": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "step from the expansion point [unit of x]"
     }
    },
    "required": [
@@ -3774,11 +4594,11 @@
    "properties": {
     "target_prob": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "target probability [probability in (0, 1)]"
     },
     "alpha": {
      "type": "number",
-     "description": "See the formula in the tool description.",
+     "description": "significance level [probability in [0, 1]]",
      "default": 0.05
     }
    },
@@ -3795,27 +4615,27 @@
    "type": "object",
    "properties": {
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "K": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "strike price [currency]"
     },
     "r": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "continuously compounded risk-free rate [decimal per year]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "volatility [decimal per square-root year]"
     },
     "T": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time to expiry [years]"
     },
     "kind": {
      "type": "string",
-     "description": "See the formula in the tool description.",
+     "description": "'call' or 'put' [text]",
      "default": "call"
     },
     "q": {
-     "description": "A number, or a list of numbers for many values at once.",
+     "description": "continuous dividend yield [decimal per year]",
      "default": 0.0
     }
    },
@@ -3837,11 +4657,11 @@
    "properties": {
     "scenario_probs": {
      "type": "array",
-     "description": "List of numbers (nested lists for a matrix)."
+     "description": "probability of each scenario [probabilities summing to 1]"
     },
     "conditional_means": {
      "type": "array",
-     "description": "List of numbers (nested lists for a matrix)."
+     "description": "E[X] within each scenario [unit of X]"
     }
    },
    "required": [
@@ -3858,7 +4678,7 @@
    "type": "object",
    "properties": {
     "prices": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "price series [currency]"
     }
    },
    "required": [
@@ -3875,19 +4695,19 @@
    "properties": {
     "w1": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "weight of asset 1 [fraction of capital]"
     },
     "vol1": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "volatility of asset 1 [decimal per period]"
     },
     "vol2": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "volatility of asset 2 [decimal per period]"
     },
     "rho": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "correlation coefficient [dimensionless in [-1, 1]]"
     }
    },
    "required": [
@@ -3907,7 +4727,7 @@
    "properties": {
     "values": {
      "type": "array",
-     "description": "outcomes."
+     "description": "outcomes. outcomes [unit of X]"
     },
     "probs": {
      "anyOf": [
@@ -3919,7 +4739,7 @@
        "type": "null"
       }
      ],
-     "description": "probabilities summing to 1 (default: equal weights).",
+     "description": "probabilities summing to 1 (default: equal weights). Returns: Population variance. probabilities [probabilities summing to 1]",
      "default": null
     }
    },
@@ -3937,21 +4757,42 @@
    "properties": {
     "var_x": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "variance of X [squared unit of X]"
     },
     "var_y": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "variance of Y [squared unit of Y]"
     },
     "cov_xy": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "covariance of X and Y [product of their units]"
     }
    },
    "required": [
     "var_x",
     "var_y",
     "cov_xy"
+   ]
+  }
+ },
+ {
+  "name": "variance_ratio",
+  "title": "III. Financial Econometrics: variance_ratio",
+  "description": "[Financial Econometrics] Lo-MacKinlay variance ratio VR(q) = Var(q-period return) / (q Var(1-period return)).\n\nVR = 1 under a random walk; above 1 suggests momentum, below 1 mean reversion.\nUses overlapping returns with the unbiased corrections; z assumes iid\n(homoskedastic) increments and is not valid under volatility clustering.\n\n>>> variance_ratio([1, -1] * 50, 2)[\"ratio\"] < 0.1\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "description": "series of per-period returns, decimals [decimal]"
+    },
+    "q": {
+     "type": "integer",
+     "description": "aggregation horizon [periods]",
+     "default": 2
+    }
+   },
+   "required": [
+    "returns"
    ]
   }
  },
@@ -3963,22 +4804,22 @@
    "type": "object",
    "properties": {
     "S": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "spot price [currency]"
     },
     "K": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "strike price [currency]"
     },
     "r": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "continuously compounded risk-free rate [decimal per year]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "volatility [decimal per square-root year]"
     },
     "T": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "time to expiry [years]"
     },
     "q": {
-     "description": "A number, or a list of numbers for many values at once.",
+     "description": "continuous dividend yield [decimal per year]",
      "default": 0.0
     }
    },
@@ -4000,7 +4841,7 @@
    "properties": {
     "sigma": {
      "type": "number",
-     "description": "See the formula in the tool description."
+     "description": "volatility [decimal per square-root year]"
     }
    },
    "required": [
@@ -4016,10 +4857,10 @@
    "type": "object",
    "properties": {
     "mean": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "arithmetic mean return [decimal per period]"
     },
     "sigma": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "volatility over the same period as mean [decimal per period]"
     }
    },
    "required": [
@@ -4036,10 +4877,10 @@
    "type": "object",
    "properties": {
     "prices": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "price series [currency]"
     },
     "quantities": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "size of each trade [units]"
     }
    },
    "required": [
@@ -4057,24 +4898,24 @@
    "properties": {
     "n": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "count [count]"
     },
     "train_size": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "observations in each training window [count]"
     },
     "test_size": {
      "type": "integer",
-     "description": "See the formula in the tool description."
+     "description": "observations in each test window [count]"
     },
     "purge": {
      "type": "integer",
-     "description": "See the formula in the tool description.",
+     "description": "observations removed before the test block [count]",
      "default": 0
     },
     "expanding": {
      "type": "boolean",
-     "description": "See the formula in the tool description.",
+     "description": "use an expanding training window [true or false]",
      "default": false
     }
    },
@@ -4093,16 +4934,16 @@
    "type": "object",
    "properties": {
     "bid": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "best bid [currency]"
     },
     "ask": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "best ask [currency]"
     },
     "bid_size": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "size at best bid [units]"
     },
     "ask_size": {
-     "description": "A number, or a list of numbers for many values at once."
+     "description": "size at best ask [units]"
     }
    },
    "required": [

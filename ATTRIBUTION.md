@@ -9,7 +9,7 @@ Baseline commit `19e52378e8ac499bd833d51c35bb6efbadf4315c` (2026-12-10, version 
 
 | Now at | Upstream origin |
 |---|---|
-| `rhystic_math/_inherited/` | The ten level modules, moved without changes to the mathematics |
+| `rhystic_math/_inherited/` | The ten level modules, moved, then corrected where the audit found defects |
 | `rhystic_math/_inherited/check.py`, `rhystic_math/mcp_server.py` | Moved and adapted: names, grouping, command handling, validation |
 | `tests/test_level*.py`, `test_check.py`, `test_mcp_server.py` | Upstream tests (one server-name assertion changed) |
 | Formula notes in `docs/divisions/` | The level notes, regrouped and relabelled |
@@ -18,7 +18,7 @@ Baseline commit `19e52378e8ac499bd833d51c35bb6efbadf4315c` (2026-12-10, version 
 | `skills/rhystic-math/` | Adapted agent skill |
 
 ## What Rhystic added
-The division architecture, `rhystic_math` package interface, compatibility aliases, new tests and examples, the Black-Scholes verification, documentation, graphics and tooling. See [docs/contributions.md](docs/contributions.md).
+The division architecture, `rhystic_math` package interface, the implementations of established methods in `rhystic_math/native/`, the metadata registry, corrections to inherited code (listed in [docs/audit-registry.md](docs/audit-registry.md)), compatibility aliases, new tests and examples, the Black-Scholes verification, documentation, graphics and tooling. See [docs/contributions.md](docs/contributions.md).
 
 ## AI assistance
 All Rhystic additions so far were produced by Anthropic's Claude (Opus 5.6 and Sonnet 5.6, via Claude Code) under the maintainer's direction. The maintainer supplied the README's maintainer note, the brand specification and the emblem file. AI-generated work is not presented as human-authored research. The copyright notice for Rhystic contributions does not imply that AI-generated material is necessarily protected by copyright; that depends on jurisdiction and human authorship.

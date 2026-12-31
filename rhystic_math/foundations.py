@@ -24,10 +24,24 @@ from ._inherited.level02_statistics import (
     sample_standard_error,
     required_sample_size,
 )
+from .native.information import (
+    shannon_entropy,
+    kl_divergence,
+    js_divergence,
+    conditional_entropy,
+    mutual_information,
+    beta_binomial_posterior,
+)
 
 NUMERAL = "I"
 TITLE = "Foundations"
 __all__ = [
+    "shannon_entropy",
+    "kl_divergence",
+    "js_divergence",
+    "conditional_entropy",
+    "mutual_information",
+    "beta_binomial_posterior",
     "bayes_rule",
     "bayes_posterior",
     "expected_sum",

@@ -32,10 +32,18 @@ from ._inherited.level05_time_series import (
     garch_forecast,
     garch_neg_loglik,
 )
+from .native.econometrics import (
+    newey_west_se,
+    ljung_box,
+    variance_ratio,
+)
 
 NUMERAL = "III"
 TITLE = "Financial Econometrics"
 __all__ = [
+    "newey_west_se",
+    "ljung_box",
+    "variance_ratio",
     "ols_beta",
     "ols_beta_one_variable",
     "ols_fit",

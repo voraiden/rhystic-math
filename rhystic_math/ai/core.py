@@ -92,6 +92,8 @@ def validate(entry: dict, arguments: Any) -> dict:
             raise ValueError(f"argument '{name}' exceeds the limit of {MAX_COUNT}")
         if name in ("n_steps", "n_paths") and isinstance(value, (int, float)):
             work *= max(value, 1)
+    if entry["tool"]["name"] == "simulate_gamblers_ruin" and arguments.get("target", 0) > 1_000:
+        raise ValueError("simulation too large: target above 1000 can take hours")
     if work > MAX_WORK:
         raise ValueError(f"simulation too large: n_steps * n_paths exceeds {MAX_WORK}")
     return arguments
@@ -142,7 +144,13 @@ def describe_function(name: str) -> dict:
     entry = tools().get(name)
     if entry is None:
         return {"error": f"unknown function '{name}'", "similar": [r["name"] for r in search_functions(name, limit=5)]}
-    return {"name": name, "description": entry["tool"]["description"], "input_schema": entry["tool"]["inputSchema"]}
+    from .. import metadata
+    from .registry import status_of
+
+    meta = metadata.get(name)
+    return {"name": name, "description": entry["tool"]["description"], "input_schema": entry["tool"]["inputSchema"],
+            "output_unit": meta["output_unit"], "domain": meta["domain"], "assumptions": meta["assumptions"],
+            "failure_cases": meta["failure_cases"], "verification": status_of(name)}
 
 
 def _schema(properties: dict, required: list[str]) -> dict:

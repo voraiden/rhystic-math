@@ -13,6 +13,9 @@ No new mathematical functions.
 | C002 | 2026-12-31 | Selection-bias and volatility-drag examples | Produced by Claude | Tests |
 | C003 | 2026-12-31 | Black-Scholes price verification | Produced by Claude | Numerical integration |
 | C004 | 2026-12-31 | AI integration layer and guides | Produced by Claude; specification from the maintainer | Tests, live local-model runs |
+| C005 | 2026-12-31 | Audit of inherited functions, corrections and reference tests | Produced by Claude; specification from the maintainer | NumPy, SciPy, statsmodels, scikit-learn, finite differences, simulation (AI-run) |
+| C006 | 2026-12-31 | Metadata registry and audit registry | Produced by Claude | Completeness tests |
+| C007 | 2026-12-31 | Established methods added in `rhystic_math/native/` | Produced by Claude | Reference and boundary tests (AI-run) |
 
 ## The maintainer's mathematical investigations
 None recorded yet. An entry here needs work the maintainer did and can explain, using the [template](templates/contribution-record.md).

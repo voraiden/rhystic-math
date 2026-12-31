@@ -13,13 +13,19 @@ Module: `rhystic_math.market_dynamics`
 
 | Function | Purpose |
 |---|---|
+| `amihud_illiquidity` | Amihud (2002): mean \|return\| / traded value. Units: 1 / currency; higher is less liquid. |
 | `as_quotes` | Bid and ask centred on the reservation price: (r - spread/2, r + spread/2). |
 | `book_imbalance` | I = Q_bid / (Q_bid + Q_ask), in [0, 1]. Above 0.5 the bid side is heavier. |
+| `garman_klass_volatility` | Garman-Klass (1980): 0.5 ln(H/L)^2 - (2 ln 2 - 1) ln(C/O)^2, averaged over bars. |
 | `half_spread_cost_bps` | Cost of crossing the spread once (half the spread), in bps. |
 | `implementation_shortfall` | Shortfall = paper P&L - real P&L, as a cost in currency (positive = you lost). |
 | `mid_price` | Mid price (bid + ask) / 2. |
 | `optimal_spread` | Avellaneda-Stoikov total spread = gamma sigma^2 (T - t) + (2/gamma) ln(1 + gamma/k). |
+| `parkinson_volatility` | Parkinson (1980): sigma^2 = mean(ln(H/L)^2) / (4 ln 2). |
+| `realized_volatility` | sqrt(mean(r^2) * periods_per_year): zero-mean realized volatility. |
 | `reservation_price` | Avellaneda-Stoikov reservation price r = s - q * gamma * sigma^2 * (T - t). |
+| `rogers_satchell_volatility` | Rogers-Satchell (1991): ln(H/C) ln(H/O) + ln(L/C) ln(L/O). Unaffected by drift. |
+| `roll_spread` | Roll (1984) effective spread: 2 sqrt(-Cov(dp_t, dp_{t-1})), in price units. |
 | `spread_bps` | Quoted spread in basis points of the mid: (ask - bid) / mid * 1e4. |
 | `sqrt_impact` | Square-root impact: dP/P = Y * sigma * sqrt(Q / V). |
 | `twap` | Time-weighted average price: equal slices over time, so the plain mean. |

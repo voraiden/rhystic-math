@@ -13,10 +13,16 @@ from ._inherited.level10_research_ml import (
     hmm_filter,
     fit_gaussian_hmm,
 )
+from .native.diagnostics import (
+    brier_score,
+    population_stability_index,
+)
 
 NUMERAL = "IX"
 TITLE = "Computational Intelligence"
 __all__ = [
+    "brier_score",
+    "population_stability_index",
     "precision",
     "recall",
     "f1_score",

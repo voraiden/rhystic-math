@@ -29,10 +29,18 @@ from ._inherited.level08_portfolio_risk import (
     ols_factor_loadings,
     fama_french_expected_excess,
 )
+from .native.pricing import (
+    binomial_option_price,
+    monte_carlo_option_price,
+    digital_option_price,
+)
 
 NUMERAL = "V"
 TITLE = "Asset Pricing"
 __all__ = [
+    "binomial_option_price",
+    "monte_carlo_option_price",
+    "digital_option_price",
     "d1_d2",
     "black_scholes_call",
     "black_scholes_put",

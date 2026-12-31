@@ -23,6 +23,7 @@ from typing import Any, Callable
 import numpy as np
 
 from . import DIVISIONS, __version__
+from .metadata.parameters import lookup
 
 PROTOCOL_VERSION = "2025-06-18"
 SERVER_NAME = "rhystic-math"
@@ -64,8 +65,8 @@ def _arg_docs(doc: str) -> dict[str, str]:
         return out
     current = None
     for line in m.group(1).splitlines():
-        hit = re.match(r"\s{4,}(\*?\w+)\s*(\([^)]*\))?:\s*(.*)", line)
-        if hit and len(line) - len(line.lstrip()) <= 8:
+        hit = re.match(r"\s{2,}(\*?\w+)\s*(\([^)]*\))?:\s*(.*)", line)
+        if hit and len(line) - len(line.lstrip()) <= 4:
             current = hit.group(1).lstrip("*")
             out[current] = hit.group(3).strip()
         elif current and line.strip():
@@ -95,7 +96,7 @@ def build_tools() -> dict[str, dict]:
             if _accepts_callable(fn):
                 continue
             doc = inspect.getdoc(fn) or ""
-            docs = _arg_docs("\n" + (fn.__doc__ or ""))
+            docs = _arg_docs("\n" + doc)
             props: dict[str, dict] = {}
             required: list[str] = []
             varargs = None
@@ -107,8 +108,11 @@ def build_tools() -> dict[str, dict]:
                     required.append(p.name)
                     continue
                 schema = dict(_schema_for(p.annotation))
-                if p.name in docs:
-                    schema["description"] = docs[p.name]
+                known = lookup(name, p.name)
+                unit = f"{known[0]} [{known[1]}]" if known else ""
+                text = ". ".join(t.rstrip(". ") for t in (docs.get(p.name), unit) if t)
+                if text:
+                    schema["description"] = text
                 elif "description" not in schema:
                     schema["description"] = "See the formula in the tool description."
                 if p.default is p.empty:
@@ -152,6 +156,17 @@ def to_jsonable(value: Any) -> Any:
     return value
 
 
+def _materialise(generator, limit: int = 100_000) -> list:
+    """Collect a generator's output, refusing results too large to return."""
+    items, size = [], 0
+    for item in generator:
+        size += sum(np.size(part) for part in (item if isinstance(item, tuple) else (item,)))
+        if size > limit:
+            raise ValueError(f"result has more than {limit} values; use the Python API")
+        items.append(item)
+    return items
+
+
 def call_tool(tools: dict, name: str, arguments: dict | None) -> dict:
     entry = tools.get(name)
     if entry is None:
@@ -165,6 +180,8 @@ def call_tool(tools: dict, name: str, arguments: dict | None) -> dict:
             result = entry["fn"](*values, **args)
         else:
             result = entry["fn"](**args)
+        if inspect.isgenerator(result):
+            result = _materialise(result)
     except Exception as exc:  # the AI should see the reason and retry with fixed inputs
         return {"content": [{"type": "text", "text": f"{type(exc).__name__}: {exc}"}], "isError": True}
     payload = to_jsonable(result)

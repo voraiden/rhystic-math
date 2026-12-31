@@ -46,4 +46,4 @@ DIVISIONS = (
 kelly_fraction = kelly_bet_fraction  # noqa: F405
 """Alias of :func:`kelly_bet_fraction`."""
 
-__version__ = "1.3.0"
+__version__ = "1.4.0"

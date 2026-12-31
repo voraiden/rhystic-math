@@ -47,7 +47,7 @@ This project is an ongoing learning initiative. Its purpose is not to promise fi
 
 <img alt="Architecture: Python, command line, MCP and compatibility interfaces over ten divisions and one set of implementations" src="assets/brand/diagrams/architecture.svg" width="100%">
 
-- **152 functions** across the ten divisions, on NumPy and SciPy only.
+- **184 functions** across the ten divisions, on NumPy and SciPy only.
 - **A strategy check** (`rhystic-check`) that asks whether a return series survives significance, selection-bias and drawdown tests.
 - **AI interfaces** (MCP, local REST, local models, tool schemas), so a model can call the functions instead of estimating numbers.
 - **A [formula reference](docs/formula-reference.md)** of 50 results with notes in each division.

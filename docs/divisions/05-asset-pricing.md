@@ -15,6 +15,7 @@ Module: `rhystic_math.asset_pricing`
 |---|---|
 | `alpha` | Alpha = realized return minus the CAPM expected return. |
 | `beta` | Beta = Cov(R_i, R_m) / Var(R_m). |
+| `binomial_option_price` | Cox-Ross-Rubinstein binomial tree price, European or American. |
 | `black_scholes_call` | European call price, C = S e^(-qT) N(d1) - K e^(-rT) N(d2). q is a continuous dividend yield (Merton), default 0. |
 | `black_scholes_put` | European put price, P = K exp(-rT) N(-d2) - S e^(-qT) N(-d1) (q = dividend yield, default 0). |
 | `breakeven_move` | One-day (dt) break-even move for a delta-hedged long gamma position. |
@@ -22,10 +23,12 @@ Module: `rhystic_math.asset_pricing`
 | `capm_expected_return` | CAPM: E[R_i] = rf + beta * (E[R_m] - rf). |
 | `d1_d2` | Black-Scholes d1 and d2. |
 | `delta` | Delta, dV/dS. Call: e^(-qT) N(d1). Put: e^(-qT) (N(d1) - 1). |
+| `digital_option_price` | Cash-or-nothing European option: payout * exp(-rT) N(±d2). |
 | `fama_french_expected_excess` | Model excess return: alpha + b*MKT + s*SMB + h*HML (error term has mean 0). |
 | `gamma` | Gamma, d2V/dS2 = pdf(d1) / (S sigma sqrt(T)). Same for call and put. |
 | `gamma_pnl` | Gamma P&L of a delta-hedged option over dt years. |
 | `implied_vol` | Implied volatility: the sigma with BS(sigma) = market price (Brent root find). |
+| `monte_carlo_option_price` | European price by exact simulation of the terminal price, with its standard error. |
 | `ols_factor_loadings` | OLS fit of R_i - rf = alpha + b*MKT + s*SMB + h*HML + eps. |
 | `option_pnl_taylor` | Option P&L ~ delta*dS + 0.5*gamma*dS^2 + theta*dt. |
 | `parity_gap` | Arbitrage gap (C - P) - (S - K exp(-rT)). Zero means no arbitrage. |

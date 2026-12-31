@@ -13,19 +13,23 @@ Module: `rhystic_math.research_methodology`
 
 | Function | Purpose |
 |---|---|
+| `benjamini_hochberg` | Benjamini-Hochberg adjusted p-values: controls the false discovery rate. |
 | `bonferroni_alpha` | Per-test threshold that keeps the family-wise error near alpha. |
 | `check_strategy` | Check a strategy's returns: Sharpe significance, deflation, drawdown, risk, Kelly, verdict. |
 | `deflated_sharpe_ratio` | Probability that the observed Sharpe ``sr`` beats the expected maximum Sharpe of ``n_trials`` unskilled trials (PSR with SR0 = expected_max_sharpe as benchmark). |
 | `expected_false_wins` | Expected number of fake winners: N * alpha. |
 | `expected_max_sharpe` | SR0: the Sharpe the luckiest of N worthless tries is expected to show. |
+| `holm_adjust` | Holm step-down adjusted p-values: controls the family-wise error under any dependence. |
 | `lag_signal` | Shift a signal forward in time so it is traded only after it is known. |
 | `min_track_record_length` | Observations needed for the PSR to reach ``confidence`` (per-period SR). |
 | `periods_for_t_stat` | Periods needed for a given Sharpe to reach t_target: T = (t / SR)^2. |
 | `prob_at_least_one_false_win` | P(at least one false win) = 1 - (1 - alpha)^N. |
 | `probabilistic_sharpe_ratio` | Probability that the true Sharpe is above ``sr_benchmark`` (per-period Sharpe). |
+| `purged_kfold_splits` | K-fold splits of ordered data with contiguous test blocks, purging and an embargo. |
 | `sharpe_p_value` | Normal-approximation p-value for a Sharpe t-stat. |
 | `sharpe_t_stat` | t-stat of a Sharpe ratio: t ~ SR * sqrt(T). |
-| `sharpe_t_stat_autocorr` | Sharpe t-stat with Lo (2002) autocorrelation-adjusted standard error. |
+| `sharpe_t_stat_autocorr` | Sharpe t-stat adjusted for autocorrelation with a Newey-West (Bartlett) correction. |
+| `stationary_bootstrap_indices` | Indices for one stationary-bootstrap resample (Politis-Romano 1994). |
 | `strategy_returns` | Per-period strategy return: position * asset return - cost * \|trade\|. |
 | `survivorship_bias` | Average return of survivors minus the average of everything that was ever listed. |
 | `tests_for_false_win_prob` | Number of tests at which P(>=1 false win) reaches target_prob. |

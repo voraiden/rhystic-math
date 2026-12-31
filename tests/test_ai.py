@@ -114,7 +114,7 @@ def test_rest_rejects_bad_requests(api):
 
 def test_rest_openapi_and_loopback_default(api):
     status, spec = http(f"{api}/openapi.json")
-    assert status == 200 and len(spec["paths"]) == 152
+    assert status == 200 and len(spec["paths"]) == len(core.tools()) + 2
     assert len(http(f"{api}/openapi-discovery.json")[1]["paths"]) == 3
     with pytest.raises(ValueError):
         rest.make_server(host="0.0.0.0", port=0)

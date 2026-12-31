@@ -49,7 +49,7 @@ def beta(asset_returns: ArrayLike, market_returns: ArrayLike) -> float:
     if a.ndim != 1 or a.shape != m.shape or a.size < 2:
         raise ValueError("need two 1-D series of equal length >= 2")
     var_m = np.var(m, ddof=1)
-    if var_m == 0:
+    if np.ptp(m) == 0:
         raise ValueError("market variance is zero")
     return float(np.cov(a, m, ddof=1)[0, 1] / var_m)
 
@@ -120,7 +120,7 @@ def sharpe_ratio(returns: ArrayLike, rf: float = 0.0) -> float:
     if r.ndim != 1 or r.size < 2:
         raise ValueError("need a 1-D series of length >= 2")
     sd = np.std(r, ddof=1)
-    if sd == 0:
+    if np.ptp(r) == 0:
         raise ValueError("zero volatility: Sharpe undefined")
     return float((np.mean(r) - rf) / sd)
 

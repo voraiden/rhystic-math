@@ -26,10 +26,20 @@ from ._inherited.check import (
     min_track_record_length,
     check_strategy,
 )
+from .native.validation import (
+    holm_adjust,
+    benjamini_hochberg,
+    purged_kfold_splits,
+    stationary_bootstrap_indices,
+)
 
 NUMERAL = "X"
 TITLE = "Research Methodology"
 __all__ = [
+    "holm_adjust",
+    "benjamini_hochberg",
+    "purged_kfold_splits",
+    "stationary_bootstrap_indices",
     "sharpe_t_stat",
     "sharpe_t_stat_autocorr",
     "sharpe_p_value",

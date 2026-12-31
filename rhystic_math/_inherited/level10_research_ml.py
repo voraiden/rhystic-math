@@ -169,6 +169,8 @@ def probabilistic_sharpe_ratio(sr: float, sr_benchmark: float, n_obs: int,
     """
     if n_obs < 2:
         raise ValueError("n_obs must be at least 2")
+    if not kurtosis >= skew ** 2 + 1.0 - 1e-9:
+        raise ValueError("impossible moments: kurtosis must be at least skew^2 + 1")
     var = 1.0 - skew * sr + (kurtosis - 1.0) / 4.0 * sr ** 2
     if var <= 0:
         raise ValueError("invalid skew/kurtosis for this Sharpe")
@@ -236,8 +238,10 @@ def classification_metrics(y_true, y_pred) -> dict:
     >>> classification_metrics([1, 0, 0, 0], [0, 0, 0, 0])["accuracy"]
     0.75
     """
-    t = np.asarray(y_true).astype(bool)
-    p = np.asarray(y_pred).astype(bool)
+    t, p = np.asarray(y_true), np.asarray(y_pred)
+    if not (np.isin(t, [0, 1]).all() and np.isin(p, [0, 1]).all()):
+        raise ValueError("labels must be 0 or 1")
+    t, p = t.astype(bool), p.astype(bool)
     if t.shape != p.shape or t.ndim != 1 or t.size == 0:
         raise ValueError("y_true and y_pred must be non-empty 1-D arrays of equal length")
     tp = int(np.sum(t & p))
@@ -271,6 +275,8 @@ def stationary_distribution(P) -> np.ndarray:
     """
     P = _check_transition(P)
     w, v = np.linalg.eig(P.T)
+    if int(np.sum(np.abs(w - 1.0) < 1e-9)) > 1:
+        raise ValueError("the chain has more than one closed class: no unique stationary distribution")
     pi = np.real(v[:, np.argmin(np.abs(w - 1.0))])
     pi = np.abs(pi)
     return pi / pi.sum()
@@ -317,13 +323,15 @@ def hmm_filter(returns, P, means, stds, init=None) -> np.ndarray:
     pi0 = stationary_distribution(P) if init is None else np.asarray(init, dtype=float)
     if pi0.shape != (k,) or (pi0 < 0).any() or not np.isclose(pi0.sum(), 1.0):
         raise ValueError("init must be a probability vector with one entry per state")
-    lik = _gauss(r, mu, sd)
+    # log densities, so an outlier cannot underflow every state to zero
+    loglik = -0.5 * ((r[:, None] - mu[None, :]) / sd[None, :]) ** 2 - np.log(sd[None, :])
     out = np.empty((r.size, k))
     prior = pi0
     for t in range(r.size):
-        post = prior * lik[t]
-        s = post.sum()
-        post = post / s if s > 0 else np.full(k, 1.0 / k)
+        with np.errstate(divide="ignore"):
+            logpost = np.log(prior) + loglik[t]
+        post = np.exp(logpost - logpost.max())
+        post /= post.sum()
         out[t] = post
         prior = post @ P
     return out
@@ -347,6 +355,8 @@ def fit_gaussian_hmm(returns, n_states: int = 2, n_iter: int = 100, seed: int = 
         raise ValueError("returns must be 1-D with at least 10 observations")
     if k < 2:
         raise ValueError("n_states must be at least 2")
+    if np.ptp(r) == 0:
+        raise ValueError("returns have zero variance")
     rng = np.random.default_rng(seed)
     qs = np.quantile(r, (np.arange(k) + 0.5) / k)
     mu = qs + rng.normal(0, r.std() * 0.01, k)
@@ -382,5 +392,15 @@ def fit_gaussian_hmm(returns, n_states: int = 2, n_iter: int = 100, seed: int = 
         if abs(ll - ll_old) < 1e-8:
             break
         ll_old = ll
+    # log-likelihood of the parameters actually returned
+    lik = np.maximum(_gauss(r, mu, sd), 1e-300)
+    a = pi0 * lik[0]
+    ll = float(np.log(a.sum()))
+    a = a / a.sum()
+    for t in range(1, n):
+        a = (a @ P) * lik[t]
+        total = a.sum()
+        ll += float(np.log(total))
+        a = a / total
     order = np.argsort(mu)
     return P[np.ix_(order, order)], mu[order], sd[order], ll

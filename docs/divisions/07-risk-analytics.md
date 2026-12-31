@@ -13,6 +13,10 @@ Module: `rhystic_math.risk_analytics`
 
 | Function | Purpose |
 |---|---|
+| `christoffersen_test` | Christoffersen independence test: do VaR exceptions cluster? (LR, chi-squared 1.) |
+| `historical_expected_shortfall` | Average loss over exactly the worst (1 - confidence) fraction of observations. |
+| `historical_var` | Historical value at risk: minus the empirical (1 - confidence) quantile (linear interpolation). |
+| `kupiec_test` | Kupiec proportion-of-failures test of VaR coverage (likelihood ratio, chi-squared 1). |
 | `max_drawdown` | Largest peak-to-trough fall of an equity curve, as a positive fraction. |
 | `parametric_es` | Normal expected shortfall = sigma * phi(z) / (1 - c) * V. |
 | `parametric_var` | Normal VaR = z * sigma * V (z = 1.645 at 95%; exact quantile used). |

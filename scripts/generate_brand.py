@@ -180,7 +180,7 @@ def main(font_dir):
     svg("diagrams/research-pipeline.svg", 1200, 360, pipe, "Research pipeline")
 
     mcp = header("INTEGRATION", "Model Context Protocol")
-    mcp += box(48, 170, 260, 110, "AI client", "asks in plain words") + box(470, 170, 260, 110, "rhystic-mcp", "150 tools · stdio", True)
+    mcp += box(48, 170, 260, 110, "AI client", "asks in plain words") + box(470, 170, 260, 110, "rhystic-mcp", "182 tools · stdio", True)
     mcp += box(892, 170, 260, 110, "rhystic_math", "tested functions")
     mcp += arrow(308, 205, 470, 205) + arrow(470, 248, 308, 248) + arrow(730, 205, 892, 205) + arrow(892, 248, 730, 248)
     mcp += mono.text("tools/call", 389, 193, 13, SILVER, 0, "middle") + mono.text("result", 389, 270, 13, SILVER, 0, "middle")

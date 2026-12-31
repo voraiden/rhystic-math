@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.4.0] - 2026-12-31
+
+### Added
+- 32 functions in `rhystic_math/native/` (established methods, AI-assisted), for 184 in total.
+- Metadata registry (`rhystic_math/metadata/`): formula, units, domain, assumptions, failure cases, references and complexity for every function.
+- [Mathematical audit registry](docs/audit-registry.md), independent reference tests and one regression test per corrected defect.
+- `q` (dividend yield) on the put-call parity functions.
+
+### Fixed
+- Defects in inherited functions, listed per function in the audit registry. Several now raise `ValueError` where they returned a wrong or meaningless number.
+- MCP parameter descriptions were lost on Python 3.13.
+- `walk_forward_splits` could not be called through MCP or REST.
+
 ## [1.3.0] - 2026-12-31
 
 ### Added

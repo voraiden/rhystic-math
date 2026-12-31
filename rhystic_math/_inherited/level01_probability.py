@@ -6,6 +6,7 @@ Depends only on numpy and scipy.
 """
 from __future__ import annotations
 
+import math
 from typing import Sequence
 
 import numpy as np
@@ -65,7 +66,11 @@ def bayes_rule(p_b_given_a: float, p_a: float, p_b: float) -> float:
     p_b = _prob(p_b, "p_b")
     if p_b == 0.0:
         raise ValueError("p_b must be greater than 0")
-    post = p_b_given_a * p_a / p_b
+    # P(B) is bounded by the joint P(B and A) below and by that plus P(not A) above.
+    joint = p_b_given_a * p_a
+    if p_b > joint + (1.0 - p_a) + 1e-12:
+        raise ValueError("inconsistent inputs: p_b is larger than these likelihood and prior allow")
+    post = joint / p_b
     if post > 1.0 + 1e-12:
         raise ValueError("inconsistent inputs: posterior above 1")
     return min(post, 1.0)
@@ -156,8 +161,8 @@ def variance(values: Sequence[float], probs: Sequence[float] | None = None) -> f
         if not np.isclose(p.sum(), 1.0):
             raise ValueError("probs must sum to 1")
     ex = float(np.dot(p, x))
-    ex2 = float(np.dot(p, x * x))
-    return max(ex2 - ex * ex, 0.0)
+    # Centred form: E[X^2] - E[X]^2 cancels catastrophically when |E[X]| >> std.
+    return float(np.dot(p, (x - ex) ** 2))
 
 
 def variance_of_sum(var_x: float, var_y: float, cov_xy: float) -> float:
@@ -170,9 +175,9 @@ def variance_of_sum(var_x: float, var_y: float, cov_xy: float) -> float:
     """
     if var_x < 0 or var_y < 0:
         raise ValueError("variances must be non-negative")
-    if abs(cov_xy) > np.sqrt(var_x * var_y) + 1e-12:
+    if not abs(cov_xy) <= np.sqrt(var_x) * np.sqrt(var_y) * (1.0 + 1e-12):
         raise ValueError("|cov| cannot exceed sqrt(var_x * var_y)")
-    return float(var_x + var_y + 2.0 * cov_xy)
+    return float(max(var_x + var_y + 2.0 * cov_xy, 0.0))
 
 
 # ------------------------------------------------------ 1.4 Total expectation
@@ -228,8 +233,8 @@ def poisson_pmf(k, lam: float):
     >>> round(poisson_pmf(2, 3.0), 4)
     0.224
     """
-    if lam < 0:
-        raise ValueError("lam must be non-negative")
+    if not (np.isfinite(lam) and lam >= 0):
+        raise ValueError("lam must be finite and non-negative")
     ka = np.asarray(k)
     if np.any(ka < 0) or np.any(ka != np.floor(ka)):
         raise ValueError("k must be integers >= 0")
@@ -243,8 +248,8 @@ def poisson_cdf(k: int, lam: float) -> float:
     >>> round(poisson_cdf(2, 3.0), 4)
     0.4232
     """
-    if lam < 0:
-        raise ValueError("lam must be non-negative")
+    if not (np.isfinite(lam) and lam >= 0):
+        raise ValueError("lam must be finite and non-negative")
     if int(k) != k or k < 0:
         raise ValueError("k must be an integer >= 0")
     return float(stats.poisson.cdf(k, lam))
@@ -258,7 +263,7 @@ def normal_coverage(k: float) -> float:
     """
     if k < 0:
         raise ValueError("k must be non-negative")
-    return float(stats.norm.cdf(k) - stats.norm.cdf(-k))
+    return math.erf(float(k) / math.sqrt(2.0))
 
 
 def coupon_collector_expectation(n: int) -> float:

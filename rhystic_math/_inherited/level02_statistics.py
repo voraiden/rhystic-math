@@ -119,9 +119,10 @@ def sharpe_t_stat(sharpe: ArrayLike, periods: ArrayLike) -> Union[float, np.ndar
 
 
 def sharpe_t_stat_autocorr(returns: ArrayLike, max_lag: int | None = None) -> float:
-    """Sharpe t-stat with Lo (2002) autocorrelation-adjusted standard error.
+    """Sharpe t-stat adjusted for autocorrelation with a Newey-West (Bartlett) correction.
 
-    Lo's iid standard error ignores serial correlation, which inflates t for
+    This corrects the standard error of the mean only; it ignores the estimation
+    error of the standard deviation that Lo (2002) also treats. The iid formula ignores serial correlation, which inflates t for
     trending (positively autocorrelated) returns. Here
     t = SR * sqrt(T) / eta, eta = sqrt(1 + 2 * sum_{k=1..q} (1 - k/(q+1)) rho_k),
     with sample autocorrelations rho_k and Bartlett weights (keeps eta positive).
@@ -141,7 +142,7 @@ def sharpe_t_stat_autocorr(returns: ArrayLike, max_lag: int | None = None) -> fl
     if T < 3:
         raise ValueError("need at least 3 returns")
     sd = r.std(ddof=1)
-    if sd == 0:
+    if np.ptp(r) == 0:
         raise ValueError("returns have zero variance")
     q = int(T ** (1.0 / 3.0)) if max_lag is None else int(max_lag)
     if q < 0 or q >= T:
@@ -210,7 +211,9 @@ def ols_beta(X: ArrayLike, y: ArrayLike, add_intercept: bool = False) -> np.ndar
         A = np.column_stack([np.ones(A.shape[0]), A])
     if A.shape[0] < A.shape[1]:
         raise ValueError("need at least as many rows as columns")
-    beta, *_ = np.linalg.lstsq(A, yy, rcond=None)
+    beta, _, rank, _ = np.linalg.lstsq(A, yy, rcond=None)
+    if rank < A.shape[1]:
+        raise ValueError("X is rank deficient (collinear columns): coefficients are not unique")
     return beta
 
 
@@ -227,7 +230,7 @@ def ols_beta_one_variable(x: ArrayLike, y: ArrayLike) -> float:
     if a.size < 2:
         raise ValueError("need at least 2 observations")
     var = np.var(a, ddof=1)
-    if var == 0:
+    if np.ptp(a) == 0:
         raise ValueError("x has zero variance")
     return float(np.cov(a, b, ddof=1)[0, 1] / var)
 
@@ -265,10 +268,10 @@ def correlation(x: ArrayLike, y: ArrayLike) -> float:
         raise ValueError("need at least 2 observations")
     da = a - a.mean()
     db = b - b.mean()
-    denom = math.sqrt(float(da @ da) * float(db @ db))
-    if denom == 0:
+    denom = math.sqrt(float(da @ da)) * math.sqrt(float(db @ db))
+    if np.ptp(a) == 0 or np.ptp(b) == 0 or denom == 0:
         raise ValueError("zero variance: correlation is undefined")
-    return float(da @ db / denom)
+    return float(np.clip(da @ db / denom, -1.0, 1.0))
 
 
 def r_squared(y: ArrayLike, y_pred: ArrayLike) -> float:
@@ -282,7 +285,7 @@ def r_squared(y: ArrayLike, y_pred: ArrayLike) -> float:
     if a.size != p.size:
         raise ValueError("y and y_pred must have the same length")
     ss_tot = float(((a - a.mean()) ** 2).sum())
-    if ss_tot == 0:
+    if np.ptp(a) == 0:
         raise ValueError("y has zero variance: R^2 is undefined")
     ss_res = float(((a - p) ** 2).sum())
     return 1.0 - ss_res / ss_tot
@@ -303,7 +306,9 @@ def prob_at_least_one_false_win(
     n = np.asarray(n_tests, dtype=float)
     if np.any(n < 0):
         raise ValueError("n_tests must be >= 0")
-    out = 1.0 - (1.0 - alpha) ** n
+    with np.errstate(divide="ignore", invalid="ignore"):
+        # expm1/log1p keep precision when alpha is tiny
+        out = np.where(n == 0, 0.0, -np.expm1(n * np.log1p(-alpha)))
     return float(out) if out.ndim == 0 else out
 
 
@@ -330,7 +335,7 @@ def tests_for_false_win_prob(target_prob: float, alpha: float = 0.05) -> float:
         raise ValueError("target_prob must be in [0, 1)")
     if not 0.0 < alpha < 1.0:
         raise ValueError("alpha must be in (0, 1)")
-    return math.log(1.0 - target_prob) / math.log(1.0 - alpha)
+    return math.log1p(-target_prob) / math.log1p(-alpha)
 
 
 def expected_false_wins(n_tests: float, alpha: float = 0.05) -> float:

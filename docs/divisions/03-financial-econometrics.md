@@ -29,15 +29,18 @@ Module: `rhystic_math.financial_econometrics`
 | `half_life` | Half-life in bars of a spread with ds_t = lambda * s_{t-1} + e_t. |
 | `half_life_from_series` | Estimate lambda from the spread, then return its half-life (inf if not reverting). |
 | `hedge_ratio` | OLS fit ln A = c + beta ln B. Returns (beta, intercept). |
+| `ljung_box` | Ljung-Box Q = n(n+2) sum rho_k^2/(n-k), chi-squared with `lags` degrees of freedom. |
 | `log_returns` | Log returns r_t = ln(P_t / P_{t-1}). They add up over time. |
 | `mackinnon_coint_crit` | MacKinnon (2010) finite-sample critical values for Engle-Granger, 2 variables, constant. |
 | `mean_reversion_speed` | lambda from ds_t = lambda * s_{t-1} + c + e_t (OLS). Negative means reverting. |
+| `newey_west_se` | OLS with Newey-West (Bartlett kernel) heteroskedasticity and autocorrelation robust errors. |
 | `ols_beta` | OLS weights beta = (X'X)^-1 X'y, solved with least squares. |
 | `ols_beta_one_variable` | One-variable slope: beta = Cov(x, y) / Var(x). |
 | `ols_fit` | Fit y = alpha + beta x. Returns (alpha, beta, r_squared). |
 | `r_squared` | R^2 = 1 - SS_res / SS_tot. |
 | `simple_returns` | Simple returns P_t / P_{t-1} - 1. |
 | `spread` | Spread s = ln A - beta ln B. If beta is None it is estimated by OLS. |
+| `variance_ratio` | Lo-MacKinlay variance ratio VR(q) = Var(q-period return) / (q Var(1-period return)). |
 <!-- functions:end -->
 
 ## Formula notes

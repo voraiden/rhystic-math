@@ -25,6 +25,8 @@ def test_old_module_path_is_the_same_object(name):
 
 def test_every_function_is_in_exactly_one_division():
     modules = [__import__(f"rhystic_math._inherited.{n}", fromlist=["_"]) for n in LEVELS] + [check]
+    modules += [__import__(f"rhystic_math.native.{p.stem}", fromlist=["_"])
+                for p in (ROOT / "rhystic_math" / "native").glob("[a-z]*.py")]
     expected = {
         name
         for module in modules
@@ -41,8 +43,9 @@ def test_old_top_level_names_match():
         assert getattr(qtmath, name) is getattr(rm, name)
 
 
-def test_tool_count_is_unchanged():
-    assert len(mcp_server.build_tools()) == 150
+def test_every_json_callable_function_is_a_tool():
+    functions = {name for division in rm.DIVISIONS for name in division.__all__}
+    assert set(mcp_server.build_tools()) == functions - {"gradient_descent", "jensen_gap"}
 
 
 @pytest.mark.parametrize("module", ["rhystic_math.mcp_server", "qtmath.mcp_server"])

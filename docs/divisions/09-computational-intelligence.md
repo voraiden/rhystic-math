@@ -13,11 +13,13 @@ Module: `rhystic_math.computational_intelligence`
 
 | Function | Purpose |
 |---|---|
+| `brier_score` | Mean squared error of probability forecasts for 0/1 outcomes; 0 is perfect. |
 | `classification_metrics` | Confusion counts, accuracy, precision, recall and F1 for 0/1 labels. |
 | `expected_duration` | Expected number of periods a regime lasts once entered: 1 / (1 - P_ii). |
 | `f1_score` | F1 = 2PR / (P + R), the harmonic mean of precision and recall. |
 | `fit_gaussian_hmm` | Fit a Gaussian HMM with Baum-Welch (EM). Returns (P, means, stds, log_likelihood). |
 | `hmm_filter` | Filtered state probabilities P(s_t \| r_1..r_t) for a Gaussian HMM. |
+| `population_stability_index` | PSI = sum (a_i - e_i) ln(a_i / e_i) over quantile bins of the reference sample. |
 | `precision` | P = TP / (TP + FP): how often a 'yes' is right. Returns 0.0 if there are no 'yes'. |
 | `recall` | R = TP / (TP + FN): how many real winners you catch. Returns 0.0 if none exist. |
 | `stationary_distribution` | Long-run share of time spent in each state: pi P = pi. |

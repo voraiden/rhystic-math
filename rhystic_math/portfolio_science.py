@@ -26,10 +26,20 @@ from ._inherited.level08_portfolio_risk import (
     kelly_bet_fraction,
     kelly_continuous,
 )
+from .native.portfolio import (
+    risk_contributions,
+    risk_parity_weights,
+    effective_number_of_assets,
+    diversification_ratio,
+)
 
 NUMERAL = "VI"
 TITLE = "Portfolio Science"
 __all__ = [
+    "risk_contributions",
+    "risk_parity_weights",
+    "effective_number_of_assets",
+    "diversification_ratio",
     "portfolio_variance",
     "portfolio_volatility",
     "two_asset_volatility",

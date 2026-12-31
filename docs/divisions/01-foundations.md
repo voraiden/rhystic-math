@@ -15,17 +15,23 @@ Module: `rhystic_math.foundations`
 |---|---|
 | `bayes_posterior` | Posterior P(A \| positive) with the evidence expanded by total probability. |
 | `bayes_rule` | P(A \| B) = P(B \| A) P(A) / P(B). |
+| `beta_binomial_posterior` | Posterior of a success probability: Beta(a + successes, b + failures). |
+| `conditional_entropy` | H(Y \| X) for a joint table with X along rows and Y along columns. |
 | `coupon_collector_expectation` | Expected rolls to see all n faces (coupon collector): n * (1 + 1/2 + ... + 1/n). |
 | `expected_fixed_points` | Expected number of cards in their own spot after a random shuffle of n cards. |
 | `expected_portfolio_pnl` | Expected P&L of a book = sum of weight * expected P&L per position. |
 | `expected_sum` | E[X1 + ... + Xn] = sum of E[Xi], dependence does not matter. |
 | `expected_trials_until_success` | Expected number of independent trials until the first success: 1 / p. |
 | `geometric_pmf` | P(first success on trial k) = (1 - p)^(k-1) p, k = 1, 2, ... |
+| `js_divergence` | Jensen-Shannon divergence: mean KL divergence of p and q from their midpoint. |
+| `kl_divergence` | Relative entropy D(p \|\| q) = sum p log(p / q). Infinite if q is 0 where p is not. |
+| `mutual_information` | I(X; Y) = sum p(x,y) log[p(x,y) / (p(x) p(y))] for a joint probability table. |
 | `normal_coverage` | Probability a normal variable lands within k standard deviations of its mean. |
 | `poisson_cdf` | P(K <= k) for a Poisson(lam), e.g. chance of at most k orders in an interval. |
 | `poisson_pmf` | Poisson P(K = k) = lam^k e^(-lam) / k! (k scalar or array of ints >= 0). |
 | `required_sample_size` | Observations needed so that sigma / sqrt(n) equals target_se. |
 | `sample_standard_error` | Standard error of the mean of a sample (uses ddof=1). |
+| `shannon_entropy` | Shannon entropy H = -sum p log p, in bits for base 2. |
 | `standard_error` | Standard error of a mean: SE = sigma / sqrt(n). |
 | `total_expectation` | E[X] = sum over scenarios of P(Y = y) * E[X \| Y = y]. |
 | `variance` | Var(X) = E[X^2] - (E[X])^2 for a discrete distribution. |

@@ -305,8 +305,11 @@ def gamblers_ruin_unfair(start: int, target: int, p: float) -> float:
         return 0.0
     if p == 1.0:
         return 1.0
-    r = (1 - p) / p
-    return float((1 - r**start) / (1 - r**target))
+    # (1 - r^s) / (1 - r^t) with r = q/p, arranged so large powers cannot overflow
+    log_r = math.log1p(-p) - math.log(p)
+    if log_r < 0:
+        return float(math.expm1(start * log_r) / math.expm1(target * log_r))
+    return float(math.exp((start - target) * log_r) * math.expm1(-start * log_r) / math.expm1(-target * log_r))
 
 
 def simulate_gamblers_ruin(
