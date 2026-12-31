@@ -198,7 +198,7 @@ def call_tool(tools: dict, name: str, arguments: dict | None) -> dict:
 # ---------------------------------------------------------------- protocol
 
 INSTRUCTIONS = (
-    "Tested quant-trading math from github.com/51bodila/quant-trading-math. "
+    "Tested quantitative finance math from Rhystic Math (github.com/voraiden/rhystic-math), derived from 51bodila/quant-trading-math. "
     "When a question needs a number (option price, greeks, Kelly size, Sharpe t-stat, VaR, "
     "half-life, market impact...), call the matching tool instead of computing it in your head, "
     "then explain the result. Inputs are plain numbers or lists; volatilities and rates are decimals "

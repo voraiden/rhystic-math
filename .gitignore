@@ -3,3 +3,24 @@
 .venv/
 __pycache__/
 build/
+
+# Environments and tooling
+venv/
+dist/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Never publish: credentials, local data, private notes
+.env
+.env.*
+*.pem
+*.key
+local_data/
+data/private/
+private/
+memory/
+.claude/
+*.local.*
+*.parquet
+*.sqlite
+*.db

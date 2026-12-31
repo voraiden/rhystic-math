@@ -5,7 +5,7 @@ description: The math behind quant trading bots, 10 levels and 50 formulas, with
 
 # Quant trading math
 
-Repo: https://github.com/51bodila/quant-trading-math · Python package `qtmath` (numpy + scipy only).
+Repo: https://github.com/voraiden/rhystic-math (derived from 51bodila/quant-trading-math) · Python package `qtmath` (numpy + scipy only).
 
 ## When you work on a trading system
 
