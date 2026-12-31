@@ -11,7 +11,8 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .core import DISCOVERY_TOOLS, dispatch, openai_tools
+from .core import DISCOVERY_TOOLS, dispatch, openai_tools, tools
+from .guard import Guard
 
 DEFAULT_URLS = {"ollama": "http://127.0.0.1:11434", "openai": "http://127.0.0.1:1234/v1"}
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
@@ -81,6 +82,9 @@ class Agent:
     log_dir: Path | None = None
     on_call: object = None        # callable(tool, arguments, output), for display
     messages: list = field(default_factory=list)
+    allow_inferred: bool = False  # run calls with values not found in the request
+    audit: list = field(default_factory=list)      # one record per call_function in the last question
+    _guard: Guard = field(default_factory=lambda: Guard(""), repr=False)
 
     def __post_init__(self):
         if self.provider not in DEFAULT_URLS:
@@ -133,12 +137,58 @@ class Agent:
             handle.write(json.dumps(line, default=str) + "\n")
 
     def _run_tool(self, name: str, arguments) -> str:
-        output = dispatch(name, arguments)
+        output = self._checked_call(arguments) if name == "call_function" else dispatch(name, arguments)
         self._log("tool", tool=name, arguments=arguments, output=output)
         if self.on_call:
             self.on_call(name, arguments, output)
         text = json.dumps(output)
         return text if len(text) <= MAX_RESULT_CHARS else text[:MAX_RESULT_CHARS] + " ...[truncated]"
+
+    def _checked_call(self, arguments) -> dict:
+        """Guard, execute and audit one call_function request."""
+        proposed, violations, warnings, inner = arguments, [], [], None
+        try:
+            outer = json.loads(arguments) if isinstance(arguments, str) else arguments
+            inner = outer.get("arguments", {})
+            inner = json.loads(inner or "{}") if isinstance(inner, str) else inner
+            function = str(outer.get("name", ""))
+        except (json.JSONDecodeError, AttributeError):
+            function = ""
+        if isinstance(inner, dict):
+            entry = tools().get(function)
+            props = entry["tool"]["inputSchema"]["properties"] if entry else {}
+            violations, warnings = self._guard.review(inner, {k: v["default"] for k, v in props.items() if "default" in v})
+        if violations:
+            output = {"ok": False, "error_kind": "rejected_by_guard", "violations": violations,
+                      "error": "Not run: some arguments are not the user's values. Do not adjust or invent values. "
+                               "Ask the user for the missing or invalid ones."}
+        else:
+            output = dispatch("call_function", arguments)
+            if output.get("error_kind") == "math_domain" and isinstance(inner, dict):
+                self._guard.note_math_error(inner)
+        ran = output.get("ok", False)
+        self.audit.append({
+            "function": function, "proposed_arguments": inner if inner is not None else proposed,
+            "validated_arguments": inner if ran else None, "rejected_arguments": None if ran else inner,
+            "result": output.get("result"), "warnings": warnings, "violations": violations,
+            "status": "executed" if ran else output.get("error_kind", "invalid_input"),
+            "error": output.get("error")})
+        return {**output, "warnings": warnings} if warnings else output
+
+    def _finish(self, question: str, answer: str) -> str:
+        """Append what the code observed, so a model cannot silently drop a rejection or a warning."""
+        notes = []
+        for record in self.audit:
+            if record["status"] != "executed":
+                notes.append(f"{record['function']} was not run or failed ({record['status']}): {record['error']}")
+                notes += [f"  {v['code']}: {v['parameter']} requested {v['requested']}, model proposed {v['proposed']}"
+                          for v in record["violations"]]
+            else:
+                notes += [f"{record['function']}: {w}; check it" for w in record["warnings"]]
+        if notes:
+            answer += "\n\n[Checked by Rhystic Math, not written by the model]\n" + "\n".join(f"- {n}" for n in notes)
+        self._log("audit", request=question, calls=self.audit, answer=answer)
+        return answer
 
     def ask(self, question: str) -> str:
         """Answer one question with at most `max_steps` model turns."""
@@ -146,6 +196,8 @@ class Agent:
             self.prepare()
             self.messages = [{"role": "system", "content": self._system()}]
         checkpoint = len(self.messages)
+        self._guard = Guard(question, self._guard.current | self._guard.history, self.allow_inferred)
+        self.audit = []
         self.messages.append({"role": "user", "content": question})
         self._log("question", text=question, mode=self.mode)
         try:
@@ -167,16 +219,14 @@ class Agent:
                     if calls:
                         continue
                     if content.strip():
-                        self._log("answer", text=content)
-                        return content.strip()
+                        return self._finish(question, content.strip())
                     self.messages.append({"role": "user", "content": "Give your answer or call a tool."})
                     continue
                 parsed = _first_json(content)
                 if parsed is None:
                     self.messages.append({"role": "user", "content": "Reply with one JSON object as instructed."})
                 elif "final" in parsed:
-                    self._log("answer", text=str(parsed["final"]))
-                    return str(parsed["final"])
+                    return self._finish(question, str(parsed["final"]))
                 else:
                     result = self._run_tool(str(parsed["tool"]), parsed.get("arguments", {}))
                     self.messages.append({"role": "user", "content": f"Tool result: {result}"})
@@ -185,4 +235,4 @@ class Agent:
             self._log("interrupted" if isinstance(exc, KeyboardInterrupt) else "error", text=str(exc))
             raise
         self._log("step_limit", steps=self.max_steps)
-        return f"Stopped after {self.max_steps} model turns without a final answer."
+        return self._finish(question, f"Stopped after {self.max_steps} model turns without a final answer.")

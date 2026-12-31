@@ -187,10 +187,11 @@ def _check_cov(mu, cov):
     n = mu.shape[0] if mu.ndim == 1 else -1
     if mu.ndim != 1 or cov.shape != (n, n):
         raise ValueError("mu must be (n,) and cov (n,n)")
-    if not np.allclose(cov, cov.T):
+    if not np.allclose(cov, cov.T, rtol=1e-8, atol=1e-12 * np.abs(cov).max(initial=0.0)):
         raise ValueError("cov must be symmetric")
-    if np.min(np.linalg.eigvalsh(cov)) <= 0:
-        raise ValueError("cov must be positive definite")
+    lam = np.linalg.eigvalsh(cov)
+    if lam.min() <= 1e-12 * max(lam.max(), 0.0):
+        raise ValueError("cov is singular or not positive definite")
     return mu, cov
 
 

@@ -37,6 +37,8 @@ REJECTED = {
     "pca_components": lambda: rm.pca_components([[1, 2], [2, 1]]),
     "condition_number": lambda: rm.condition_number(ASYMMETRIC),
     "min_variance_weights": lambda: rm.min_variance_weights(ASYMMETRIC),
+    "mean_variance_weights": lambda: rm.mean_variance_weights([0.1, 0.2], [[1, 1], [1, 1 + 1e-15]]),
+    "mean_variance_weights_budget": lambda: rm.mean_variance_weights_budget([0.1, 0.2], INDEFINITE),
     "equality_constrained_quadratic": lambda: rm.equality_constrained_quadratic(
         [[1, 0], [0, -1]], [0, 0], [[1, 0]], [1]),
     "garch_next_variance": lambda: rm.garch_next_variance(0.01, 1e-4, NAN, 0.1, 0.8),

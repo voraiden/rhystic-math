@@ -28,6 +28,23 @@ def _show(tool, arguments, output):
     print(f"  [{tool} {json.dumps(arguments)[:200]}] {status}{detail}", file=sys.stderr)
 
 
+def review(log_dir: Path) -> int:
+    count = 0
+    for path in sorted(log_dir.glob("*.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            record = json.loads(line)
+            if record.get("event") != "audit":
+                continue
+            count += 1
+            print(f"{record['time']}  {record['model']}\n  request: {record['request']}")
+            for call in record["calls"]:
+                print(f"  {call['status']}: {call['function']} {json.dumps(call['proposed_arguments'])}")
+                detail = call["result"] if call["status"] == "executed" else call["error"]
+                print(f"    -> {json.dumps(detail)[:300]}")
+    print(f"{count} audited question(s) in {log_dir}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="rhystic-ai", description="Use Rhystic Math with a local model.")
     ap.add_argument("--provider", default="ollama", choices=["ollama", "openai"],
@@ -47,6 +64,9 @@ def main(argv=None) -> int:
     ap.add_argument("--serve", action="store_true", help="run the local REST API")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--export", choices=["jsonschema", "openai", "registry", "openapi"])
+    ap.add_argument("--allow-inferred", action="store_true",
+                    help="let calls run with values that are not in your question (they are still flagged)")
+    ap.add_argument("--review", action="store_true", help="print the audit records of past questions")
     a = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -55,6 +75,8 @@ def main(argv=None) -> int:
     if a.export:
         print(json.dumps(export(a.export), indent=1))
         return 0
+    if a.review:
+        return review(Path(a.log_dir))
     if a.serve:
         from .rest import make_server
 
@@ -73,7 +95,8 @@ def main(argv=None) -> int:
         ap.error("that URL is not local; pass --allow-remote if you mean to send prompts off this machine")
 
     agent = Agent(a.model, a.provider, a.url, a.mode, max(1, min(a.max_steps, 30)), a.timeout, a.num_ctx,
-                  a.max_tokens, a.think, None if a.no_log else Path(a.log_dir), _show)
+                  a.max_tokens, a.think, None if a.no_log else Path(a.log_dir), _show,
+                  allow_inferred=a.allow_inferred)
     try:
         if a.prompt:
             print(agent.ask(a.prompt))

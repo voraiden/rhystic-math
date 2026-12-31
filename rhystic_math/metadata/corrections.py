@@ -29,6 +29,8 @@ CORRECTIONS = {
     "condition_number": "Read only one triangle of an asymmetric matrix and returned a wrong value.",
     "min_variance_weights": "Inherits the symmetry and positive semi-definite checks.",
     "equality_constrained_quadratic": "Returned a saddle point as the minimum when Q was indefinite; now checks the feasible directions.",
+    "mean_variance_weights": "A numerically singular covariance returned weights of order 1e13; now raises.",
+    "mean_variance_weights_budget": "A numerically singular covariance returned weights of order 1e13; now raises.",
     "adf_test": "Used asymptotic critical values at every sample size; now MacKinnon finite-sample values.",
     "garch_next_variance": "NaN parameters were accepted.",
     "garch_long_run_variance": "NaN parameters were accepted.",

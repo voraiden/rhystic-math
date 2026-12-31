@@ -16,6 +16,7 @@ No new mathematical functions.
 | C005 | 2026-12-31 | Audit of inherited functions, corrections and reference tests | Produced by Claude; specification from the maintainer | NumPy, SciPy, statsmodels, scikit-learn, finite differences, simulation (AI-run) |
 | C006 | 2026-12-31 | Metadata registry and audit registry | Produced by Claude | Completeness tests |
 | C007 | 2026-12-31 | Established methods added in `rhystic_math/native/` | Produced by Claude | Reference and boundary tests (AI-run) |
+| C008 | 2026-12-31 | Deterministic checks and audit records at the model boundary | Produced by Claude; requirement from the maintainer | Tests and live local-model runs (AI-run) |
 
 ## The maintainer's mathematical investigations
 None recorded yet. An entry here needs work the maintainer did and can explain, using the [template](templates/contribution-record.md).

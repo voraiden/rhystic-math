@@ -7075,10 +7075,10 @@
   ],
   "provenance": "inherited from 51bodila/quant-trading-math",
   "verification": {
-   "status": "verified_against_reference",
+   "status": "corrected",
    "method": "scipy.optimize (SLSQP) on the stated objective",
    "tested": true,
-   "correction": null,
+   "correction": "A numerically singular covariance returned weights of order 1e13; now raises.",
    "reviewed_by_person": false
   },
   "callable_from_json": true
@@ -7132,10 +7132,10 @@
   ],
   "provenance": "inherited from 51bodila/quant-trading-math",
   "verification": {
-   "status": "verified_against_reference",
+   "status": "corrected",
    "method": "scipy.optimize (SLSQP) on the stated objective",
    "tested": true,
-   "correction": null,
+   "correction": "A numerically singular covariance returned weights of order 1e13; now raises.",
    "reviewed_by_person": false
   },
   "callable_from_json": true

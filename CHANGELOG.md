@@ -8,6 +8,8 @@
 - [Mathematical audit registry](docs/audit-registry.md), independent reference tests and one regression test per corrected defect.
 - `q` (dividend yield) on the put-call parity functions.
 
+- Guarded local agent: blocks sign flips, untraceable values and post-error substitutions; audit records and `rhystic-ai --review` ([details](docs/ai-integration/safety.md)).
+
 ### Fixed
 - Defects in inherited functions, listed per function in the audit registry. Several now raise `ValueError` where they returned a wrong or meaningless number.
 - MCP parameter descriptions were lost on Python 3.13.

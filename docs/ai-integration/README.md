@@ -28,3 +28,6 @@ A new function added to a division module with a docstring appears in every inte
 - Agent loops stop after `--max-steps` model turns.
 - Services bind to this machine only by default.
 - Results are educational and analytical. Nothing here places trades.
+
+## Safety checks
+[What is checked between a model and the mathematics](safety.md).

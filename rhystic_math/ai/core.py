@@ -9,6 +9,7 @@ from functools import lru_cache
 from typing import Any
 
 from .. import DIVISIONS
+from ..metadata.parameters import lookup
 
 MAX_ELEMENTS = 100_000      # numbers in one call, counting nested lists
 MAX_COUNT = 1_000_000       # any single integer or count-like argument
@@ -85,6 +86,10 @@ def validate(entry: dict, arguments: Any) -> dict:
         if not _matches(value, props[name]):
             wanted = props[name].get("type", "value")
             raise ValueError(f"argument '{name}' must be of type {wanted}")
+        if isinstance(value, str) and "type" not in props[name] and "anyOf" not in props[name]:
+            known = lookup(entry["tool"]["name"], name)
+            if not known or known[1] != "text":
+                raise ValueError(f"argument '{name}' must be a number or a list, not a string")
         if isinstance(value, str) and len(value) > MAX_TEXT:
             raise ValueError(f"argument '{name}' is too long")
         counted = name in COUNT_NAMES or props[name].get("type") == "integer"
@@ -106,7 +111,7 @@ def execute(name: str, arguments: Any) -> dict:
     out = call_tool(tools(), name, arguments)
     text = out["content"][0]["text"]
     if out["isError"]:
-        return {"ok": False, "error": text}
+        return {"ok": False, "error": text, "error_kind": out["_meta"]["rhystic/errorKind"]}
     return {"ok": True, "result": out["structuredContent"].get("result", out["structuredContent"])
             if isinstance(out["structuredContent"], dict) else out["structuredContent"]}
 
@@ -188,7 +193,7 @@ def dispatch(tool: str, arguments: Any) -> dict:
             return execute(str(arguments.get("name", "")), inner)
         return {"ok": False, "error": f"unknown tool '{tool}'; use one of {[t['name'] for t in DISCOVERY_TOOLS]}"}
     except (ValueError, TypeError) as exc:
-        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+        return {"ok": False, "error": f"{type(exc).__name__}: {exc}", "error_kind": "invalid_input"}
 
 
 def openai_tools(definitions: list[dict]) -> list[dict]:

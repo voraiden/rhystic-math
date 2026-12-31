@@ -151,10 +151,11 @@ def call(name, arguments):
 
 
 def run_agent(replies, tmp_path, **options):
+    options_question = options.pop("question", "question")
     server, url = fake_ollama(replies, options.pop("capabilities", ("tools",)))
     try:
         bot = agent_module.Agent("fake:1b", url=url, log_dir=tmp_path, **options)
-        return bot.ask("question"), bot
+        return bot.ask(options_question), bot
     finally:
         server.shutdown()
         server.server_close()
@@ -164,9 +165,9 @@ def test_agent_recovers_from_a_bad_call(tmp_path):
     replies = [call("call_function", {"name": "kelly_bet_fraction", "arguments": {"p": "x"}}),
                call("call_function", {"name": "kelly_bet_fraction", "arguments": {"p": 0.55}}),
                {"role": "assistant", "content": "10%"}]
-    answer, bot = run_agent(replies, tmp_path)
+    answer, bot = run_agent(replies, tmp_path, question="Kelly bet size with p 0.55, odds 1")
     results = [json.loads(m["content"]) for m in bot.messages if m["role"] == "tool"]
-    assert answer == "10%" and [r["ok"] for r in results] == [False, True]
+    assert answer.startswith("10%") and "Checked by Rhystic Math" in answer and [r["ok"] for r in results] == [False, True]
     assert '"event": "tool"' in next(tmp_path.glob("*.jsonl")).read_text(encoding="utf-8")
 
 

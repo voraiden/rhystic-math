@@ -167,14 +167,21 @@ def _materialise(generator, limit: int = 100_000) -> list:
     return items
 
 
+def _error(text: str, kind: str) -> dict:
+    return {"content": [{"type": "text", "text": text}], "isError": True, "_meta": {"rhystic/errorKind": kind}}
+
+
 def call_tool(tools: dict, name: str, arguments: dict | None) -> dict:
     entry = tools.get(name)
     if entry is None:
-        return {"content": [{"type": "text", "text": f"Unknown tool: {name}"}], "isError": True}
+        return _error(f"Unknown tool: {name}", "invalid_input")
     from .ai.core import validate
 
     try:
         args = dict(validate(entry, arguments))
+    except (ValueError, TypeError) as exc:
+        return _error(f"{type(exc).__name__}: {exc}", "invalid_input")
+    try:
         if entry["varargs"]:
             values = args.pop(entry["varargs"], [])
             result = entry["fn"](*values, **args)
@@ -182,8 +189,12 @@ def call_tool(tools: dict, name: str, arguments: dict | None) -> dict:
             result = entry["fn"](**args)
         if inspect.isgenerator(result):
             result = _materialise(result)
-    except Exception as exc:  # the AI should see the reason and retry with fixed inputs
-        return {"content": [{"type": "text", "text": f"{type(exc).__name__}: {exc}"}], "isError": True}
+    except (ValueError, ArithmeticError, np.linalg.LinAlgError) as exc:
+        return _error(f"{type(exc).__name__}: {exc}", "math_domain")
+    except TypeError as exc:
+        return _error(f"{type(exc).__name__}: {exc}", "invalid_input")
+    except Exception as exc:  # anything else is a defect in the library, not in the inputs
+        return _error(f"{type(exc).__name__}: {exc}", "software_error")
     payload = to_jsonable(result)
     text = json.dumps(payload) if not isinstance(payload, str) else payload
     out: dict = {"content": [{"type": "text", "text": text}], "isError": False}

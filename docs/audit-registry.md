@@ -11,8 +11,8 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 
 | Status | Functions |
 |---|---|
-| corrected | 54 |
-| verified_against_reference | 130 |
+| corrected | 56 |
+| verified_against_reference | 128 |
 
 ## I. Foundations
 
@@ -158,8 +158,8 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 | `kelly_continuous` | inherited | verified_against_reference | numerical maximisation of expected log growth | Ignores jumps; error in mu is enormous. Source: Kelly (1956), A New Interpretation of Information Rate. |  |
 | `ledoit_wolf_covariance` | inherited | verified_against_reference | sklearn.covariance.LedoitWolf | Uses the ddof=0 sample covariance. Source: Ledoit & Wolf (2004), A well-conditioned estimator. |  |
 | `ledoit_wolf_intensity` | inherited | verified_against_reference | sklearn.covariance.LedoitWolf | Heavy tails weaken optimality. Source: Ledoit & Wolf (2004), A well-conditioned estimator. |  |
-| `mean_variance_weights` | inherited | verified_against_reference | scipy.optimize (SLSQP) on the stated objective | Highly sensitive to errors in mu. Source: Markowitz (1952), Portfolio Selection. |  |
-| `mean_variance_weights_budget` | inherited | verified_against_reference | scipy.optimize (SLSQP) on the stated objective | Highly sensitive to errors in mu. Source: Markowitz (1952), Portfolio Selection. |  |
+| `mean_variance_weights` | inherited | corrected | scipy.optimize (SLSQP) on the stated objective | Highly sensitive to errors in mu. Source: Markowitz (1952), Portfolio Selection. | A numerically singular covariance returned weights of order 1e13; now raises. |
+| `mean_variance_weights_budget` | inherited | corrected | scipy.optimize (SLSQP) on the stated objective | Highly sensitive to errors in mu. Source: Markowitz (1952), Portfolio Selection. | A numerically singular covariance returned weights of order 1e13; now raises. |
 | `min_variance_weights` | inherited | corrected | scipy.optimize (SLSQP) on the stated objective | Extreme weights when ill-conditioned. Source: Markowitz (1952), Portfolio Selection. | Inherits the symmetry and positive semi-definite checks. |
 | `portfolio_variance` | inherited | corrected | numpy.cov and the sample variance of the portfolio series | Estimation error is ignored. Source: Markowitz (1952), Portfolio Selection. | Accepted asymmetric and indefinite matrices. |
 | `portfolio_volatility` | inherited | corrected | numpy.cov and the sample variance of the portfolio series | Estimation error is ignored. Source: Markowitz (1952), Portfolio Selection. | Inherits the covariance checks. |
