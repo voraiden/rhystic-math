@@ -188,6 +188,16 @@ def main(font_dir):
     mcp += mono.text("runs locally · no API key required by the server", 600, 340, 15, SILVER, 0, "middle")
     svg("diagrams/mcp.svg", 1200, 380, mcp, "How an AI client calls Rhystic Math")
 
+    ai = header("AI INTEGRATION", "Any model, one set of functions")
+    clients = (("MCP clients", "rhystic-mcp"), ("HTTP clients", "local REST + OpenAPI"), ("Local models", "rhystic-ai"), ("Python agents", "rhystic_math.ai.core"))
+    for i, (t, s) in enumerate(clients):
+        x = 48 + i * 282
+        ai += box(x, 130, 258, 90, t, s) + arrow(x + 129, 220, x + 129, 274)
+    ai += box(48, 276, 1104, 80, "Validation and resource limits", "schema checks · size caps · bounded loops", True)
+    ai += arrow(600, 356, 600, 400) + box(300, 402, 600, 80, "rhystic_math", "one implementation per function")
+    ai += mono.text("runs offline · loopback only by default · no API key required", 600, 526, 15, SILVER, 0, "middle")
+    svg("diagrams/ai-integration.svg", 1200, 560, ai, "AI integration architecture")
+
     cover = (orbits(620, 560, 300) + emblem(620, 540, 420) + wordmark(620, 150, 62, "middle")
              + mono.text("RESEARCH PUBLICATION TEMPLATE", 96, 1000, 20, ORBITAL, 0.24)
              + head.text("Title of the work", 94, 1090, 70, PLATINUM, -0.015)

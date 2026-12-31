@@ -10,7 +10,7 @@ Baseline commit `19e52378e8ac499bd833d51c35bb6efbadf4315c` (2026-12-10, version 
 | Now at | Upstream origin |
 |---|---|
 | `rhystic_math/_inherited/` | The ten level modules, moved without changes to the mathematics |
-| `rhystic_math/check.py`, `mcp_server.py` | Moved and adapted: names, grouping, command handling |
+| `rhystic_math/_inherited/check.py`, `rhystic_math/mcp_server.py` | Moved and adapted: names, grouping, command handling, validation |
 | `tests/test_level*.py`, `test_check.py`, `test_mcp_server.py` | Upstream tests (one server-name assertion changed) |
 | Formula notes in `docs/divisions/` | The level notes, regrouped and relabelled |
 | `data/formulas.*` | Regrouped formula data |

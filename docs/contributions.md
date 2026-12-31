@@ -12,6 +12,7 @@ No new mathematical functions.
 | C001 | 2026-12-31 | Identity, ten-division architecture, `rhystic_math` interface, compatibility aliases, graphics | Produced by Claude; emblem and specification from the maintainer | Tests, visual inspection |
 | C002 | 2026-12-31 | Selection-bias and volatility-drag examples | Produced by Claude | Tests |
 | C003 | 2026-12-31 | Black-Scholes price verification | Produced by Claude | Numerical integration |
+| C004 | 2026-12-31 | AI integration layer and guides | Produced by Claude; specification from the maintainer | Tests, live local-model runs |
 
 ## The maintainer's mathematical investigations
 None recorded yet. An entry here needs work the maintainer did and can explain, using the [template](templates/contribution-record.md).

@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-15294A?style=flat-square)
 [![License](https://img.shields.io/badge/license-MIT-15294A?style=flat-square)](LICENSE)
 
-[Mission](#mission) · [Divisions](#research-divisions) · [Install](#installation) · [Examples](#worked-examples) · [MCP](#ai-and-mcp-integration) · [Verification](#verification) · [Attribution](#license-and-attribution)
+[Mission](#mission) · [Divisions](#research-divisions) · [Install](#installation) · [Examples](#worked-examples) · [AI](#ai-integration) · [Verification](#verification) · [Attribution](#license-and-attribution)
 
 </div>
 
@@ -49,7 +49,7 @@ This project is an ongoing learning initiative. Its purpose is not to promise fi
 
 - **152 functions** across the ten divisions, on NumPy and SciPy only.
 - **A strategy check** (`rhystic-check`) that asks whether a return series survives significance, selection-bias and drawdown tests.
-- **150 MCP tools**, so an AI client can call the functions instead of estimating numbers.
+- **AI interfaces** (MCP, local REST, local models, tool schemas), so a model can call the functions instead of estimating numbers.
 - **A [formula reference](docs/formula-reference.md)** of 50 results with notes in each division.
 
 ## Installation
@@ -104,16 +104,27 @@ rhystic-check examples/synthetic_returns.csv --trials 50  # best of 50
 
 The same series (Sharpe 1.18, synthetic) is rated *promising but unproven* as a single trial and *no evidence of edge* as the best of 50.
 
-## AI and MCP integration
+## AI integration
 
-<img alt="An AI client calls rhystic-mcp, which calls tested rhystic_math functions" src="assets/brand/diagrams/mcp.svg" width="100%">
+Works with any model, offline, with no API key. Connect in one of these ways:
 
 ```bash
+# Local model through Ollama
+rhystic-ai --provider ollama --model qwen3.5:9b
+
+# MCP clients such as Claude Code and Codex
 claude mcp add rhystic-math -- rhystic-mcp
 codex mcp add rhystic-math -- rhystic-mcp
+
+# Local REST API with OpenAPI
+rhystic-ai --serve
 ```
 
-Other clients, the agent skill and the tutor prompt are covered in the [MCP guide](docs/mcp.md).
+On Windows: run `.\integrations\ollama\setup.ps1`, then `.\integrations\ollama\rhystic-ai.ps1 -Model NAME`.
+
+[Full guide](docs/ai-integration/README.md) · [What has been tested](AI_COMPATIBILITY.md) · [llms.txt](llms.txt)
+
+<img alt="MCP, REST, local models and Python agents share one validation layer and one implementation" src="assets/brand/diagrams/ai-integration.svg" width="100%">
 
 ## Verification
 

@@ -9,6 +9,9 @@
 - Selection-bias and volatility-drag examples; Black-Scholes verification.
 - Publication check, contribution records, research templates, expanded CI.
 
+- Model-independent AI integration: `rhystic-ai` for local models, loopback REST API with OpenAPI, tool schemas, function registry, `llms.txt`.
+- Validation and size limits on MCP, REST and agent calls; MCP `--discovery` mode.
+
 ### Changed
 - Distribution renamed from `quant-trading-math` to `rhystic-math`.
 - Implementations moved to `rhystic_math`; `qtmath` is now a set of aliases.

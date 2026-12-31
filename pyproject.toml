@@ -21,6 +21,7 @@ dev = ["pytest>=7"]
 [project.scripts]
 rhystic-mcp = "rhystic_math.mcp_server:main"
 rhystic-check = "rhystic_math.check:main"
+rhystic-ai = "rhystic_math.ai.cli:main"
 qtmath-mcp = "rhystic_math.mcp_server:main"
 qtmath-check = "rhystic_math.check:main"
 
@@ -29,7 +30,7 @@ Homepage = "https://github.com/voraiden/rhystic-math"
 Upstream = "https://github.com/51bodila/quant-trading-math"
 
 [tool.setuptools]
-packages = ["rhystic_math", "rhystic_math._inherited", "qtmath"]
+packages = ["rhystic_math", "rhystic_math._inherited", "rhystic_math.ai", "qtmath"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

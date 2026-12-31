@@ -19,7 +19,8 @@ def test_generated_docs_are_current():
     assert proc.returncode == 0, proc.stdout + proc.stderr
 
 
-@pytest.mark.parametrize("page", PAGES + [ROOT / "README.md", ROOT / "docs" / "tutorials" / "getting-started.md"],
+@pytest.mark.parametrize("page", PAGES + [ROOT / "README.md", ROOT / "docs" / "tutorials" / "getting-started.md",
+                                  ROOT / "docs" / "ai-integration" / "custom-agents.md"],
                          ids=lambda p: p.stem)
 def test_python_snippets_run(page):
     namespace = {}
@@ -38,7 +39,7 @@ def test_black_scholes_matches_numerical_integration():
     assert count == 360 and worst < 1e-8
 
 
-@pytest.mark.parametrize("name", ["selection_bias", "volatility_drag"])
+@pytest.mark.parametrize("name", ["selection_bias", "volatility_drag", "ai/custom_agent", "ai/rest_client"])
 def test_examples_run(name):
     proc = subprocess.run([sys.executable, str(ROOT / "examples" / f"{name}.py")], capture_output=True, text=True)
     assert proc.returncode == 0, proc.stderr

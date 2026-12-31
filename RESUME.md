@@ -1,7 +1,11 @@
 # Resume checkpoint
 
-**Milestone:** M000.1, identity and repository transformation (in progress).
-**Upstream baseline:** `19e52378e8ac499bd833d51c35bb6efbadf4315c`
+M000.1 and M000.2 are complete. Reports: `docs/reports/`.
 
-Order of work: package migration, brand assets, documentation hierarchy, README, verification, publish.
-If `git status` shows uncommitted changes, they belong to this milestone.
+## Waiting on the maintainer
+- Enable GitHub Actions (no CI run has happened yet).
+- Leave the fork network (optional, irreversible).
+- Upload `assets/brand/social-preview.png` as the social preview.
+
+## Next
+Not started: the audit of inherited mathematics (roadmap phase 1). Wait for the maintainer's order.

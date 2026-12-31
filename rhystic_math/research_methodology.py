@@ -22,7 +22,7 @@ from ._inherited.level10_research_ml import (
     probabilistic_sharpe_ratio,
     deflated_sharpe_ratio,
 )
-from .check import (
+from ._inherited.check import (
     min_track_record_length,
     check_strategy,
 )

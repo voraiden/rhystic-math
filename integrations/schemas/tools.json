@@ -1,0 +1,4116 @@
+[
+ {
+  "name": "acf",
+  "title": "III. Financial Econometrics: acf",
+  "description": "[Financial Econometrics] Autocorrelations for lags 0..nlags.\n\n>>> acf([1, 2, 3, 4, 5], 2).shape\n(3,)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "nlags": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 10
+    }
+   },
+   "required": [
+    "x"
+   ]
+  }
+ },
+ {
+  "name": "adf_statistic",
+  "title": "III. Financial Econometrics: adf_statistic",
+  "description": "[Financial Econometrics] ADF t-statistic of gamma in  dy_t = a + gamma*y_{t-1} + sum phi_i dy_{t-i} + e_t.\n\nArgs:\n    y: series (levels, not returns).\n    lags: number of lagged differences to include.\nReturns:\n    t-statistic of gamma. More negative means stronger evidence of stationarity.\n\n>>> rng = np.random.default_rng(0); round(adf_statistic(np.cumsum(rng.normal(size=500))), 1) > -2.86\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "y": {
+     "description": "series (levels, not returns)."
+    },
+    "lags": {
+     "type": "integer",
+     "description": "number of lagged differences to include.",
+     "default": 0
+    }
+   },
+   "required": [
+    "y"
+   ]
+  }
+ },
+ {
+  "name": "adf_test",
+  "title": "III. Financial Econometrics: adf_test",
+  "description": "[Financial Econometrics] ADF test with constant. Reject unit root (series is stationary) when stat < critical value.\n\nReturns dict: stat, crit (1%, 5%, 10%), stationary_5pct (bool).\n\n>>> rng = np.random.default_rng(1); adf_test(rng.normal(size=500))[\"stationary_5pct\"]\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "y": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "lags": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 0
+    }
+   },
+   "required": [
+    "y"
+   ]
+  }
+ },
+ {
+  "name": "alpha",
+  "title": "V. Asset Pricing: alpha",
+  "description": "[Asset Pricing] Alpha = realized return minus the CAPM expected return.\n\n>>> round(alpha(0.12, 1.5, 0.03, 0.08), 4)\n0.015",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "realized_return": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "beta_i": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "rf": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "market_return": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "realized_return",
+    "beta_i",
+    "rf",
+    "market_return"
+   ]
+  }
+ },
+ {
+  "name": "annualize_sharpe",
+  "title": "VI. Portfolio Science: annualize_sharpe",
+  "description": "[Portfolio Science] SR_year = SR_period * sqrt(periods per year).\n\n>>> round(annualize_sharpe(0.1), 2)\n1.59",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sr_period": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "periods_per_year": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 252
+    }
+   },
+   "required": [
+    "sr_period"
+   ]
+  }
+ },
+ {
+  "name": "annualize_vol",
+  "title": "III. Financial Econometrics: annualize_vol",
+  "description": "[Financial Econometrics] Scale a per-period volatility to a year: sigma * sqrt(periods).\n\n>>> round(annualize_vol(0.01), 3)\n0.159",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma_daily": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "periods": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 252
+    }
+   },
+   "required": [
+    "sigma_daily"
+   ]
+  }
+ },
+ {
+  "name": "as_quotes",
+  "title": "VIII. Market Dynamics: as_quotes",
+  "description": "[Market Dynamics] Bid and ask centred on the reservation price: (r - spread/2, r + spread/2).\n\n>>> b, a = as_quotes(100, 0, 0.1, 0.02, 1, 1.5)\n>>> round(float(a - b), 4)\n1.2908",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "mid": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "inventory": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "gamma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "time_left": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "k": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "mid",
+    "inventory",
+    "gamma",
+    "sigma",
+    "time_left",
+    "k"
+   ]
+  }
+ },
+ {
+  "name": "autocorrelation",
+  "title": "III. Financial Econometrics: autocorrelation",
+  "description": "[Financial Econometrics] Lag-k autocorrelation (standard ACF estimator, demeaned, divided by variance).\n\nPositive means momentum, negative means mean reversion.\n\n>>> round(autocorrelation([1, -1, 1, -1, 1, -1], 1), 3)\n-0.833",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "lag": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 1
+    }
+   },
+   "required": [
+    "x"
+   ]
+  }
+ },
+ {
+  "name": "bayes_posterior",
+  "title": "I. Foundations: bayes_posterior",
+  "description": "[Foundations] Posterior P(A | positive) with the evidence expanded by total probability.\n\nArgs:\n    prior: P(A), e.g. share of sick people or probability of a regime change.\n    p_pos_given_a: P(positive | A), the hit rate.\n    p_pos_given_not_a: P(positive | not A), the false alarm rate.\nReturns:\n    P(A | positive).\n\n>>> round(bayes_posterior(0.01, 0.99, 0.01), 4)\n0.5",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "prior": {
+     "type": "number",
+     "description": "P(A), e.g. share of sick people or probability of a regime change."
+    },
+    "p_pos_given_a": {
+     "type": "number",
+     "description": "P(positive | A), the hit rate."
+    },
+    "p_pos_given_not_a": {
+     "type": "number",
+     "description": "P(positive | not A), the false alarm rate."
+    }
+   },
+   "required": [
+    "prior",
+    "p_pos_given_a",
+    "p_pos_given_not_a"
+   ]
+  }
+ },
+ {
+  "name": "bayes_rule",
+  "title": "I. Foundations: bayes_rule",
+  "description": "[Foundations] P(A | B) = P(B | A) P(A) / P(B).\n\nArgs:\n    p_b_given_a: likelihood P(B | A), in [0, 1].\n    p_a: prior P(A), in [0, 1].\n    p_b: evidence P(B), in (0, 1].\nReturns:\n    Posterior P(A | B).\n\n>>> round(bayes_rule(0.99, 0.01, 0.0198), 4)\n0.5",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "p_b_given_a": {
+     "type": "number",
+     "description": "likelihood P(B | A), in [0, 1]."
+    },
+    "p_a": {
+     "type": "number",
+     "description": "prior P(A), in [0, 1]."
+    },
+    "p_b": {
+     "type": "number",
+     "description": "evidence P(B), in (0, 1]."
+    }
+   },
+   "required": [
+    "p_b_given_a",
+    "p_a",
+    "p_b"
+   ]
+  }
+ },
+ {
+  "name": "beta",
+  "title": "V. Asset Pricing: beta",
+  "description": "[Asset Pricing] Beta = Cov(R_i, R_m) / Var(R_m).\n\n>>> round(beta([0.02, 0.04, 0.06], [0.01, 0.02, 0.03]), 6)\n2.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "asset_returns": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "market_returns": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    }
+   },
+   "required": [
+    "asset_returns",
+    "market_returns"
+   ]
+  }
+ },
+ {
+  "name": "black_scholes_call",
+  "title": "V. Asset Pricing: black_scholes_call",
+  "description": "[Asset Pricing] European call price, C = S e^(-qT) N(d1) - K e^(-rT) N(d2).\nq is a continuous dividend yield (Merton), default 0.\n\nArgs: spot S, strike K, rate r, volatility sigma (annual), time T (years).\n\n>>> round(float(black_scholes_call(100, 100, 0.05, 0.2, 1)), 2)\n10.45",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "K": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "r": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "T": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "q": {
+     "description": "A number, or a list of numbers for many values at once.",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "S",
+    "K",
+    "r",
+    "sigma",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "black_scholes_put",
+  "title": "V. Asset Pricing: black_scholes_put",
+  "description": "[Asset Pricing] European put price, P = K exp(-rT) N(-d2) - S e^(-qT) N(-d1) (q = dividend yield, default 0).\n\n>>> round(float(black_scholes_put(100, 100, 0.05, 0.2, 1)), 2)\n5.57",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "K": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "r": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "T": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "q": {
+     "description": "A number, or a list of numbers for many values at once.",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "S",
+    "K",
+    "r",
+    "sigma",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "bonferroni_alpha",
+  "title": "X. Research Methodology: bonferroni_alpha",
+  "description": "[Research Methodology] Per-test threshold that keeps the family-wise error near alpha.\n\n>>> bonferroni_alpha(0.05, 20)\n0.0025",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "alpha": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "n_tests": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "alpha",
+    "n_tests"
+   ]
+  }
+ },
+ {
+  "name": "book_imbalance",
+  "title": "VIII. Market Dynamics: book_imbalance",
+  "description": "[Market Dynamics] I = Q_bid / (Q_bid + Q_ask), in [0, 1]. Above 0.5 the bid side is heavier.\n\n>>> float(book_imbalance(10, 30))\n0.25",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "bid_size": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "ask_size": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "bid_size",
+    "ask_size"
+   ]
+  }
+ },
+ {
+  "name": "breakeven_move",
+  "title": "V. Asset Pricing: breakeven_move",
+  "description": "[Asset Pricing] One-day (dt) break-even move for a delta-hedged long gamma position.\n\nThe hedge breaks even when |dS| = S * sigma_implied * sqrt(dt).\n\n>>> round(float(breakeven_move(0.20, 100, 1 / 252)), 3)\n1.26",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma_implied": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "dt": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "sigma_implied",
+    "S",
+    "dt"
+   ]
+  }
+ },
+ {
+  "name": "brownian_increments",
+  "title": "IV. Stochastic Systems: brownian_increments",
+  "description": "[Stochastic Systems] Independent Brownian increments dW ~ N(0, dt) with dt = t / n_steps.\n\nReturns:\n    Array of shape (n_paths, n_steps).\n\n>>> brownian_increments(250, 1.0, 3, seed=0).shape\n(3, 250)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "n_steps": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "t": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 1.0
+    },
+    "n_paths": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 1
+    },
+    "seed": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "See the formula in the tool description.",
+     "default": null
+    }
+   },
+   "required": [
+    "n_steps"
+   ]
+  }
+ },
+ {
+  "name": "call_from_put",
+  "title": "V. Asset Pricing: call_from_put",
+  "description": "[Asset Pricing] Call price from put-call parity, C = P + S - K exp(-rT).\n\n>>> round(float(call_from_put(5.57, 100, 100, 0.05, 1)), 2)\n10.45",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "put": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "K": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "r": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "T": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "put",
+    "S",
+    "K",
+    "r",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "capm_expected_return",
+  "title": "V. Asset Pricing: capm_expected_return",
+  "description": "[Asset Pricing] CAPM: E[R_i] = rf + beta * (E[R_m] - rf).\n\n>>> round(capm_expected_return(1.5, 0.03, 0.08), 4)\n0.105",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "beta_i": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "rf": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "market_return": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "beta_i",
+    "rf",
+    "market_return"
+   ]
+  }
+ },
+ {
+  "name": "check_strategy",
+  "title": "X. Research Methodology: check_strategy",
+  "description": "[Research Methodology] Check a strategy's returns: Sharpe significance, deflation, drawdown, risk, Kelly, verdict.\n\nArgs:\n    returns: periodic strategy returns as decimals (0.01 = 1%), at least 10 values.\n    periods_per_year: 252 daily, 52 weekly, 12 monthly.\n    n_trials: how many strategy variants/parameters you tried before picking this one.\n    trials_sharpe_std: std of the ANNUALIZED Sharpe across your trials. Default: the\n        standard error of this series' Sharpe, 1/sqrt(n_obs - 1) per period, which is\n        the spread of Sharpes from pure noise strategies of the same length.\n    risk_free: annual risk-free rate (decimal), subtracted from returns.\n    confidence: confidence for VaR/ES and for the minimum track record length.\n\nReturns a dict with n_obs, ann_return, ann_vol, sharpe, sharpe_t, sharpe_p,\npsr, dsr (None if n_trials == 1), min_track_record, max_drawdown,\nlongest_drawdown_periods, var/es (historical and parametric, fractions of capital),\nskew, kurtosis (raw), kelly_full, kelly_half, verdict and reasons.\nA statistical check only, never proof.\n\n>>> import numpy as np\n>>> rng = np.random.default_rng(0)\n>>> res = check_strategy(rng.normal(0.0, 0.01, 500))\n>>> res[\"verdict\"] in (\"no evidence of edge\", \"promising but unproven\", \"edge looks real\")\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "type": "array",
+     "description": "periodic strategy returns as decimals (0.01 = 1%), at least 10 values."
+    },
+    "periods_per_year": {
+     "type": "number",
+     "description": "252 daily, 52 weekly, 12 monthly.",
+     "default": 252
+    },
+    "n_trials": {
+     "type": "integer",
+     "description": "how many strategy variants/parameters you tried before picking this one.",
+     "default": 1
+    },
+    "trials_sharpe_std": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "std of the ANNUALIZED Sharpe across your trials. Default: the standard error of this series' Sharpe, 1/sqrt(n_obs - 1) per period, which is the spread of Sharpes from pure noise strategies of the same length.",
+     "default": null
+    },
+    "risk_free": {
+     "type": "number",
+     "description": "annual risk-free rate (decimal), subtracted from returns.",
+     "default": 0.0
+    },
+    "confidence": {
+     "type": "number",
+     "description": "confidence for VaR/ES and for the minimum track record length. Returns a dict with n_obs, ann_return, ann_vol, sharpe, sharpe_t, sharpe_p, psr, dsr (None if n_trials == 1), min_track_record, max_drawdown, longest_drawdown_periods, var/es (historical and parametric, fractions of capital), skew, kurtosis (raw), kelly_full, kelly_half, verdict and reasons. A statistical check only, never proof.",
+     "default": 0.95
+    }
+   },
+   "required": [
+    "returns"
+   ]
+  }
+ },
+ {
+  "name": "classification_metrics",
+  "title": "IX. Computational Intelligence: classification_metrics",
+  "description": "[Computational Intelligence] Confusion counts, accuracy, precision, recall and F1 for 0/1 labels.\n\n>>> classification_metrics([1, 0, 0, 0], [0, 0, 0, 0])[\"accuracy\"]\n0.75",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "y_true": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "y_pred": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "y_true",
+    "y_pred"
+   ]
+  }
+ },
+ {
+  "name": "coint_test",
+  "title": "III. Financial Econometrics: coint_test",
+  "description": "[Financial Econometrics] Engle-Granger cointegration test: OLS ln A = c + beta ln B, then ADF on the residual\njudged against MacKinnon cointegration critical values (not ordinary ADF ones).\n\nReturns dict: stat, crit (1%, 5%, 10%), beta, cointegrated_5pct (bool).\n\n>>> rng = np.random.default_rng(3); b = np.cumsum(rng.normal(size=500))\n>>> coint_test(b + rng.normal(size=500), b)[\"cointegrated_5pct\"]\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "log_a": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "log_b": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "lags": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 0
+    }
+   },
+   "required": [
+    "log_a",
+    "log_b"
+   ]
+  }
+ },
+ {
+  "name": "condition_number",
+  "title": "II. Mathematical Methods: condition_number",
+  "description": "[Mathematical Methods] kappa = lambda_max / lambda_min of a symmetric matrix.\n\nReturns inf if the matrix is singular. A large kappa means the inverse\namplifies small errors in the data by about kappa.\n\n>>> round(condition_number([[1, 0.99], [0.99, 1]]), 1)\n199.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "constant_correlation_target",
+  "title": "VI. Portfolio Science: constant_correlation_target",
+  "description": "[Portfolio Science] Target F: same variances as S, every pair has the average correlation.\n\n>>> constant_correlation_target([[1, 0.2], [0.2, 1]]).round(2).tolist()\n[[1.0, 0.2], [0.2, 1.0]]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sample": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "sample"
+   ]
+  }
+ },
+ {
+  "name": "correlation",
+  "title": "III. Financial Econometrics: correlation",
+  "description": "[Financial Econometrics] Pearson correlation rho = Cov(X, Y) / (sigma_x sigma_y).\n\n>>> round(correlation([1, 2, 3], [2, 4, 6]), 6)\n1.0\n>>> round(correlation([-2, -1, 0, 1, 2], [4, 1, 0, 1, 4]), 6)  # Corr(X, X^2) = 0\n0.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "y": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    }
+   },
+   "required": [
+    "x",
+    "y"
+   ]
+  }
+ },
+ {
+  "name": "coupon_collector_expectation",
+  "title": "I. Foundations: coupon_collector_expectation",
+  "description": "[Foundations] Expected rolls to see all n faces (coupon collector): n * (1 + 1/2 + ... + 1/n).\n\n>>> round(coupon_collector_expectation(6), 1)\n14.7",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "n"
+   ]
+  }
+ },
+ {
+  "name": "covariance_from_vols_corr",
+  "title": "II. Mathematical Methods: covariance_from_vols_corr",
+  "description": "[Mathematical Methods] Build Sigma from volatilities and a correlation matrix: D R D.\n\n>>> covariance_from_vols_corr([0.2, 0.2], [[1, 0.5], [0.5, 1]]).round(4).tolist()\n[[0.04, 0.02], [0.02, 0.04]]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "vols": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "corr": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "vols",
+    "corr"
+   ]
+  }
+ },
+ {
+  "name": "covariance_matrix",
+  "title": "II. Mathematical Methods: covariance_matrix",
+  "description": "[Mathematical Methods] Sample covariance matrix of asset returns.\n\nArgs:\n    returns: array of shape (T, N): T observations of N assets.\n    ddof: 1 for the unbiased estimator (default), 0 for the plain mean.\n\nReturns:\n    (N, N) symmetric matrix, Sigma_ij = Cov(r_i, r_j).\n\n>>> covariance_matrix([[1, 2], [2, 4], [3, 6]]).round(2).tolist()\n[[1.0, 2.0], [2.0, 4.0]]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "description": "array of shape (T, N): T observations of N assets."
+    },
+    "ddof": {
+     "type": "integer",
+     "description": "1 for the unbiased estimator (default), 0 for the plain mean.",
+     "default": 1
+    }
+   },
+   "required": [
+    "returns"
+   ]
+  }
+ },
+ {
+  "name": "d1_d2",
+  "title": "V. Asset Pricing: d1_d2",
+  "description": "[Asset Pricing] Black-Scholes d1 and d2.\n\nd1 = [ln(S/K) + (r - q + sigma^2/2) T] / (sigma sqrt(T)), d2 = d1 - sigma sqrt(T).\nq is a continuous dividend yield (Merton), default 0.\n\n>>> round(float(d1_d2(100, 100, 0.05, 0.2, 1)[0]), 2)\n0.35",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "K": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "r": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "T": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "q": {
+     "description": "A number, or a list of numbers for many values at once.",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "S",
+    "K",
+    "r",
+    "sigma",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "deannualize_vol",
+  "title": "III. Financial Econometrics: deannualize_vol",
+  "description": "[Financial Econometrics] Inverse of annualize_vol: sigma / sqrt(periods).\n\n>>> round(deannualize_vol(0.1587), 4)\n0.01",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma_annual": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "periods": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 252
+    }
+   },
+   "required": [
+    "sigma_annual"
+   ]
+  }
+ },
+ {
+  "name": "deflated_sharpe_ratio",
+  "title": "X. Research Methodology: deflated_sharpe_ratio",
+  "description": "[Research Methodology] Probability that the observed Sharpe ``sr`` beats the expected maximum Sharpe of\n``n_trials`` unskilled trials (PSR with SR0 = expected_max_sharpe as benchmark).\n\nThis is significance after multiple testing. It does not prove the best\nstrategy is real, only that it is unlikely to be the lucky winner of n_trials.\n\n>>> deflated_sharpe_ratio(0.5, 1, 0.1, 100) > 0.99\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sr": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "n_trials": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "sr_std": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "n_obs": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "skew": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.0
+    },
+    "kurtosis": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 3.0
+    }
+   },
+   "required": [
+    "sr",
+    "n_trials",
+    "sr_std",
+    "n_obs"
+   ]
+  }
+ },
+ {
+  "name": "delta",
+  "title": "V. Asset Pricing: delta",
+  "description": "[Asset Pricing] Delta, dV/dS. Call: e^(-qT) N(d1). Put: e^(-qT) (N(d1) - 1).\n\n>>> round(float(delta(100, 100, 0.05, 0.2, 1)), 2)\n0.64",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "K": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "r": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "T": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "kind": {
+     "type": "string",
+     "description": "See the formula in the tool description.",
+     "default": "call"
+    },
+    "q": {
+     "description": "A number, or a list of numbers for many values at once.",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "S",
+    "K",
+    "r",
+    "sigma",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "doubling_strategy_ruin_probability",
+  "title": "IV. Stochastic Systems: doubling_strategy_ruin_probability",
+  "description": "[Stochastic Systems] Probability that a double-after-loss strategy hits a bankroll it cannot\ncover: losing streaks of length k where first_bet * (2^k - 1) > bankroll.\nEach round ends with a win (+first_bet) or a wipe-out; in a fair game the\nexpected profit stays 0 (martingale), the rare wipe-out cancels the small wins.\n\nReturns the chance that one round ends in wipe-out.\n\n>>> round(doubling_strategy_ruin_probability(1023, 1.0, 0.5), 6)\n0.000977",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "bankroll": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "first_bet": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 1.0
+    },
+    "p": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.5
+    }
+   },
+   "required": [
+    "bankroll"
+   ]
+  }
+ },
+ {
+  "name": "eigen_decomposition",
+  "title": "II. Mathematical Methods: eigen_decomposition",
+  "description": "[Mathematical Methods] Eigenvalues (descending) and eigenvectors (columns) of a symmetric matrix.\n\nSigma = Q diag(lam) Q'.\n\n>>> lam, q = eigen_decomposition([[2, 0], [0, 1]])\n>>> lam.tolist()\n[2.0, 1.0]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "equality_constrained_quadratic",
+  "title": "II. Mathematical Methods: equality_constrained_quadratic",
+  "description": "[Mathematical Methods] Minimize 0.5 x'Qx - c'x subject to A x = b by solving the KKT system.\n\nArgs: Q (n,n) symmetric positive definite, c (n,), A (m,n), b (m,).\nReturns: (x, lam) with Qx - c + A'lam = 0 and Ax = b.\n\n>>> x, lam = equality_constrained_quadratic([[2,0],[0,2]], [0,0], [[1,1]], [1])\n>>> [round(float(v), 3) for v in x]\n[0.5, 0.5]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "Q": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "c": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "A": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "b": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "Q",
+    "c",
+    "A",
+    "b"
+   ]
+  }
+ },
+ {
+  "name": "expected_duration",
+  "title": "IX. Computational Intelligence: expected_duration",
+  "description": "[Computational Intelligence] Expected number of periods a regime lasts once entered: 1 / (1 - P_ii).\n\n>>> expected_duration([[0.9, 0.1], [0.2, 0.8]]).round(2).tolist()\n[10.0, 5.0]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "P": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "P"
+   ]
+  }
+ },
+ {
+  "name": "expected_false_wins",
+  "title": "X. Research Methodology: expected_false_wins",
+  "description": "[Research Methodology] Expected number of fake winners: N * alpha.\n\n>>> expected_false_wins(20, 0.05)\n1.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "n_tests": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "alpha": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.05
+    }
+   },
+   "required": [
+    "n_tests"
+   ]
+  }
+ },
+ {
+  "name": "expected_fixed_points",
+  "title": "I. Foundations: expected_fixed_points",
+  "description": "[Foundations] Expected number of cards in their own spot after a random shuffle of n cards.\n\nEach card sits in its own spot with probability 1/n, so the sum is n * 1/n = 1.\n\n>>> expected_fixed_points(52)\n1.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "n"
+   ]
+  }
+ },
+ {
+  "name": "expected_max_sharpe",
+  "title": "X. Research Methodology: expected_max_sharpe",
+  "description": "[Research Methodology] SR0: the Sharpe the luckiest of N worthless tries is expected to show.\n\nSR0 = sr_std * [(1-g) * Phi^-1(1 - 1/N) + g * Phi^-1(1 - 1/(N e))], g = Euler gamma.\n\n>>> round(expected_max_sharpe(50, 0.5), 2)\n1.14",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "n_trials": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "sr_std": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "n_trials",
+    "sr_std"
+   ]
+  }
+ },
+ {
+  "name": "expected_portfolio_pnl",
+  "title": "I. Foundations: expected_portfolio_pnl",
+  "description": "[Foundations] Expected P&L of a book = sum of weight * expected P&L per position.\n\n>>> expected_portfolio_pnl([1, 2], [100.0, 50.0])\n200.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "weights": {
+     "type": "array",
+     "description": "List of numbers (nested lists for a matrix)."
+    },
+    "expected_pnls": {
+     "type": "array",
+     "description": "List of numbers (nested lists for a matrix)."
+    }
+   },
+   "required": [
+    "weights",
+    "expected_pnls"
+   ]
+  }
+ },
+ {
+  "name": "expected_sum",
+  "title": "I. Foundations: expected_sum",
+  "description": "[Foundations] E[X1 + ... + Xn] = sum of E[Xi], dependence does not matter.\n\n>>> expected_sum([1.0, 2.5, -0.5])\n3.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "means": {
+     "type": "array",
+     "description": "List of numbers (nested lists for a matrix)."
+    }
+   },
+   "required": [
+    "means"
+   ]
+  }
+ },
+ {
+  "name": "expected_trials_until_success",
+  "title": "I. Foundations: expected_trials_until_success",
+  "description": "[Foundations] Expected number of independent trials until the first success: 1 / p.\n\nDerived with total expectation: E = 1 + (1 - p) E.\n\n>>> expected_trials_until_success(1 / 6)\n6.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "p": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "p"
+   ]
+  }
+ },
+ {
+  "name": "f1_score",
+  "title": "IX. Computational Intelligence: f1_score",
+  "description": "[Computational Intelligence] F1 = 2PR / (P + R), the harmonic mean of precision and recall.\n\n>>> round(f1_score(8, 2, 8), 3)\n0.615",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "tp": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "fp": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "fn": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "tp",
+    "fp",
+    "fn"
+   ]
+  }
+ },
+ {
+  "name": "fama_french_expected_excess",
+  "title": "V. Asset Pricing: fama_french_expected_excess",
+  "description": "[Asset Pricing] Model excess return: alpha + b*MKT + s*SMB + h*HML (error term has mean 0).\n\n>>> round(fama_french_expected_excess(0.0, 1.0, 0.5, 0.3, 0.06, 0.02, 0.03), 4)\n0.079",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "alpha_i": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "b": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "s": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "h": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "mkt": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "smb": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "hml": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "alpha_i",
+    "b",
+    "s",
+    "h",
+    "mkt",
+    "smb",
+    "hml"
+   ]
+  }
+ },
+ {
+  "name": "fit_gaussian_hmm",
+  "title": "IX. Computational Intelligence: fit_gaussian_hmm",
+  "description": "[Computational Intelligence] Fit a Gaussian HMM with Baum-Welch (EM). Returns (P, means, stds, log_likelihood).\n\nStates are sorted by mean, lowest first. Fit on past data only, then call\n``hmm_filter`` on new data.\n\n>>> rng = np.random.default_rng(0)\n>>> x = np.r_[rng.normal(0, 0.01, 300), rng.normal(0, 0.05, 300)]\n>>> P, mu, sd, ll = fit_gaussian_hmm(x, 2)\n>>> bool(sd.max() > 2 * sd.min())\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "n_states": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 2
+    },
+    "n_iter": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 100
+    },
+    "seed": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 0
+    }
+   },
+   "required": [
+    "returns"
+   ]
+  }
+ },
+ {
+  "name": "gamblers_ruin_unfair",
+  "title": "IV. Stochastic Systems: gamblers_ruin_unfair",
+  "description": "[Stochastic Systems] P(reach target before 0) for +1/-1 bets with win probability p.\nEquals start/target when p = 0.5.\n\n>>> round(gamblers_ruin_unfair(30, 100, 0.5), 4)\n0.3",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "target": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "p": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "start",
+    "target",
+    "p"
+   ]
+  }
+ },
+ {
+  "name": "gamblers_ruin_win_probability",
+  "title": "IV. Stochastic Systems: gamblers_ruin_win_probability",
+  "description": "[Stochastic Systems] Fair game, stop at 0 or target: P(reach target) = start / target.\n\n>>> gamblers_ruin_win_probability(30, 100)\n0.3",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "target": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "start",
+    "target"
+   ]
+  }
+ },
+ {
+  "name": "gamma",
+  "title": "V. Asset Pricing: gamma",
+  "description": "[Asset Pricing] Gamma, d2V/dS2 = pdf(d1) / (S sigma sqrt(T)). Same for call and put.\n\n>>> round(float(gamma(100, 100, 0.05, 0.2, 1)), 4)\n0.0188",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "K": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "r": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "T": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "q": {
+     "description": "A number, or a list of numbers for many values at once.",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "S",
+    "K",
+    "r",
+    "sigma",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "gamma_pnl",
+  "title": "V. Asset Pricing: gamma_pnl",
+  "description": "[Asset Pricing] Gamma P&L of a delta-hedged option over dt years.\n\nP&L ~ 0.5 * Gamma * S^2 * (sigma_realized^2 - sigma_implied^2) * dt.\n\n>>> round(float(gamma_pnl(0.0188, 100, 0.30, 0.20, 1 / 252)), 4)\n0.0187",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "gamma_": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "realized_vol": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "implied_vol_": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "dt": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "gamma_",
+    "S",
+    "realized_vol",
+    "implied_vol_",
+    "dt"
+   ]
+  }
+ },
+ {
+  "name": "garch_forecast",
+  "title": "III. Financial Econometrics: garch_forecast",
+  "description": "[Financial Econometrics] Variance forecasts for steps 1..horizon given the one-step variance var_now.\n\nE[sigma_{t+h}^2] = V + (alpha+beta)^(h-1) (var_now - V), V = long-run variance.\nStep 1 equals var_now.\n\n>>> garch_forecast(0.1, 0.1, 0.8, 2.0, 2).round(2).tolist()\n[2.0, 1.9]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "omega": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "alpha": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "beta": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "var_now": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "horizon": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "omega",
+    "alpha",
+    "beta",
+    "var_now",
+    "horizon"
+   ]
+  }
+ },
+ {
+  "name": "garch_long_run_variance",
+  "title": "III. Financial Econometrics: garch_long_run_variance",
+  "description": "[Financial Econometrics] omega / (1 - alpha - beta). Requires alpha + beta < 1.\n\n>>> round(garch_long_run_variance(0.1, 0.1, 0.8), 6)\n1.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "omega": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "alpha": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "beta": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "omega",
+    "alpha",
+    "beta"
+   ]
+  }
+ },
+ {
+  "name": "garch_neg_loglik",
+  "title": "III. Financial Econometrics: garch_neg_loglik",
+  "description": "[Financial Econometrics] Gaussian negative log-likelihood of GARCH(1,1). Pass to scipy.optimize.minimize to fit.\n\nparams = (omega, alpha, beta).\n\n>>> garch_neg_loglik((0.1, 0.1, 0.8), [0.5, -0.5, 0.2]) > 0\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "params": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "returns": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "params",
+    "returns"
+   ]
+  }
+ },
+ {
+  "name": "garch_next_variance",
+  "title": "III. Financial Econometrics: garch_next_variance",
+  "description": "[Financial Econometrics] sigma_t^2 = omega + alpha eps_{t-1}^2 + beta sigma_{t-1}^2.\n\n>>> round(garch_next_variance(0.1, 0.1, 0.8, 1.0, 1.0), 2)\n1.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "omega": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "alpha": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "beta": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "eps_prev": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "var_prev": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "omega",
+    "alpha",
+    "beta",
+    "eps_prev",
+    "var_prev"
+   ]
+  }
+ },
+ {
+  "name": "garch_variance_path",
+  "title": "III. Financial Econometrics: garch_variance_path",
+  "description": "[Financial Econometrics] Conditional variances sigma_t^2 for each return (residual eps_t = r_t, zero mean).\n\npath[0] = init_var (default: sample variance); path[t] uses r[t-1] and path[t-1].\n\n>>> garch_variance_path([0.0, 0.0], 0.1, 0.1, 0.8, init_var=1.0).round(2).tolist()\n[1.0, 0.9]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "omega": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "alpha": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "beta": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "init_var": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "See the formula in the tool description.",
+     "default": null
+    }
+   },
+   "required": [
+    "returns",
+    "omega",
+    "alpha",
+    "beta"
+   ]
+  }
+ },
+ {
+  "name": "gbm_expected_price",
+  "title": "IV. Stochastic Systems: gbm_expected_price",
+  "description": "[Stochastic Systems] E[S_t] = S0 * exp(mu t).\n\n>>> round(gbm_expected_price(100, 0.1, 1.0), 4)\n110.5171",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "s0": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "mu": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "t": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "s0",
+    "mu",
+    "t"
+   ]
+  }
+ },
+ {
+  "name": "gbm_log_drift",
+  "title": "IV. Stochastic Systems: gbm_log_drift",
+  "description": "[Stochastic Systems] Drift of ln S: mu - sigma^2 / 2 (the typical growth rate).\n\n>>> round(gbm_log_drift(0.10, 0.20), 4)\n0.08",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "mu": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "sigma": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "mu",
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "gbm_terminal_price",
+  "title": "IV. Stochastic Systems: gbm_terminal_price",
+  "description": "[Stochastic Systems] Exact GBM solution: S_t = S0 * exp((mu - sigma^2/2) t + sigma W_t).\n\nAlways positive when s0 > 0.\n\n>>> round(float(gbm_terminal_price(100, 0.1, 0.2, 1.0, 0.0)), 4)\n108.3287",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "s0": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "mu": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "sigma": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "t": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "w_t": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    }
+   },
+   "required": [
+    "s0",
+    "mu",
+    "sigma",
+    "t",
+    "w_t"
+   ]
+  }
+ },
+ {
+  "name": "gd_converges",
+  "title": "II. Mathematical Methods: gd_converges",
+  "description": "[Mathematical Methods] True if gradient descent converges on L = 0.5*curvature*theta^2.\n\nEach step multiplies theta by (1 - lr*curvature); it shrinks only if |.| < 1.\n\n>>> gd_converges(0.5, 2.0), gd_converges(1.5, 2.0)\n(True, False)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "lr": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "curvature": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "lr",
+    "curvature"
+   ]
+  }
+ },
+ {
+  "name": "geometric_pmf",
+  "title": "I. Foundations: geometric_pmf",
+  "description": "[Foundations] P(first success on trial k) = (1 - p)^(k-1) p, k = 1, 2, ...\n\n>>> round(geometric_pmf(1, 1 / 6), 4)\n0.1667",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "k": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "p": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "k",
+    "p"
+   ]
+  }
+ },
+ {
+  "name": "half_life",
+  "title": "III. Financial Econometrics: half_life",
+  "description": "[Financial Econometrics] Half-life in bars of a spread with ds_t = lambda * s_{t-1} + e_t.\n\nDiscrete truth: s_t = (1 + lambda) s_{t-1}, so the half-life is\n-ln 2 / ln(1 + lambda) for -1 < lambda < 0. The continuous-time shortcut\n-ln 2 / lambda is only close for small lambda (a series halving every bar,\nlambda = -0.5, has half-life exactly 1, not 1.386).\nFor -2 < lambda <= -1 the spread flips sign each bar while shrinking; the\nhalf-life is then that of its amplitude, ln 2 / -ln|1 + lambda| (0 at\nlambda = -1). lambda >= 0 or lambda <= -2 is not mean-reverting: ValueError.\n\n>>> round(half_life(-0.05), 1)\n13.5\n>>> half_life(-0.5)\n1.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "lam": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "lam"
+   ]
+  }
+ },
+ {
+  "name": "half_life_from_series",
+  "title": "III. Financial Econometrics: half_life_from_series",
+  "description": "[Financial Econometrics] Estimate lambda from the spread, then return its half-life (inf if not reverting).\n\n>>> round(half_life_from_series(0.9 ** np.arange(50)), 1)\n6.6",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "s": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "s"
+   ]
+  }
+ },
+ {
+  "name": "half_spread_cost_bps",
+  "title": "VIII. Market Dynamics: half_spread_cost_bps",
+  "description": "[Market Dynamics] Cost of crossing the spread once (half the spread), in bps.\n\nA round trip (buy at ask, sell at bid) costs the full spread.\n\n>>> round(float(half_spread_cost_bps(99.98, 100.02)), 6)\n2.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "bid": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "ask": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "bid",
+    "ask"
+   ]
+  }
+ },
+ {
+  "name": "hedge_ratio",
+  "title": "III. Financial Econometrics: hedge_ratio",
+  "description": "[Financial Econometrics] OLS fit ln A = c + beta ln B. Returns (beta, intercept).\n\n>>> b, c = hedge_ratio([1, 2, 3], [0.5, 1, 1.5]); round(b, 3)\n2.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "log_a": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "log_b": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "log_a",
+    "log_b"
+   ]
+  }
+ },
+ {
+  "name": "hmm_filter",
+  "title": "IX. Computational Intelligence: hmm_filter",
+  "description": "[Computational Intelligence] Filtered state probabilities P(s_t | r_1..r_t) for a Gaussian HMM.\n\nUses only returns up to t, so there is no look-ahead. (Smoothed or Viterbi\nlabels use the whole sample and must not be used to trade.)\n\n>>> p = hmm_filter([0.01, -0.05], [[0.9, 0.1], [0.1, 0.9]], [0.01, -0.04], [0.01, 0.03])\n>>> bool(p[1, 1] > p[1, 0])\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "P": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "means": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "stds": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "init": {
+     "description": "A number, or a list of numbers for many values at once.",
+     "default": null
+    }
+   },
+   "required": [
+    "returns",
+    "P",
+    "means",
+    "stds"
+   ]
+  }
+ },
+ {
+  "name": "implementation_shortfall",
+  "title": "VIII. Market Dynamics: implementation_shortfall",
+  "description": "[Market Dynamics] Shortfall = paper P&L - real P&L, as a cost in currency (positive = you lost).\n\nside is \"buy\" or \"sell\". Paper trade: the whole order at decision_price.\nReal trade: the fills. Unfilled quantity (if total_quantity is larger than\nthe filled amount) is charged against final_price (opportunity cost).\n\n>>> round(implementation_shortfall(\"buy\", 100, [100.1, 100.3], [50, 50]), 6)\n20.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "side": {
+     "type": "string",
+     "description": "See the formula in the tool description."
+    },
+    "decision_price": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "fill_prices": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "fill_quantities": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "total_quantity": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "See the formula in the tool description.",
+     "default": null
+    },
+    "final_price": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "See the formula in the tool description.",
+     "default": null
+    }
+   },
+   "required": [
+    "side",
+    "decision_price",
+    "fill_prices",
+    "fill_quantities"
+   ]
+  }
+ },
+ {
+  "name": "implied_vol",
+  "title": "V. Asset Pricing: implied_vol",
+  "description": "[Asset Pricing] Implied volatility: the sigma with BS(sigma) = market price (Brent root find).\n\nRaises ValueError if the price is outside no-arbitrage bounds.\nIf the root lies above ``hi`` the upper bracket is doubled (up to a vol of\n1000, i.e. 100000%), so very high vols such as 6.0 round-trip.\n``q`` is the continuous dividend yield (default 0).\n\n>>> round(implied_vol(10.4506, 100, 100, 0.05, 1), 3)\n0.2",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "price": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "K": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "r": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "T": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "kind": {
+     "type": "string",
+     "description": "See the formula in the tool description.",
+     "default": "call"
+    },
+    "lo": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 1e-06
+    },
+    "hi": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 5.0
+    },
+    "q": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "price",
+    "S",
+    "K",
+    "r",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "is_positive_semidefinite",
+  "title": "II. Mathematical Methods: is_positive_semidefinite",
+  "description": "[Mathematical Methods] True if the symmetric matrix has no eigenvalue below -tol.\n\nA covariance matrix must pass: w' Sigma w is a variance, so it cannot be negative.\n\n>>> is_positive_semidefinite([[1, 0.5], [0.5, 1]])\nTrue\n>>> is_positive_semidefinite([[1, 2], [2, 1]])\nFalse",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "tol": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 1e-10
+    }
+   },
+   "required": [
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "ito_diffusion",
+  "title": "IV. Stochastic Systems: ito_diffusion",
+  "description": "[Stochastic Systems] Coefficient of dW in df: sigma * f_x.\n\n>>> float(ito_diffusion(2.0, 0.5))\n1.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "f_x": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "sigma": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    }
+   },
+   "required": [
+    "f_x",
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "ito_drift",
+  "title": "IV. Stochastic Systems: ito_drift",
+  "description": "[Stochastic Systems] Drift of df under dX = mu dt + sigma dW: f_t + mu f_x + 1/2 sigma^2 f_xx.\n\nHere mu and sigma are the absolute drift and diffusion of X.\n\n>>> float(ito_drift(0.0, 1.0, 0.0, 0.1, 0.2))\n0.1",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "f_t": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "f_x": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "f_xx": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "mu": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "sigma": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    }
+   },
+   "required": [
+    "f_t",
+    "f_x",
+    "f_xx",
+    "mu",
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "ito_log_drift",
+  "title": "IV. Stochastic Systems: ito_log_drift",
+  "description": "[Stochastic Systems] Ito applied to f = ln S for dS = mu S dt + sigma S dW.\nWith f_x = 1/S, f_xx = -1/S^2 the drift of d(ln S) is mu - sigma^2/2.\n\n>>> round(ito_log_drift(0.10, 0.20), 4)\n0.08",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "mu": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "sigma": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "mu",
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "kelly_bet_fraction",
+  "title": "VI. Portfolio Science: kelly_bet_fraction",
+  "description": "[Portfolio Science] Kelly for a bet: f* = (b*p - q) / b with q = 1 - p, b = net odds.\n\nNegative result means no edge (do not bet).\n\n>>> round(kelly_bet_fraction(0.55, 1.0), 4)\n0.1",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "p": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "b": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 1.0
+    }
+   },
+   "required": [
+    "p"
+   ]
+  }
+ },
+ {
+  "name": "kelly_continuous",
+  "title": "VI. Portfolio Science: kelly_continuous",
+  "description": "[Portfolio Science] Kelly leverage for a continuous asset: f* = (mu - rf) / sigma^2.\n\n>>> round(kelly_continuous(0.10, 0.02, 0.20), 4)\n2.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "mu": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "rf": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "sigma": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "mu",
+    "rf",
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "lag_signal",
+  "title": "X. Research Methodology: lag_signal",
+  "description": "[Research Methodology] Shift a signal forward in time so it is traded only after it is known.\n\nSignal at t becomes the position at t + lag. The first ``lag`` positions are 0.\n\n>>> lag_signal([1, -1, 1]).tolist()\n[0.0, 1.0, -1.0]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "signal": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "lag": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 1
+    }
+   },
+   "required": [
+    "signal"
+   ]
+  }
+ },
+ {
+  "name": "lagrange_max_product",
+  "title": "II. Mathematical Methods: lagrange_max_product",
+  "description": "[Mathematical Methods] Maximize x*y subject to x + y = total.\n\nLagrange: y = lam, x = lam, so x = y = total/2.\nReturns: (x, y, max product).\n\n>>> lagrange_max_product(10.0)\n(5.0, 5.0, 25.0)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "total": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "total"
+   ]
+  }
+ },
+ {
+  "name": "ledoit_wolf_covariance",
+  "title": "VI. Portfolio Science: ledoit_wolf_covariance",
+  "description": "[Portfolio Science] Ledoit-Wolf shrunk covariance (toward scaled identity) and its delta.\n\n>>> import numpy as np\n>>> x = np.random.default_rng(0).normal(size=(30, 10))\n>>> sig, delta = ledoit_wolf_covariance(x)\n>>> sig.shape\n(10, 10)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "returns"
+   ]
+  }
+ },
+ {
+  "name": "ledoit_wolf_intensity",
+  "title": "VI. Portfolio Science: ledoit_wolf_intensity",
+  "description": "[Portfolio Science] Ledoit-Wolf (2004) shrinkage intensity toward the scaled identity.\n\nUses the (T, N) returns. Returns delta in [0, 1]. Higher when there is\nlittle data relative to the number of assets.\n\n>>> import numpy as np\n>>> x = np.random.default_rng(0).normal(size=(30, 10))\n>>> 0.0 <= ledoit_wolf_intensity(x) <= 1.0\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "returns"
+   ]
+  }
+ },
+ {
+  "name": "log_returns",
+  "title": "III. Financial Econometrics: log_returns",
+  "description": "[Financial Econometrics] Log returns r_t = ln(P_t / P_{t-1}). They add up over time.\n\n>>> round(float(log_returns([100, 101])[0]), 5)\n0.00995",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "prices": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "prices"
+   ]
+  }
+ },
+ {
+  "name": "mackinnon_coint_crit",
+  "title": "III. Financial Econometrics: mackinnon_coint_crit",
+  "description": "[Financial Econometrics] MacKinnon (2010) finite-sample critical values for Engle-Granger, 2 variables, constant.\n\nPlain ADF values (-2.86 at 5%) are far too lenient for an OLS-fitted spread,\nbecause OLS picks the beta that makes the residual look as stationary as possible.\n\n>>> c = mackinnon_coint_crit(100); round(c[\"5%\"], 2)\n-3.4\n>>> round(mackinnon_coint_crit(10**6)[\"5%\"], 2)\n-3.34",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "n_obs": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "n_obs"
+   ]
+  }
+ },
+ {
+  "name": "max_drawdown",
+  "title": "VII. Risk Analytics: max_drawdown",
+  "description": "[Risk Analytics] Largest peak-to-trough fall of an equity curve, as a positive fraction.\n\n>>> round(max_drawdown([100, 120, 90, 110, 80, 130]), 4)\n0.3333",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "equity": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    }
+   },
+   "required": [
+    "equity"
+   ]
+  }
+ },
+ {
+  "name": "max_stable_learning_rate",
+  "title": "II. Mathematical Methods: max_stable_learning_rate",
+  "description": "[Mathematical Methods] Largest lr for which descent converges on a quadratic with Hessian = curvature: 2/curvature.\n\n>>> max_stable_learning_rate(2.0)\n1.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "curvature": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "curvature"
+   ]
+  }
+ },
+ {
+  "name": "mean_reversion_speed",
+  "title": "III. Financial Econometrics: mean_reversion_speed",
+  "description": "[Financial Econometrics] lambda from  ds_t = lambda * s_{t-1} + c + e_t  (OLS). Negative means reverting.\n\n>>> s = 0.9 ** np.arange(50); round(mean_reversion_speed(s), 2)\n-0.1",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "s": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "s"
+   ]
+  }
+ },
+ {
+  "name": "mean_variance_weights",
+  "title": "VI. Portfolio Science: mean_variance_weights",
+  "description": "[Portfolio Science] Markowitz weights w* = (1/gamma) * inv(Sigma) @ mu (no budget constraint).\n\nArgs: expected returns mu (n,), covariance (n,n), risk aversion gamma > 0.\nReturns: weights (n,).\n\n>>> [round(float(w), 2) for w in mean_variance_weights([0.1], [[0.04]], 2.0)]\n[1.25]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "mu": {
+     "type": "array",
+     "description": "List of numbers (nested lists for a matrix)."
+    },
+    "cov": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "gamma": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 1.0
+    }
+   },
+   "required": [
+    "mu",
+    "cov"
+   ]
+  }
+ },
+ {
+  "name": "mean_variance_weights_budget",
+  "title": "VI. Portfolio Science: mean_variance_weights_budget",
+  "description": "[Portfolio Science] Mean-variance weights that sum to 1 (Lagrange on the budget).\n\nw = inv(S) (mu - lam*1) / gamma with lam chosen so sum(w) = 1.\n\n>>> [round(float(w), 2) for w in mean_variance_weights_budget([0.1, 0.1], [[0.04, 0], [0, 0.04]])]\n[0.5, 0.5]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "mu": {
+     "type": "array",
+     "description": "List of numbers (nested lists for a matrix)."
+    },
+    "cov": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "gamma": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 1.0
+    }
+   },
+   "required": [
+    "mu",
+    "cov"
+   ]
+  }
+ },
+ {
+  "name": "mid_price",
+  "title": "VIII. Market Dynamics: mid_price",
+  "description": "[Market Dynamics] Mid price (bid + ask) / 2.\n\n>>> float(mid_price(99.98, 100.02))\n100.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "bid": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "ask": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "bid",
+    "ask"
+   ]
+  }
+ },
+ {
+  "name": "min_track_record_length",
+  "title": "X. Research Methodology: min_track_record_length",
+  "description": "[Research Methodology] Observations needed for the PSR to reach ``confidence`` (per-period SR).\n\nMinTRL = 1 + [1 - skew*SR + (kurtosis-1)/4 * SR^2] * (z_c / (SR - SR*))^2\n\nBailey & Lopez de Prado (2012). ``kurtosis`` is raw (3 = normal).\nReturns None when SR <= benchmark (no track record length is enough).\n\n>>> round(min_track_record_length(0.1, 0.0))\n273",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sr": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "sr_benchmark": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "skew": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.0
+    },
+    "kurtosis": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 3.0
+    },
+    "confidence": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.95
+    }
+   },
+   "required": [
+    "sr",
+    "sr_benchmark"
+   ]
+  }
+ },
+ {
+  "name": "min_variance_weights",
+  "title": "VI. Portfolio Science: min_variance_weights",
+  "description": "[Portfolio Science] Fully-invested minimum variance weights: Sigma^-1 1 / (1' Sigma^-1 1).\n\nThese are the raw optimizer weights that explode when Sigma is ill-conditioned.\n\n>>> min_variance_weights([[0.04, 0], [0, 0.04]]).tolist()\n[0.5, 0.5]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "normal_coverage",
+  "title": "I. Foundations: normal_coverage",
+  "description": "[Foundations] Probability a normal variable lands within k standard deviations of its mean.\n\n>>> round(normal_coverage(1), 3), round(normal_coverage(2), 3), round(normal_coverage(3), 3)\n(0.683, 0.954, 0.997)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "k": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "k"
+   ]
+  }
+ },
+ {
+  "name": "ols_beta",
+  "title": "III. Financial Econometrics: ols_beta",
+  "description": "[Financial Econometrics] OLS weights beta = (X'X)^-1 X'y, solved with least squares.\n\nArgs:\n    X: (n,) or (n, k) regressors.\n    y: (n,) target.\n    add_intercept: prepend a column of ones (first coefficient is the intercept).\nReturns:\n    Array of coefficients.\n\n>>> x = [1, 2, 3, 4]; y = [2, 4, 6, 8]\n>>> [round(float(b), 6) for b in ols_beta(x, y)]\n[2.0]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "X": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "(n,) or (n, k) regressors."
+    },
+    "y": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "(n,) target."
+    },
+    "add_intercept": {
+     "type": "boolean",
+     "description": "prepend a column of ones (first coefficient is the intercept).",
+     "default": false
+    }
+   },
+   "required": [
+    "X",
+    "y"
+   ]
+  }
+ },
+ {
+  "name": "ols_beta_one_variable",
+  "title": "III. Financial Econometrics: ols_beta_one_variable",
+  "description": "[Financial Econometrics] One-variable slope: beta = Cov(x, y) / Var(x).\n\n>>> round(ols_beta_one_variable([1, 2, 3, 4], [2, 4, 6, 8]), 6)\n2.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "y": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    }
+   },
+   "required": [
+    "x",
+    "y"
+   ]
+  }
+ },
+ {
+  "name": "ols_factor_loadings",
+  "title": "V. Asset Pricing: ols_factor_loadings",
+  "description": "[Asset Pricing] OLS fit of R_i - rf = alpha + b*MKT + s*SMB + h*HML + eps.\n\nArgs:\n    excess_returns: shape (T,), asset return minus risk-free.\n    factors: shape (T, k) (or (T,) for one factor), e.g. columns MKT, SMB, HML.\nReturns:\n    array [alpha, b_1, ..., b_k].\n\n>>> f = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 1], [2, 1, 0]]\n>>> y = [0.01 + 1.0*a + 0.5*b + 0.2*c for a, b, c in f]\n>>> [round(float(v), 6) for v in ols_factor_loadings(y, f)]\n[0.01, 1.0, 0.5, 0.2]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "excess_returns": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "shape (T,), asset return minus risk-free."
+    },
+    "factors": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "shape (T, k) (or (T,) for one factor), e.g. columns MKT, SMB, HML."
+    }
+   },
+   "required": [
+    "excess_returns",
+    "factors"
+   ]
+  }
+ },
+ {
+  "name": "ols_fit",
+  "title": "III. Financial Econometrics: ols_fit",
+  "description": "[Financial Econometrics] Fit y = alpha + beta x. Returns (alpha, beta, r_squared).\n\n>>> a, b, r2 = ols_fit([1, 2, 3, 4], [3, 5, 7, 9])\n>>> round(a, 6), round(b, 6), round(r2, 6)\n(1.0, 2.0, 1.0)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "y": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    }
+   },
+   "required": [
+    "x",
+    "y"
+   ]
+  }
+ },
+ {
+  "name": "optimal_spread",
+  "title": "VIII. Market Dynamics: optimal_spread",
+  "description": "[Market Dynamics] Avellaneda-Stoikov total spread = gamma sigma^2 (T - t) + (2/gamma) ln(1 + gamma/k).\n\n>>> round(float(optimal_spread(0.1, 0.02, 1, 1.5)), 4)\n1.2908",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "gamma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "time_left": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "k": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "gamma",
+    "sigma",
+    "time_left",
+    "k"
+   ]
+  }
+ },
+ {
+  "name": "option_pnl_taylor",
+  "title": "V. Asset Pricing: option_pnl_taylor",
+  "description": "[Asset Pricing] Option P&L ~ delta*dS + 0.5*gamma*dS^2 + theta*dt.\n\nArgs: greeks, price move d_s (float or array), time step dt (theta per unit dt).\nReturns: approximate P&L.\n\n>>> option_pnl_taylor(0.5, 0.1, -0.02, 2.0, 1.0)\n1.18",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "delta": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "gamma": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "theta": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "d_s": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "dt": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "delta",
+    "gamma",
+    "theta",
+    "d_s"
+   ]
+  }
+ },
+ {
+  "name": "parametric_es",
+  "title": "VII. Risk Analytics: parametric_es",
+  "description": "[Risk Analytics] Normal expected shortfall = sigma * phi(z) / (1 - c) * V.\n\n>>> round(parametric_es(0.02, 1_000_000, 0.95), -2)\n41300.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "value": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "confidence": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.95
+    }
+   },
+   "required": [
+    "sigma",
+    "value"
+   ]
+  }
+ },
+ {
+  "name": "parametric_var",
+  "title": "VII. Risk Analytics: parametric_var",
+  "description": "[Risk Analytics] Normal VaR = z * sigma * V (z = 1.645 at 95%; exact quantile used).\n\n>>> round(parametric_var(0.02, 1_000_000, 0.95), -2)\n32900.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "value": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "confidence": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.95
+    }
+   },
+   "required": [
+    "sigma",
+    "value"
+   ]
+  }
+ },
+ {
+  "name": "parity_gap",
+  "title": "V. Asset Pricing: parity_gap",
+  "description": "[Asset Pricing] Arbitrage gap (C - P) - (S - K exp(-rT)). Zero means no arbitrage.\n\nPositive: calls rich vs puts (sell call, buy put, buy stock, borrow).\nNegative: calls cheap vs puts (buy call, sell put, short stock, lend).\n\n>>> round(float(parity_gap(10.45, 5.57, 100, 100, 0.05, 1)), 2)\n0.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "call": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "put": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "K": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "r": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "T": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "call",
+    "put",
+    "S",
+    "K",
+    "r",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "pca_components",
+  "title": "II. Mathematical Methods: pca_components",
+  "description": "[Mathematical Methods] Top-k principal components: (shares, loadings).\n\nloadings has shape (N, k); the sign is fixed so each column sums to >= 0.\n\n>>> shares, load = pca_components([[1, 0.5], [0.5, 1]], 1)\n>>> round(float(shares[0]), 2)\n0.75",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "k": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 1
+    }
+   },
+   "required": [
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "pca_explained_variance",
+  "title": "II. Mathematical Methods: pca_explained_variance",
+  "description": "[Mathematical Methods] Share of total variance of each principal component: lambda_k / sum(lambda).\n\n>>> pca_explained_variance([[1, 0.5], [0.5, 1]]).round(2).tolist()\n[0.75, 0.25]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "periods_for_t_stat",
+  "title": "X. Research Methodology: periods_for_t_stat",
+  "description": "[Research Methodology] Periods needed for a given Sharpe to reach t_target: T = (t / SR)^2.\n\n>>> periods_for_t_stat(1.0, 2.0)\n4.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sharpe": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "t_target": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 2.0
+    }
+   },
+   "required": [
+    "sharpe"
+   ]
+  }
+ },
+ {
+  "name": "poisson_cdf",
+  "title": "I. Foundations: poisson_cdf",
+  "description": "[Foundations] P(K <= k) for a Poisson(lam), e.g. chance of at most k orders in an interval.\n\n>>> round(poisson_cdf(2, 3.0), 4)\n0.4232",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "k": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "lam": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "k",
+    "lam"
+   ]
+  }
+ },
+ {
+  "name": "poisson_pmf",
+  "title": "I. Foundations: poisson_pmf",
+  "description": "[Foundations] Poisson P(K = k) = lam^k e^(-lam) / k!  (k scalar or array of ints >= 0).\n\n>>> round(poisson_pmf(2, 3.0), 4)\n0.224",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "k": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "lam": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "k",
+    "lam"
+   ]
+  }
+ },
+ {
+  "name": "portfolio_variance",
+  "title": "VI. Portfolio Science: portfolio_variance",
+  "description": "[Portfolio Science] Portfolio variance w' Sigma w.\n\n>>> round(portfolio_variance([0.5, 0.5], [[0.04, 0.02], [0.02, 0.04]]), 4)\n0.03",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "weights": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "weights",
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "portfolio_volatility",
+  "title": "VI. Portfolio Science: portfolio_volatility",
+  "description": "[Portfolio Science] Portfolio volatility sqrt(w' Sigma w).\n\n>>> round(portfolio_volatility([0.5, 0.5], [[0.04, 0.02], [0.02, 0.04]]), 3)\n0.173",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "weights": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "weights",
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "precision",
+  "title": "IX. Computational Intelligence: precision",
+  "description": "[Computational Intelligence] P = TP / (TP + FP): how often a 'yes' is right. Returns 0.0 if there are no 'yes'.\n\n>>> precision(8, 2)\n0.8",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "tp": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "fp": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "tp",
+    "fp"
+   ]
+  }
+ },
+ {
+  "name": "prob_at_least_one_false_win",
+  "title": "X. Research Methodology: prob_at_least_one_false_win",
+  "description": "[Research Methodology] P(at least one false win) = 1 - (1 - alpha)^N.\n\n>>> round(prob_at_least_one_false_win(20, 0.05), 2)\n0.64",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "n_tests": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "alpha": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.05
+    }
+   },
+   "required": [
+    "n_tests"
+   ]
+  }
+ },
+ {
+  "name": "probabilistic_sharpe_ratio",
+  "title": "X. Research Methodology: probabilistic_sharpe_ratio",
+  "description": "[Research Methodology] Probability that the true Sharpe is above ``sr_benchmark`` (per-period Sharpe).\n\n``kurtosis`` is the raw kurtosis (3 for a normal distribution).\n\n>>> round(probabilistic_sharpe_ratio(0.1, 0.0, 100), 2)\n0.84",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sr": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "sr_benchmark": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "n_obs": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "skew": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.0
+    },
+    "kurtosis": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 3.0
+    }
+   },
+   "required": [
+    "sr",
+    "sr_benchmark",
+    "n_obs"
+   ]
+  }
+ },
+ {
+  "name": "put_from_call",
+  "title": "V. Asset Pricing: put_from_call",
+  "description": "[Asset Pricing] Put price from put-call parity, P = C - S + K exp(-rT).\n\n>>> round(float(put_from_call(10.45, 100, 100, 0.05, 1)), 2)\n5.57",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "call": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "K": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "r": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "T": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "call",
+    "S",
+    "K",
+    "r",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "quadratic_variation",
+  "title": "IV. Stochastic Systems: quadratic_variation",
+  "description": "[Stochastic Systems] Sum of squared increments of a path. For Brownian motion this tends to t,\nwhich is the meaning of (dW)^2 = dt.\n\n>>> round(quadratic_variation([0.0, 1.0, 0.0]), 6)\n2.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    }
+   },
+   "required": [
+    "path"
+   ]
+  }
+ },
+ {
+  "name": "r_squared",
+  "title": "III. Financial Econometrics: r_squared",
+  "description": "[Financial Econometrics] R^2 = 1 - SS_res / SS_tot.\n\n>>> r_squared([1, 2, 3], [1, 2, 3])\n1.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "y": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "y_pred": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    }
+   },
+   "required": [
+    "y",
+    "y_pred"
+   ]
+  }
+ },
+ {
+  "name": "random_walk_typical_distance",
+  "title": "IV. Stochastic Systems: random_walk_typical_distance",
+  "description": "[Stochastic Systems] Typical distance from the start (one standard deviation): sigma * sqrt(t).\n\n>>> float(random_walk_typical_distance(100))\n10.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "sigma": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 1.0
+    }
+   },
+   "required": [
+    "t"
+   ]
+  }
+ },
+ {
+  "name": "random_walk_variance",
+  "title": "IV. Stochastic Systems: random_walk_variance",
+  "description": "[Stochastic Systems] Variance of a random walk after t steps: Var = t * sigma^2.\n\nArgs:\n    t: number of steps (or time), >= 0.\n    sigma: standard deviation of one step, >= 0.\nReturns:\n    Variance of S_t - S_0.\n\n>>> float(random_walk_variance(100))\n100.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "number of steps (or time), >= 0."
+    },
+    "sigma": {
+     "type": "number",
+     "description": "standard deviation of one step, >= 0.",
+     "default": 1.0
+    }
+   },
+   "required": [
+    "t"
+   ]
+  }
+ },
+ {
+  "name": "recall",
+  "title": "IX. Computational Intelligence: recall",
+  "description": "[Computational Intelligence] R = TP / (TP + FN): how many real winners you catch. Returns 0.0 if none exist.\n\n>>> recall(8, 8)\n0.5",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "tp": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "fn": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "tp",
+    "fn"
+   ]
+  }
+ },
+ {
+  "name": "required_sample_size",
+  "title": "I. Foundations: required_sample_size",
+  "description": "[Foundations] Observations needed so that sigma / sqrt(n) equals target_se.\n\n>>> required_sample_size(1.0, 0.05)\n400.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "target_se": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "sigma",
+    "target_se"
+   ]
+  }
+ },
+ {
+  "name": "reservation_price",
+  "title": "VIII. Market Dynamics: reservation_price",
+  "description": "[Market Dynamics] Avellaneda-Stoikov reservation price r = s - q * gamma * sigma^2 * (T - t).\n\nLong inventory (q > 0) pushes r below the mid, so you sell more easily.\n\n>>> round(float(reservation_price(100, 5, 0.1, 2, 1)), 6)\n98.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "mid": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "inventory": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "gamma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "time_left": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "mid",
+    "inventory",
+    "gamma",
+    "sigma",
+    "time_left"
+   ]
+  }
+ },
+ {
+  "name": "rho",
+  "title": "V. Asset Pricing: rho",
+  "description": "[Asset Pricing] Rho, dV/dr per 1.00 of rate.\n\n>>> round(float(rho(100, 100, 0.05, 0.2, 1)), 2)\n53.23",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "K": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "r": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "T": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "kind": {
+     "type": "string",
+     "description": "See the formula in the tool description.",
+     "default": "call"
+    },
+    "q": {
+     "description": "A number, or a list of numbers for many values at once.",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "S",
+    "K",
+    "r",
+    "sigma",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "round_trip_return",
+  "title": "VI. Portfolio Science: round_trip_return",
+  "description": "[Portfolio Science] Compound a sequence of simple returns and return the total return.\n\n>>> round(round_trip_return(0.5, -0.5), 4)\n-0.25",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "description": "List of values."
+    }
+   },
+   "required": [
+    "returns"
+   ]
+  }
+ },
+ {
+  "name": "sample_standard_error",
+  "title": "I. Foundations: sample_standard_error",
+  "description": "[Foundations] Standard error of the mean of a sample (uses ddof=1).\n\n>>> round(sample_standard_error([1, 2, 3, 4, 5]), 4)\n0.7071",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    }
+   },
+   "required": [
+    "x"
+   ]
+  }
+ },
+ {
+  "name": "scaled_identity_target",
+  "title": "VI. Portfolio Science: scaled_identity_target",
+  "description": "[Portfolio Science] Target F = mean variance * identity (the Ledoit-Wolf 2004 target).\n\n>>> scaled_identity_target([[2, 1], [1, 4]]).tolist()\n[[3.0, 0.0], [0.0, 3.0]]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sample": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "sample"
+   ]
+  }
+ },
+ {
+  "name": "sharpe_p_value",
+  "title": "X. Research Methodology: sharpe_p_value",
+  "description": "[Research Methodology] Normal-approximation p-value for a Sharpe t-stat.\n\n>>> round(sharpe_p_value(1.0, 4), 4)\n0.0455",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sharpe": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "periods": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "two_sided": {
+     "type": "boolean",
+     "description": "See the formula in the tool description.",
+     "default": true
+    }
+   },
+   "required": [
+    "sharpe",
+    "periods"
+   ]
+  }
+ },
+ {
+  "name": "sharpe_ratio",
+  "title": "VI. Portfolio Science: sharpe_ratio",
+  "description": "[Portfolio Science] Sharpe ratio = mean(R - rf) / std(R) (sample std, per period).\n\n>>> round(sharpe_ratio([0.02, 0.0, 0.01, 0.03]), 4)\n1.1619",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "rf": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "returns"
+   ]
+  }
+ },
+ {
+  "name": "sharpe_t_stat",
+  "title": "X. Research Methodology: sharpe_t_stat",
+  "description": "[Research Methodology] t-stat of a Sharpe ratio: t ~ SR * sqrt(T).\n\nSR and T must use the same period units (monthly SR with months,\nannual SR with years).\n\n>>> round(sharpe_t_stat(0.2, 36), 2)\n1.2\n>>> sharpe_t_stat(1.0, 4)\n2.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sharpe": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    },
+    "periods": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "A number, or a list of numbers."
+    }
+   },
+   "required": [
+    "sharpe",
+    "periods"
+   ]
+  }
+ },
+ {
+  "name": "sharpe_t_stat_autocorr",
+  "title": "X. Research Methodology: sharpe_t_stat_autocorr",
+  "description": "[Research Methodology] Sharpe t-stat with Lo (2002) autocorrelation-adjusted standard error.\n\nLo's iid standard error ignores serial correlation, which inflates t for\ntrending (positively autocorrelated) returns. Here\nt = SR * sqrt(T) / eta, eta = sqrt(1 + 2 * sum_{k=1..q} (1 - k/(q+1)) rho_k),\nwith sample autocorrelations rho_k and Bartlett weights (keeps eta positive).\nPositive autocorrelation gives eta > 1 and a smaller t than ``sharpe_t_stat``.\nSR is per period (mean / sample std).\n\nArgs:\n    returns: per-period returns.\n    max_lag: q, number of autocorrelation lags (default int(T ** (1/3))).\n\n>>> r = 0.01 + 0.02 * np.sin(np.arange(60) / 3.0)  # smooth, trending returns\n>>> sharpe_t_stat_autocorr(r) < sharpe_t_stat(r.mean() / r.std(ddof=1), r.size)\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "per-period returns."
+    },
+    "max_lag": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "q, number of autocorrelation lags (default int(T ** (1/3))).",
+     "default": null
+    }
+   },
+   "required": [
+    "returns"
+   ]
+  }
+ },
+ {
+  "name": "shrink_covariance",
+  "title": "VI. Portfolio Science: shrink_covariance",
+  "description": "[Portfolio Science] Sigma_hat = delta F + (1 - delta) S.\n\n>>> shrink_covariance([[1, 0.8], [0.8, 1]], [[1, 0], [0, 1]], 0.5).tolist()\n[[1.0, 0.4], [0.4, 1.0]]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sample": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "target": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "delta": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "sample",
+    "target",
+    "delta"
+   ]
+  }
+ },
+ {
+  "name": "simple_returns",
+  "title": "III. Financial Econometrics: simple_returns",
+  "description": "[Financial Econometrics] Simple returns P_t / P_{t-1} - 1.\n\n>>> round(float(simple_returns([100, 110])[0]), 6)\n0.1",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "prices": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "prices"
+   ]
+  }
+ },
+ {
+  "name": "simulate_brownian_motion",
+  "title": "IV. Stochastic Systems: simulate_brownian_motion",
+  "description": "[Stochastic Systems] Simulate Brownian paths W with W_0 = 0, W_t ~ N(0, t).\n\nReturns:\n    Array of shape (n_paths, n_steps + 1).\n\n>>> simulate_brownian_motion(10, 1.0, 2, seed=0)[:, 0].tolist()\n[0.0, 0.0]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "n_steps": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "t": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 1.0
+    },
+    "n_paths": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 1
+    },
+    "seed": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "See the formula in the tool description.",
+     "default": null
+    }
+   },
+   "required": [
+    "n_steps"
+   ]
+  }
+ },
+ {
+  "name": "simulate_gamblers_ruin",
+  "title": "IV. Stochastic Systems: simulate_gamblers_ruin",
+  "description": "[Stochastic Systems] Monte Carlo estimate of P(reach target before 0) with +1/-1 bets.\n\n>>> 0.2 < simulate_gamblers_ruin(30, 100, 0.5, 2000, seed=0) < 0.4\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "target": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "p": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.5
+    },
+    "n_paths": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 10000
+    },
+    "seed": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "See the formula in the tool description.",
+     "default": null
+    }
+   },
+   "required": [
+    "start",
+    "target"
+   ]
+  }
+ },
+ {
+  "name": "simulate_gbm",
+  "title": "IV. Stochastic Systems: simulate_gbm",
+  "description": "[Stochastic Systems] Simulate GBM paths with the exact discretisation. Shape (n_paths, n_steps + 1).\n\n>>> bool((simulate_gbm(100, 0.05, 0.2, 1.0, 50, 4, seed=0) > 0).all())\nTrue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "s0": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "mu": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "sigma": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "t": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "n_steps": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "n_paths": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 1
+    },
+    "seed": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "See the formula in the tool description.",
+     "default": null
+    }
+   },
+   "required": [
+    "s0",
+    "mu",
+    "sigma",
+    "t",
+    "n_steps"
+   ]
+  }
+ },
+ {
+  "name": "simulate_random_walk",
+  "title": "IV. Stochastic Systems: simulate_random_walk",
+  "description": "[Stochastic Systems] Simulate fair +1/-1 random walks.\n\nReturns:\n    Array of shape (n_paths, n_steps + 1); column 0 is s0.\n\n>>> simulate_random_walk(100, 5, seed=1).shape\n(5, 101)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "n_steps": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "n_paths": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 1
+    },
+    "s0": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.0
+    },
+    "seed": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "See the formula in the tool description.",
+     "default": null
+    }
+   },
+   "required": [
+    "n_steps"
+   ]
+  }
+ },
+ {
+  "name": "spread",
+  "title": "III. Financial Econometrics: spread",
+  "description": "[Financial Econometrics] Spread s = ln A - beta ln B. If beta is None it is estimated by OLS.\n\n>>> spread([100, 100, 100], [100, 100, 100], beta=1.0).tolist()\n[0.0, 0.0, 0.0]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "price_a": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "price_b": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "beta": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "See the formula in the tool description.",
+     "default": null
+    }
+   },
+   "required": [
+    "price_a",
+    "price_b"
+   ]
+  }
+ },
+ {
+  "name": "spread_bps",
+  "title": "VIII. Market Dynamics: spread_bps",
+  "description": "[Market Dynamics] Quoted spread in basis points of the mid: (ask - bid) / mid * 1e4.\n\n>>> round(float(spread_bps(99.98, 100.02)), 6)\n4.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "bid": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "ask": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "bid",
+    "ask"
+   ]
+  }
+ },
+ {
+  "name": "sqrt_impact",
+  "title": "VIII. Market Dynamics: sqrt_impact",
+  "description": "[Market Dynamics] Square-root impact: dP/P = Y * sigma * sqrt(Q / V).\n\nsigma is the daily volatility (0.02 = 2%). Returns a fraction of price.\n\n>>> round(float(sqrt_impact(0.02, 1, 100)), 6)\n0.002",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "order_size": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "daily_volume": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "y": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 1.0
+    }
+   },
+   "required": [
+    "sigma",
+    "order_size",
+    "daily_volume"
+   ]
+  }
+ },
+ {
+  "name": "sqrt_taylor",
+  "title": "II. Mathematical Methods: sqrt_taylor",
+  "description": "[Mathematical Methods] Estimate sqrt(n) by Taylor expansion around a nearby point base**2.\n\nArgs: n >= 0, base > 0 (a point whose square is near n).\nReturns: second-order estimate of sqrt(n).\n\n>>> round(sqrt_taylor(101, 10), 4)\n10.0499",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "base": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "n",
+    "base"
+   ]
+  }
+ },
+ {
+  "name": "standard_error",
+  "title": "I. Foundations: standard_error",
+  "description": "[Foundations] Standard error of a mean: SE = sigma / sqrt(n).\n\nArgs:\n    sigma: standard deviation of one observation (>= 0).\n    n: number of observations (> 0).\nReturns:\n    The uncertainty of the average.\n\n>>> round(standard_error(0.02, 100), 4)\n0.002\n>>> standard_error(1.0, 400) / standard_error(1.0, 100)  # 4x data, half the error\n0.5",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "standard deviation of one observation (>= 0)."
+    },
+    "n": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array"
+      }
+     ],
+     "description": "number of observations (> 0)."
+    }
+   },
+   "required": [
+    "sigma",
+    "n"
+   ]
+  }
+ },
+ {
+  "name": "stationary_distribution",
+  "title": "IX. Computational Intelligence: stationary_distribution",
+  "description": "[Computational Intelligence] Long-run share of time spent in each state: pi P = pi.\n\n>>> stationary_distribution([[0.9, 0.1], [0.2, 0.8]]).round(4).tolist()\n[0.6667, 0.3333]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "P": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "P"
+   ]
+  }
+ },
+ {
+  "name": "strategy_returns",
+  "title": "X. Research Methodology: strategy_returns",
+  "description": "[Research Methodology] Per-period strategy return: position * asset return - cost * |trade|.\n\n``signal`` is traded ``lag`` bars later (default 1: signal at t, trade at t+1).\n``lag=0`` is look-ahead and is only useful to show how fake it looks.\n``cost`` is the proportional cost per unit traded (0.001 = 10 bps).\n\n>>> strategy_returns([1, 1, 0], [0.01, 0.02, -0.01], cost=0.001).round(4).tolist()\n[0.0, 0.019, -0.01]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "signal": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "asset_returns": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "cost": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.0
+    },
+    "lag": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 1
+    }
+   },
+   "required": [
+    "signal",
+    "asset_returns"
+   ]
+  }
+ },
+ {
+  "name": "survivorship_bias",
+  "title": "X. Research Methodology: survivorship_bias",
+  "description": "[Research Methodology] Average return of survivors minus the average of everything that was ever listed.\n\n``returns`` holds one return per asset, ``survived`` a boolean flag per asset.\nA positive number is the fake edge you get by testing only today's survivors.\n\n>>> survivorship_bias([0.10, 0.06, -0.50, -0.30], [True, True, False, False])\n0.24",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "returns": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "survived": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "returns",
+    "survived"
+   ]
+  }
+ },
+ {
+  "name": "taylor_approx",
+  "title": "II. Mathematical Methods: taylor_approx",
+  "description": "[Mathematical Methods] Second-order Taylor: f(x+h) ~ f(x) + f'(x) h + 0.5 f''(x) h^2.\n\nArgs: f0 = f(x), f1 = f'(x), f2 = f''(x), h = step (floats or arrays).\nReturns: the approximation of f(x+h).\n\n>>> round(taylor_approx(10.0, 0.05, -0.0025, 1.0), 4)\n10.0488",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "f0": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "f1": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "f2": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "h": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "f0",
+    "f1",
+    "f2",
+    "h"
+   ]
+  }
+ },
+ {
+  "name": "tests_for_false_win_prob",
+  "title": "X. Research Methodology: tests_for_false_win_prob",
+  "description": "[Research Methodology] Number of tests at which P(>=1 false win) reaches target_prob.\n\n>>> round(tests_for_false_win_prob(0.5, 0.05), 1)\n13.5",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "target_prob": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "alpha": {
+     "type": "number",
+     "description": "See the formula in the tool description.",
+     "default": 0.05
+    }
+   },
+   "required": [
+    "target_prob"
+   ]
+  }
+ },
+ {
+  "name": "theta",
+  "title": "V. Asset Pricing: theta",
+  "description": "[Asset Pricing] Theta, dV/dt per year (negative for long options; divide by 365 for per day).\n\n>>> round(float(theta(100, 100, 0.05, 0.2, 1)), 2)\n-6.41",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "K": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "r": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "T": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "kind": {
+     "type": "string",
+     "description": "See the formula in the tool description.",
+     "default": "call"
+    },
+    "q": {
+     "description": "A number, or a list of numbers for many values at once.",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "S",
+    "K",
+    "r",
+    "sigma",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "total_expectation",
+  "title": "I. Foundations: total_expectation",
+  "description": "[Foundations] E[X] = sum over scenarios of P(Y = y) * E[X | Y = y].\n\n>>> total_expectation([0.7, 0.3], [10.0, -20.0])\n1.0",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "scenario_probs": {
+     "type": "array",
+     "description": "List of numbers (nested lists for a matrix)."
+    },
+    "conditional_means": {
+     "type": "array",
+     "description": "List of numbers (nested lists for a matrix)."
+    }
+   },
+   "required": [
+    "scenario_probs",
+    "conditional_means"
+   ]
+  }
+ },
+ {
+  "name": "twap",
+  "title": "VIII. Market Dynamics: twap",
+  "description": "[Market Dynamics] Time-weighted average price: equal slices over time, so the plain mean.\n\n>>> twap([100, 101])\n100.5",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "prices": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "prices"
+   ]
+  }
+ },
+ {
+  "name": "two_asset_volatility",
+  "title": "VI. Portfolio Science: two_asset_volatility",
+  "description": "[Portfolio Science] Volatility of a two-asset portfolio with weights w1 and 1 - w1.\n\n>>> round(two_asset_volatility(0.5, 0.2, 0.2, 0.5), 3)\n0.173",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "w1": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "vol1": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "vol2": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "rho": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "w1",
+    "vol1",
+    "vol2",
+    "rho"
+   ]
+  }
+ },
+ {
+  "name": "variance",
+  "title": "I. Foundations: variance",
+  "description": "[Foundations] Var(X) = E[X^2] - (E[X])^2 for a discrete distribution.\n\nArgs:\n    values: outcomes.\n    probs: probabilities summing to 1 (default: equal weights).\nReturns:\n    Population variance.\n\n>>> round(variance([1, 2, 3, 4, 5, 6]), 4)\n2.9167",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "values": {
+     "type": "array",
+     "description": "outcomes."
+    },
+    "probs": {
+     "anyOf": [
+      {
+       "type": "array",
+       "description": "List of numbers (nested lists for a matrix)."
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "probabilities summing to 1 (default: equal weights).",
+     "default": null
+    }
+   },
+   "required": [
+    "values"
+   ]
+  }
+ },
+ {
+  "name": "variance_of_sum",
+  "title": "I. Foundations: variance_of_sum",
+  "description": "[Foundations] Var(X + Y) = Var X + Var Y + 2 Cov(X, Y).\n\nRaises ValueError if a variance is negative or |cov| exceeds sqrt(Var X Var Y).\n\n>>> round(variance_of_sum(0.04, 0.04, 0.02), 4)\n0.12",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "var_x": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "var_y": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    },
+    "cov_xy": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "var_x",
+    "var_y",
+    "cov_xy"
+   ]
+  }
+ },
+ {
+  "name": "vega",
+  "title": "V. Asset Pricing: vega",
+  "description": "[Asset Pricing] Vega, dV/dsigma = S pdf(d1) sqrt(T), per 1.00 of vol (divide by 100 for 1 vol point).\n\n>>> round(float(vega(100, 100, 0.05, 0.2, 1)), 2)\n37.52",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "S": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "K": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "r": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "T": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "q": {
+     "description": "A number, or a list of numbers for many values at once.",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "S",
+    "K",
+    "r",
+    "sigma",
+    "T"
+   ]
+  }
+ },
+ {
+  "name": "volatility_drag",
+  "title": "IV. Stochastic Systems: volatility_drag",
+  "description": "[Stochastic Systems] Volatility drag: sigma^2 / 2 per year, the gap between the average\nreturn mu and the compounded (log) growth.\n\n>>> round(volatility_drag(0.20), 4)\n0.02",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sigma": {
+     "type": "number",
+     "description": "See the formula in the tool description."
+    }
+   },
+   "required": [
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "volatility_drag_growth",
+  "title": "VI. Portfolio Science: volatility_drag_growth",
+  "description": "[Portfolio Science] Geometric growth ~ arithmetic mean - sigma^2/2.\n\n>>> round(volatility_drag_growth(0.10, 0.20), 4)\n0.08",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "mean": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "sigma": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "mean",
+    "sigma"
+   ]
+  }
+ },
+ {
+  "name": "vwap",
+  "title": "VIII. Market Dynamics: vwap",
+  "description": "[Market Dynamics] Volume-weighted average price: sum(p*q) / sum(q).\n\n>>> vwap([100, 101], [10, 30])\n100.75",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "prices": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "quantities": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "prices",
+    "quantities"
+   ]
+  }
+ },
+ {
+  "name": "walk_forward_splits",
+  "title": "X. Research Methodology: walk_forward_splits",
+  "description": "[Research Methodology] Yield (train_idx, test_idx) pairs that roll forward through time.\n\nTrain is always strictly before test. ``purge`` removes the last ``purge``\nsamples of the train block, so labels that look ahead into the test block\ndo not leak. ``expanding=True`` keeps the train start fixed at 0.\n\n>>> [(tr.tolist(), te.tolist()) for tr, te in walk_forward_splits(6, 3, 1)]\n[([0, 1, 2], [3]), ([1, 2, 3], [4]), ([2, 3, 4], [5])]",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "train_size": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "test_size": {
+     "type": "integer",
+     "description": "See the formula in the tool description."
+    },
+    "purge": {
+     "type": "integer",
+     "description": "See the formula in the tool description.",
+     "default": 0
+    },
+    "expanding": {
+     "type": "boolean",
+     "description": "See the formula in the tool description.",
+     "default": false
+    }
+   },
+   "required": [
+    "n",
+    "train_size",
+    "test_size"
+   ]
+  }
+ },
+ {
+  "name": "weighted_mid",
+  "title": "VIII. Market Dynamics: weighted_mid",
+  "description": "[Market Dynamics] Size-weighted mid (P_bid*Q_ask + P_ask*Q_bid) / (Q_bid + Q_ask).\n\nA thin ask pulls fair value toward the ask, a thin bid toward the bid.\n\n>>> round(float(weighted_mid(99.98, 100.02, 10, 30)), 6)\n99.99",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "bid": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "ask": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "bid_size": {
+     "description": "A number, or a list of numbers for many values at once."
+    },
+    "ask_size": {
+     "description": "A number, or a list of numbers for many values at once."
+    }
+   },
+   "required": [
+    "bid",
+    "ask",
+    "bid_size",
+    "ask_size"
+   ]
+  }
+ }
+]

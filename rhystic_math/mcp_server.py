@@ -44,7 +44,9 @@ def _schema_for(annotation: Any) -> dict:
         schema = {"type": "string"}
     elif core in ("bool",):
         schema = {"type": "boolean"}
-    elif core.startswith("Sequence") or core == "ArrayLike":
+    elif core == "ArrayLike":
+        schema = {"anyOf": [{"type": "number"}, {"type": "array"}], "description": "A number, or a list of numbers."}
+    elif core.startswith("Sequence"):
         schema = {"type": "array", "description": "List of numbers (nested lists for a matrix)."}
     else:
         # Unannotated: a number, a list of numbers or a matrix. Leave the type open.
@@ -154,8 +156,10 @@ def call_tool(tools: dict, name: str, arguments: dict | None) -> dict:
     entry = tools.get(name)
     if entry is None:
         return {"content": [{"type": "text", "text": f"Unknown tool: {name}"}], "isError": True}
-    args = dict(arguments or {})
+    from .ai.core import validate
+
     try:
+        args = dict(validate(entry, arguments))
         if entry["varargs"]:
             values = args.pop(entry["varargs"], [])
             result = entry["fn"](*values, **args)
@@ -208,10 +212,12 @@ def handle(tools: dict, msg: dict) -> dict | None:
     return {"jsonrpc": "2.0", "id": mid, "result": result}
 
 
-def serve(stdin=None, stdout=None) -> None:
+def serve(stdin=None, stdout=None, discovery: bool = False) -> None:
     stdin = stdin or sys.stdin
     stdout = stdout or sys.stdout
     tools = build_tools()
+    if discovery:
+        tools = _discovery_tools()
     for line in stdin:
         line = line.strip()
         if not line:
@@ -231,8 +237,23 @@ def serve(stdin=None, stdout=None) -> None:
             stdout.flush()
 
 
+def _discovery_tools() -> dict[str, dict]:
+    """Four search-and-call tools for clients that cannot hold all function definitions."""
+    from .ai import core
+
+    def bind(name):
+        def run(**arguments):
+            out = core.dispatch(name, arguments)
+            if not out["ok"]:
+                raise ValueError(out["error"])
+            return out["result"]
+        return run
+
+    return {t["name"]: {"fn": bind(t["name"]), "varargs": None, "tool": t} for t in core.DISCOVERY_TOOLS}
+
+
 def main() -> None:
-    serve()
+    serve(discovery="--discovery" in sys.argv[1:])
 
 
 if __name__ == "__main__":
