@@ -12,6 +12,8 @@
 
 - Four draft studies on synthetic data in `research/studies/`.
 
+- `rhystic-research`: bounded research sessions with checkpoints ([guide](docs/ai-integration/research-sessions.md)).
+
 ### Fixed
 - Defects in inherited functions, listed per function in the audit registry. Several now raise `ValueError` where they returned a wrong or meaningless number.
 - MCP parameter descriptions were lost on Python 3.13.

@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .core import DISCOVERY_TOOLS, dispatch, openai_tools, tools
-from .guard import Guard
+from .guard import Guard, numbers_in
 
 DEFAULT_URLS = {"ollama": "http://127.0.0.1:11434", "openai": "http://127.0.0.1:1234/v1"}
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
@@ -83,6 +83,10 @@ class Agent:
     on_call: object = None        # callable(tool, arguments, output), for display
     messages: list = field(default_factory=list)
     allow_inferred: bool = False  # run calls with values not found in the request
+    allowed: set | None = None    # function names that may be called; None means all
+    deadline: float | None = None  # time.monotonic() after which no new model turn starts
+    context: str = ""             # trusted text from the person, shown to the model and used by the guard
+    turns: int = 0                # model turns used so far
     audit: list = field(default_factory=list)      # one record per call_function in the last question
     _guard: Guard = field(default_factory=lambda: Guard(""), repr=False)
 
@@ -158,7 +162,10 @@ class Agent:
             entry = tools().get(function)
             props = entry["tool"]["inputSchema"]["properties"] if entry else {}
             violations, warnings = self._guard.review(inner, {k: v["default"] for k, v in props.items() if "default" in v})
-        if violations:
+        if self.allowed is not None and function not in self.allowed:
+            output = {"ok": False, "error_kind": "not_permitted",
+                      "error": f"'{function}' is not permitted in this session. Permitted: {sorted(self.allowed)}"}
+        elif violations:
             output = {"ok": False, "error_kind": "rejected_by_guard", "violations": violations,
                       "error": "Not run: some arguments are not the user's values. Do not adjust or invent values. "
                                "Ask the user for the missing or invalid ones."}
@@ -194,14 +201,24 @@ class Agent:
         """Answer one question with at most `max_steps` model turns."""
         if not self.messages:
             self.prepare()
-            self.messages = [{"role": "system", "content": self._system()}]
+            extra = f"\n{self.context}" if self.context else ""
+            if self.allowed is not None:
+                extra += f"\nOnly these functions may be called: {', '.join(sorted(self.allowed))}."
+            self.messages = [{"role": "system", "content": self._system() + extra}]
         checkpoint = len(self.messages)
-        self._guard = Guard(question, self._guard.current | self._guard.history, self.allow_inferred)
+        earlier = self._guard.current | self._guard.history | numbers_in(self.context)
+        self._guard = Guard(question, earlier, self.allow_inferred)
         self.audit = []
         self.messages.append({"role": "user", "content": question})
         self._log("question", text=question, mode=self.mode)
         try:
             for _ in range(self.max_steps):
+                if self.deadline is not None:
+                    left = self.deadline - time.monotonic()
+                    if left <= 0:
+                        return self._finish(question, "Stopped at the session time limit without a final answer.")
+                    self.timeout = min(self.timeout, max(left, 1.0))
+                self.turns += 1
                 reply = self._chat()
                 self.messages.append(reply)
                 content = reply.get("content") or ""

@@ -31,3 +31,6 @@ A new function added to a division module with a docstring appears in every inte
 
 ## Safety checks
 [What is checked between a model and the mathematics](safety.md).
+
+## Research sessions
+[Bounded, reviewable sessions with a local model](research-sessions.md) (experimental).

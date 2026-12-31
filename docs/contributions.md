@@ -18,6 +18,7 @@ No new mathematical functions.
 | C007 | 2026-12-31 | Established methods added in `rhystic_math/native/` | Produced by Claude | Reference and boundary tests (AI-run) |
 | C008 | 2026-12-31 | Deterministic checks and audit records at the model boundary | Produced by Claude; requirement from the maintainer | Tests and live local-model runs (AI-run) |
 | C009 | 2026-12-31 | Draft studies 001-004 | Produced by Claude; questions from the maintainer's order | Fixed seeds; findings written from the run output (AI-run) |
+| C010 | 2026-12-31 | Bounded research runner and launcher | Produced by Claude; requirement from the maintainer | Tests and one short live session (AI-run) |
 
 ## The maintainer's mathematical investigations
 None recorded yet. An entry here needs work the maintainer did and can explain, using the [template](templates/contribution-record.md).

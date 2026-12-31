@@ -22,6 +22,7 @@ research = ["matplotlib>=3.7"]
 [project.scripts]
 rhystic-mcp = "rhystic_math.mcp_server:main"
 rhystic-check = "rhystic_math.check:main"
+rhystic-research = "rhystic_math.ai.research:main"
 rhystic-ai = "rhystic_math.ai.cli:main"
 qtmath-mcp = "rhystic_math.mcp_server:main"
 qtmath-check = "rhystic_math.check:main"
