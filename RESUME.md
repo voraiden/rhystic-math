@@ -31,3 +31,6 @@ publication check. Later commits only update this file.
 
 ## Blockers
 - GitHub still lists the repository as a fork.
+
+## Platform branch checkpoint
+M009 and M009.1 added optional host approvals, adapter metadata, session controls, evaluation and setup guidance. Windows Python 3.12 passed 475 tests. See PLATFORM.md.

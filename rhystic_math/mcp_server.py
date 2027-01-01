@@ -17,7 +17,6 @@ import json
 import math
 import re
 import sys
-import traceback
 from typing import Any, Callable
 
 import numpy as np
@@ -127,7 +126,7 @@ def build_tools() -> dict[str, dict]:
                     "name": name,
                     "title": f"{division.NUMERAL}. {division.TITLE}: {name}",
                     "description": f"[{division.TITLE}] {doc}".strip(),
-                    "inputSchema": {"type": "object", "properties": props, "required": required},
+                    "inputSchema": {"type": "object", "properties": props, "required": required, "additionalProperties": False},
                 },
             }
     return tools
@@ -172,9 +171,38 @@ def _error(text: str, kind: str) -> dict:
 
 
 def call_tool(tools: dict, name: str, arguments: dict | None) -> dict:
+    import time
+    import warnings
+    from . import __version__
+    from .ai.registry import record
+
+    start = time.perf_counter()
+    with warnings.catch_warnings(record=True) as messages:
+        warnings.simplefilter("always", RuntimeWarning)
+        out = _invoke(tools, name, arguments)
+    if name in tools and not tools[name].get("discovery"):
+        row = record(name)
+        out.setdefault("_meta", {}).update(
+            elapsed_ms=(time.perf_counter() - start) * 1000,
+            warnings=[str(w.message) for w in messages],
+            provenance=row["provenance"], verification=row["verification"],
+            replay={"version": __version__, "name": name, "arguments": arguments})
+    return out
+
+
+def _invoke(tools: dict, name: str, arguments: dict | None) -> dict:
     entry = tools.get(name)
     if entry is None:
         return _error(f"Unknown tool: {name}", "invalid_input")
+    if entry.get("discovery"):
+        from .ai.core import dispatch
+        response = dispatch(name, arguments, entry["policy"])
+        if not response["ok"]:
+            return _error(response["error"], response.get("error_kind", "invalid_input"))
+        value = response["result"]
+        return {"isError": False, "content": [{"type": "text", "text": json.dumps(value)}],
+                "structuredContent": value if isinstance(value, dict) else {"result": value},
+                "_meta": {k: v for k, v in response.items() if k not in ("result", "ok")}}
     from .ai.core import validate
 
     try:
@@ -196,6 +224,9 @@ def call_tool(tools: dict, name: str, arguments: dict | None) -> dict:
     except Exception as exc:  # anything else is a defect in the library, not in the inputs
         return _error(f"{type(exc).__name__}: {exc}", "software_error")
     payload = to_jsonable(result)
+    if re.search(r'"(?:nan|inf|-inf)"', json.dumps(payload)):
+        import warnings
+        warnings.warn("Non-finite result serialized as text", RuntimeWarning)
     text = json.dumps(payload) if not isinstance(payload, str) else payload
     out: dict = {"content": [{"type": "text", "text": text}], "isError": False}
     out["structuredContent"] = payload if isinstance(payload, dict) else {"result": payload}
@@ -240,12 +271,12 @@ def handle(tools: dict, msg: dict) -> dict | None:
     return {"jsonrpc": "2.0", "id": mid, "result": result}
 
 
-def serve(stdin=None, stdout=None, discovery: bool = False) -> None:
+def serve(stdin=None, stdout=None, discovery: bool = False, policy=None) -> None:
     stdin = stdin or sys.stdin
     stdout = stdout or sys.stdout
     tools = build_tools()
-    if discovery:
-        tools = _discovery_tools()
+    if discovery or policy:
+        tools = _discovery_tools(policy)
     for line in stdin:
         line = line.strip()
         if not line:
@@ -259,29 +290,26 @@ def serve(stdin=None, stdout=None, discovery: bool = False) -> None:
                 reply = handle(tools, msg)
             except Exception:
                 reply = {"jsonrpc": "2.0", "id": msg.get("id"),
-                         "error": {"code": -32603, "message": traceback.format_exc(limit=2)}}
+                         "error": {"code": -32603, "message": "Internal error"}}
         if reply is not None:
             stdout.write(json.dumps(reply) + "\n")
             stdout.flush()
 
 
-def _discovery_tools() -> dict[str, dict]:
-    """Four search-and-call tools for clients that cannot hold all function definitions."""
-    from .ai import core
-
-    def bind(name):
-        def run(**arguments):
-            out = core.dispatch(name, arguments)
-            if not out["ok"]:
-                raise ValueError(out["error"])
-            return out["result"]
-        return run
-
-    return {t["name"]: {"fn": bind(t["name"]), "varargs": None, "tool": t} for t in core.DISCOVERY_TOOLS}
+def _discovery_tools(policy=None):
+    from .ai.core import DISCOVERY_TOOLS
+    return {t["name"]: {"discovery": True, "policy": policy, "tool": t} for t in DISCOVERY_TOOLS}
 
 
 def main() -> None:
-    serve(discovery="--discovery" in sys.argv[1:])
+    import argparse
+    from .ai.review import Review
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--discovery", action="store_true")
+    parser.add_argument("--approval", type=Review.load)
+    args = parser.parse_args()
+    serve(discovery=args.discovery, policy=args.approval)
 
 
 if __name__ == "__main__":

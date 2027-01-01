@@ -67,7 +67,16 @@ def main(argv=None) -> int:
     ap.add_argument("--allow-inferred", action="store_true",
                     help="let calls run with values that are not in your question (they are still flagged)")
     ap.add_argument("--review", action="store_true", help="print the audit records of past questions")
+    from .review import Review, invoke
+    ap.add_argument("--approval", type=Review.load, help="host-confirmed JSON file")
+    ap.add_argument("--invoke", type=Path, help="JSON proposal file, requires --approval")
     a = ap.parse_args(argv)
+    if a.invoke:
+        if not a.approval:
+            ap.error("--invoke needs --approval")
+        out = invoke(json.loads(a.invoke.read_text(encoding="utf-8-sig")), a.approval)
+        print(json.dumps(out))
+        return 0 if out["ok"] else 1
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="replace")   # legacy consoles cannot encode every symbol
@@ -80,7 +89,7 @@ def main(argv=None) -> int:
     if a.serve:
         from .rest import make_server
 
-        server = make_server(port=a.port)
+        server = make_server(port=a.port, policy=a.approval)
         print(f"Rhystic Math REST API on http://127.0.0.1:{server.server_port}/openapi.json  (Ctrl+C to stop)")
         try:
             server.serve_forever()
@@ -96,7 +105,7 @@ def main(argv=None) -> int:
 
     agent = Agent(a.model, a.provider, a.url, a.mode, max(1, min(a.max_steps, 30)), a.timeout, a.num_ctx,
                   a.max_tokens, a.think, None if a.no_log else Path(a.log_dir), _show,
-                  allow_inferred=a.allow_inferred)
+                  allow_inferred=a.allow_inferred, policy=a.approval)
     try:
         if a.prompt:
             print(agent.ask(a.prompt))

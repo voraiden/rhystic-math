@@ -17,7 +17,8 @@
    },
    "required": [
     "x"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -38,7 +39,8 @@
    },
    "required": [
     "y"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -59,7 +61,8 @@
    },
    "required": [
     "y"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -91,7 +94,8 @@
     "beta_i",
     "rf",
     "market_return"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -111,7 +115,8 @@
    "required": [
     "returns",
     "dollar_volume"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -133,7 +138,8 @@
    },
    "required": [
     "sr_period"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -154,7 +160,8 @@
    },
    "required": [
     "sigma_daily"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -190,7 +197,8 @@
     "sigma",
     "time_left",
     "k"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -211,7 +219,8 @@
    },
    "required": [
     "x"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -238,7 +247,8 @@
     "prior",
     "p_pos_given_a",
     "p_pos_given_not_a"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -265,7 +275,8 @@
     "p_b_given_a",
     "p_a",
     "p_b"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -281,7 +292,8 @@
    },
    "required": [
     "p_values"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -317,7 +329,8 @@
    "required": [
     "asset_returns",
     "market_returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -354,7 +367,8 @@
    "required": [
     "successes",
     "trials"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -406,7 +420,8 @@
     "r",
     "sigma",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -442,7 +457,8 @@
     "r",
     "sigma",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -478,7 +494,8 @@
     "r",
     "sigma",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -500,7 +517,8 @@
    "required": [
     "alpha",
     "n_tests"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -520,7 +538,8 @@
    "required": [
     "bid_size",
     "ask_size"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -544,7 +563,8 @@
     "sigma_implied",
     "S",
     "dt"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -564,7 +584,8 @@
    "required": [
     "probabilities",
     "outcomes"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -603,7 +624,8 @@
    },
    "required": [
     "n_steps"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -639,7 +661,8 @@
     "K",
     "r",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -666,7 +689,8 @@
     "beta_i",
     "rf",
     "market_return"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -715,7 +739,8 @@
    },
    "required": [
     "returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -731,7 +756,8 @@
    },
    "required": [
     "hits"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -751,7 +777,8 @@
    "required": [
     "y_true",
     "y_pred"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -776,7 +803,8 @@
    "required": [
     "log_a",
     "log_b"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -792,7 +820,8 @@
    },
    "required": [
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -813,7 +842,8 @@
    },
    "required": [
     "joint"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -829,7 +859,8 @@
    },
    "required": [
     "sample"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -865,7 +896,8 @@
    "required": [
     "x",
     "y"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -882,7 +914,8 @@
    },
    "required": [
     "n"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -902,7 +935,8 @@
    "required": [
     "vols",
     "corr"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -923,7 +957,8 @@
    },
    "required": [
     "returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -959,7 +994,8 @@
     "r",
     "sigma",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -980,7 +1016,8 @@
    },
    "required": [
     "sigma_annual"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1022,7 +1059,8 @@
     "n_trials",
     "sr_std",
     "n_obs"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1063,7 +1101,8 @@
     "r",
     "sigma",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1110,7 +1149,8 @@
     "r",
     "sigma",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1130,7 +1170,8 @@
    "required": [
     "weights",
     "cov"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1157,7 +1198,8 @@
    },
    "required": [
     "bankroll"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1173,7 +1215,8 @@
    },
    "required": [
     "weights"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1189,7 +1232,8 @@
    },
    "required": [
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1217,7 +1261,8 @@
     "c",
     "A",
     "b"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1233,7 +1278,8 @@
    },
    "required": [
     "P"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1255,7 +1301,8 @@
    },
    "required": [
     "n_tests"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1272,7 +1319,8 @@
    },
    "required": [
     "n"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1294,7 +1342,8 @@
    "required": [
     "n_trials",
     "sr_std"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1316,7 +1365,8 @@
    "required": [
     "weights",
     "expected_pnls"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1333,7 +1383,8 @@
    },
    "required": [
     "means"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1350,7 +1401,8 @@
    },
    "required": [
     "p"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1377,7 +1429,8 @@
     "tp",
     "fp",
     "fn"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1424,7 +1477,8 @@
     "mkt",
     "smb",
     "hml"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1455,7 +1509,8 @@
    },
    "required": [
     "returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1482,7 +1537,8 @@
     "start",
     "target",
     "p"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1504,7 +1560,8 @@
    "required": [
     "start",
     "target"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1540,7 +1597,8 @@
     "r",
     "sigma",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1572,7 +1630,8 @@
     "realized_vol",
     "implied_vol_",
     "dt"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1609,7 +1668,8 @@
     "beta",
     "var_now",
     "horizon"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1636,7 +1696,8 @@
     "omega",
     "alpha",
     "beta"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1656,7 +1717,8 @@
    "required": [
     "params",
     "returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1693,7 +1755,8 @@
     "beta",
     "eps_prev",
     "var_prev"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1736,7 +1799,8 @@
     "omega",
     "alpha",
     "beta"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1769,7 +1833,8 @@
     "high",
     "low",
     "close"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1796,7 +1861,8 @@
     "s0",
     "mu",
     "t"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1818,7 +1884,8 @@
    "required": [
     "mu",
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1869,7 +1936,8 @@
     "sigma",
     "t",
     "w_t"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1891,7 +1959,8 @@
    "required": [
     "lr",
     "curvature"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1913,7 +1982,8 @@
    "required": [
     "k",
     "p"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1930,7 +2000,8 @@
    },
    "required": [
     "lam"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1946,7 +2017,8 @@
    },
    "required": [
     "s"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1966,7 +2038,8 @@
    "required": [
     "bid",
     "ask"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -1986,7 +2059,8 @@
    "required": [
     "log_a",
     "log_b"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2007,7 +2081,8 @@
    },
    "required": [
     "returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2028,7 +2103,8 @@
    },
    "required": [
     "returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2060,7 +2136,8 @@
     "P",
     "means",
     "stds"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2076,7 +2153,8 @@
    },
    "required": [
     "p_values"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2130,7 +2208,8 @@
     "decision_price",
     "fill_prices",
     "fill_quantities"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2182,7 +2261,8 @@
     "K",
     "r",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2203,7 +2283,8 @@
    },
    "required": [
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2239,7 +2320,8 @@
    "required": [
     "f_x",
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2311,7 +2393,8 @@
     "f_xx",
     "mu",
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2333,7 +2416,8 @@
    "required": [
     "mu",
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2358,7 +2442,8 @@
    "required": [
     "p",
     "q"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2380,7 +2465,8 @@
    },
    "required": [
     "p"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2407,7 +2493,8 @@
     "mu",
     "rf",
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2432,7 +2519,8 @@
    "required": [
     "p",
     "q"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2459,7 +2547,8 @@
    "required": [
     "exceptions",
     "n_obs"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2480,7 +2569,8 @@
    },
    "required": [
     "signal"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2497,7 +2587,8 @@
    },
    "required": [
     "total"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2513,7 +2604,8 @@
    },
    "required": [
     "returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2529,7 +2621,8 @@
    },
    "required": [
     "returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2550,7 +2643,8 @@
    },
    "required": [
     "x"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2566,7 +2660,8 @@
    },
    "required": [
     "prices"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2583,7 +2678,8 @@
    },
    "required": [
     "n_obs"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2607,7 +2703,8 @@
    },
    "required": [
     "equity"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2624,7 +2721,8 @@
    },
    "required": [
     "curvature"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2640,7 +2738,8 @@
    },
    "required": [
     "s"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2666,7 +2765,8 @@
    "required": [
     "mu",
     "cov"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2692,7 +2792,8 @@
    "required": [
     "mu",
     "cov"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2712,7 +2813,8 @@
    "required": [
     "bid",
     "ask"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2749,7 +2851,8 @@
    "required": [
     "sr",
     "sr_benchmark"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2765,7 +2868,8 @@
    },
    "required": [
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2822,7 +2926,8 @@
     "r",
     "sigma",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2843,7 +2948,8 @@
    },
    "required": [
     "joint"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2873,7 +2979,8 @@
     "X",
     "y",
     "lags"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2890,7 +2997,8 @@
    },
    "required": [
     "k"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2931,7 +3039,8 @@
    "required": [
     "X",
     "y"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -2967,7 +3076,8 @@
    "required": [
     "x",
     "y"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3003,7 +3113,8 @@
    "required": [
     "excess_returns",
     "factors"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3039,7 +3150,8 @@
    "required": [
     "x",
     "y"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3067,7 +3179,8 @@
     "sigma",
     "time_left",
     "k"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3103,7 +3216,8 @@
     "gamma",
     "theta",
     "d_s"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3130,7 +3244,8 @@
    "required": [
     "sigma",
     "value"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3157,7 +3272,8 @@
    "required": [
     "sigma",
     "value"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3197,7 +3313,8 @@
     "K",
     "r",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3222,7 +3339,8 @@
    "required": [
     "high",
     "low"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3243,7 +3361,8 @@
    },
    "required": [
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3259,7 +3378,8 @@
    },
    "required": [
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3281,7 +3401,8 @@
    },
    "required": [
     "sharpe"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3303,7 +3424,8 @@
    "required": [
     "k",
     "lam"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3324,7 +3446,8 @@
    "required": [
     "k",
     "lam"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3349,7 +3472,8 @@
    "required": [
     "expected",
     "actual"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3369,7 +3493,8 @@
    "required": [
     "weights",
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3389,7 +3514,8 @@
    "required": [
     "weights",
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3411,7 +3537,8 @@
    "required": [
     "tp",
     "fp"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3440,7 +3567,8 @@
    },
    "required": [
     "n_tests"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3477,7 +3605,8 @@
     "sr",
     "sr_benchmark",
     "n_obs"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3509,7 +3638,8 @@
    },
    "required": [
     "n"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3545,7 +3675,8 @@
     "K",
     "r",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3569,7 +3700,8 @@
    },
    "required": [
     "path"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3605,7 +3737,8 @@
    "required": [
     "y",
     "y_pred"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3634,7 +3767,8 @@
    },
    "required": [
     "t"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3663,7 +3797,8 @@
    },
    "required": [
     "t"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3684,7 +3819,8 @@
    },
    "required": [
     "returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3706,7 +3842,8 @@
    "required": [
     "tp",
     "fn"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3728,7 +3865,8 @@
    "required": [
     "sigma",
     "target_se"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3760,7 +3898,8 @@
     "gamma",
     "sigma",
     "time_left"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3801,7 +3940,8 @@
     "r",
     "sigma",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3821,7 +3961,8 @@
    "required": [
     "weights",
     "cov"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3847,7 +3988,8 @@
    },
    "required": [
     "cov"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3880,7 +4022,8 @@
     "high",
     "low",
     "close"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3896,7 +4039,8 @@
    },
    "required": [
     "prices"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3916,7 +4060,8 @@
    },
    "required": [
     "returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3940,7 +4085,8 @@
    },
    "required": [
     "x"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3956,7 +4102,8 @@
    },
    "required": [
     "sample"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -3977,7 +4124,8 @@
    },
    "required": [
     "probs"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4004,7 +4152,8 @@
    "required": [
     "sharpe",
     "periods"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4033,7 +4182,8 @@
    },
    "required": [
     "returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4069,7 +4219,8 @@
    "required": [
     "sharpe",
     "periods"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4105,7 +4256,8 @@
    },
    "required": [
     "returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4130,7 +4282,8 @@
     "sample",
     "target",
     "delta"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4146,7 +4299,8 @@
    },
    "required": [
     "prices"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4185,7 +4339,8 @@
    },
    "required": [
     "n_steps"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4229,7 +4384,8 @@
    "required": [
     "start",
     "target"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4283,7 +4439,8 @@
     "sigma",
     "t",
     "n_steps"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4322,7 +4479,8 @@
    },
    "required": [
     "n_steps"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4354,7 +4512,8 @@
    "required": [
     "price_a",
     "price_b"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4374,7 +4533,8 @@
    "required": [
     "bid",
     "ask"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4403,7 +4563,8 @@
     "sigma",
     "order_size",
     "daily_volume"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4425,7 +4586,8 @@
    "required": [
     "n",
     "base"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4461,7 +4623,8 @@
    "required": [
     "sigma",
     "n"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4488,7 +4651,8 @@
    "required": [
     "n",
     "mean_block"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4504,7 +4668,8 @@
    },
    "required": [
     "P"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4534,7 +4699,8 @@
    "required": [
     "signal",
     "asset_returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4554,7 +4720,8 @@
    "required": [
     "returns",
     "survived"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4582,7 +4749,8 @@
     "f1",
     "f2",
     "h"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4604,7 +4772,8 @@
    },
    "required": [
     "target_prob"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4645,7 +4814,8 @@
     "r",
     "sigma",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4667,7 +4837,8 @@
    "required": [
     "scenario_probs",
     "conditional_means"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4683,7 +4854,8 @@
    },
    "required": [
     "prices"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4715,7 +4887,8 @@
     "vol1",
     "vol2",
     "rho"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4745,7 +4918,8 @@
    },
    "required": [
     "values"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4772,7 +4946,8 @@
     "var_x",
     "var_y",
     "cov_xy"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4793,7 +4968,8 @@
    },
    "required": [
     "returns"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4829,7 +5005,8 @@
     "r",
     "sigma",
     "T"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4846,7 +5023,8 @@
    },
    "required": [
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4866,7 +5044,8 @@
    "required": [
     "mean",
     "sigma"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4886,7 +5065,8 @@
    "required": [
     "prices",
     "quantities"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4923,7 +5103,8 @@
     "n",
     "train_size",
     "test_size"
-   ]
+   ],
+   "additionalProperties": false
   }
  },
  {
@@ -4951,7 +5132,8 @@
     "ask",
     "bid_size",
     "ask_size"
-   ]
+   ],
+   "additionalProperties": false
   }
  }
 ]

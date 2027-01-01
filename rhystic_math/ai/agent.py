@@ -86,6 +86,9 @@ class Agent:
     allowed: set | None = None    # function names that may be called; None means all
     deadline: float | None = None  # time.monotonic() after which no new model turn starts
     context: str = ""             # trusted text from the person, shown to the model and used by the guard
+    seed: int = 42
+    cancel: object = None
+    policy: object = None
     turns: int = 0                # model turns used so far
     audit: list = field(default_factory=list)      # one record per call_function in the last question
     _guard: Guard = field(default_factory=lambda: Guard(""), repr=False)
@@ -121,7 +124,7 @@ class Agent:
         if self.mode == "native":
             payload["tools"] = openai_tools(DISCOVERY_TOOLS)
         if self.provider == "ollama":
-            payload["options"] = {"num_ctx": self.num_ctx, "num_predict": self.max_tokens, "temperature": 0}
+            payload["options"] = {"seed": self.seed, "num_ctx": self.num_ctx, "num_predict": self.max_tokens, "temperature": 0}
             payload["think"] = self.think
             reply = _post(f"{self.url}/api/chat", payload, self.timeout).get("message")
         else:
@@ -165,16 +168,18 @@ class Agent:
         if self.allowed is not None and function not in self.allowed:
             output = {"ok": False, "error_kind": "not_permitted",
                       "error": f"'{function}' is not permitted in this session. Permitted: {sorted(self.allowed)}"}
-        elif violations:
+        elif violations and not self.policy:
             output = {"ok": False, "error_kind": "rejected_by_guard", "violations": violations,
                       "error": "Not run: some arguments are not the user's values. Do not adjust or invent values. "
                                "Ask the user for the missing or invalid ones."}
         else:
-            output = dispatch("call_function", arguments)
+            output = dispatch("call_function", arguments, self.policy)
             if output.get("error_kind") == "math_domain" and isinstance(inner, dict):
                 self._guard.note_math_error(inner)
+        warnings.extend(output.get("warnings", []))
         ran = output.get("ok", False)
         self.audit.append({
+            "metadata": {k: output[k] for k in ("elapsed_ms", "verification", "replay") if k in output},
             "function": function, "proposed_arguments": inner if inner is not None else proposed,
             "validated_arguments": inner if ran else None, "rejected_arguments": None if ran else inner,
             "result": output.get("result"), "warnings": warnings, "violations": violations,
@@ -213,6 +218,8 @@ class Agent:
         self._log("question", text=question, mode=self.mode)
         try:
             for _ in range(self.max_steps):
+                if self.cancel and self.cancel():
+                    raise AgentError("cancelled")
                 if self.deadline is not None:
                     left = self.deadline - time.monotonic()
                     if left <= 0:
@@ -220,10 +227,16 @@ class Agent:
                     self.timeout = min(self.timeout, max(left, 1.0))
                 self.turns += 1
                 reply = self._chat()
+                if self.cancel and self.cancel():
+                    raise AgentError("cancelled")
+                if self.deadline and time.monotonic() >= self.deadline:
+                    raise AgentError("session deadline reached")
                 self.messages.append(reply)
                 content = reply.get("content") or ""
                 if self.mode == "native":
                     calls = reply.get("tool_calls") or []
+                    if len(calls) > 8:
+                        raise AgentError("too many calls in one turn")
                     for call in calls:
                         function = call.get("function") or {}
                         result = self._run_tool(str(function.get("name", "")), function.get("arguments", {}))

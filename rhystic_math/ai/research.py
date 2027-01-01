@@ -26,7 +26,8 @@ from .core import tools
 # Hard ceilings: a configuration may ask for less, never more.
 CEILINGS = {"max_steps": 20, "max_turns_per_step": 10, "max_total_turns": 100, "max_seconds": 3600,
             "checkpoint_every": 20}
-DEFAULTS = {"provider": "ollama", "url": "", "max_steps": 8, "max_turns_per_step": 6, "max_total_turns": 30,
+DEFAULTS = {"approvals": None, "seed": 42, "max_tokens": 1024,
+            "provider": "ollama", "url": "", "max_steps": 8, "max_turns_per_step": 6, "max_total_turns": 30,
             "max_seconds": 600, "checkpoint_every": 2}
 REQUIRED = ("objective", "model", "steps", "allowed_functions")
 BANNER = "> **Unverified model output.** Not reviewed by a person. Do not cite or add to the library unchecked."
@@ -45,6 +46,19 @@ def load_config(data: dict) -> dict:
             raise ValueError(f"{key} must be a whole number from 1 to {ceiling}")
     if not isinstance(config["steps"], list) or len(config["steps"]) > config["max_steps"]:
         raise ValueError("steps must be a list no longer than max_steps")
+    if not all(isinstance(q, str) and q.strip() for q in config["steps"]):
+        raise ValueError("each step needs a question")
+    if type(config["seed"]) is not int or not 0 <= config["seed"] < 2**31:
+        raise ValueError("invalid model seed")
+    if type(config["max_tokens"]) is not int or not 1 <= config["max_tokens"] <= 4096:
+        raise ValueError("invalid token budget")
+    if config["approvals"] is not None:
+        approvals = config["approvals"]
+        if not isinstance(approvals, list) or len(approvals) != len(config["steps"]):
+            raise ValueError("provide one approval per question")
+        for question, a in zip(config["steps"], approvals):
+            if not isinstance(a, dict) or a.get("request") != question:
+                raise ValueError("approval request does not match step")
     bad = sorted(set(config["allowed_functions"]) - set(tools()))
     if bad:
         raise ValueError(f"unknown function(s) in allowed_functions: {bad}")
@@ -54,7 +68,9 @@ def load_config(data: dict) -> dict:
 
 
 def _write(path: Path, data) -> None:
-    path.write_text(json.dumps(data, indent=1, default=str) + "\n", encoding="utf-8")
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=1, default=str) + "\n", encoding="utf-8")
+    tmp.replace(path)
 
 
 def _report(folder: Path, config: dict, state: dict) -> None:
@@ -95,19 +111,31 @@ def run(folder: Path) -> str:
         agent = Agent(config["model"], config["provider"], config["url"],
                       max_steps=min(config["max_turns_per_step"], turns_left), log_dir=folder / "logs",
                       allowed=set(config["allowed_functions"]), deadline=deadline)
+        agent.seed = config["seed"]
+        agent.max_tokens = config["max_tokens"]
+        agent.cancel = lambda: (folder / "STOP").exists()
+        if config["approvals"] is not None:
+            from .review import Review
+            agent.policy = Review(config["approvals"][len(state["results"])], folder / "audit.jsonl")
         agent.context = f"Objective: {config['objective']}"
         try:
             answer = agent.ask(question)
         except (AgentError, KeyboardInterrupt) as exc:
             status = "interrupted" if isinstance(exc, KeyboardInterrupt) else "model_error"
+            state["turns"] += agent.turns
             state["error"] = str(exc)
+            if agent.cancel():
+                status = "stopped_by_person"
             break
         state["turns"] += agent.turns
         state["results"].append({"question": question, "answer": answer, "calls": agent.audit})
         since_checkpoint += 1
+        state["seconds"] += time.monotonic() - started
+        started = time.monotonic()
         _write(folder / "state.json", state)
     state.update(status=status, seconds=state["seconds"] + time.monotonic() - started)
     _write(folder / "state.json", state)
+    _write(folder / "results.json", [c for step in state["results"] for c in step["calls"]])
     _report(folder, config, state)
     return status
 

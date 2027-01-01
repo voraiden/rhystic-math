@@ -109,13 +109,13 @@ class Handler(BaseHTTPRequestHandler):
         name = self.path.split("/", 2)[2]
         if name not in tools():
             return self._send(404, {"ok": False, "error": f"unknown function '{name}'"})
-        out = execute(name, arguments)
+        out = (self.policy.run if self.policy else execute)(name, arguments)
         self._send(200 if out["ok"] else 400, out)
 
 
-def make_server(host: str = "127.0.0.1", port: int = 8765, allow_remote: bool = False) -> ThreadingHTTPServer:
+def make_server(host: str = "127.0.0.1", port: int = 8765, allow_remote: bool = False, policy=None) -> ThreadingHTTPServer:
     if host not in LOOPBACK and not allow_remote:
         raise ValueError(f"refusing to listen on {host}; pass --allow-remote to expose the service")
     tools()
-    handler = type("BoundHandler", (Handler,), {"allow_remote": allow_remote})
+    handler = type("BoundHandler", (Handler,), {"allow_remote": allow_remote, "policy": policy})
     return ThreadingHTTPServer((host, port), handler)

@@ -111,8 +111,8 @@ def execute(name: str, arguments: Any) -> dict:
     out = call_tool(tools(), name, arguments)
     text = out["content"][0]["text"]
     if out["isError"]:
-        return {"ok": False, "error": text, "error_kind": out["_meta"]["rhystic/errorKind"]}
-    return {"ok": True, "result": out["structuredContent"].get("result", out["structuredContent"])
+        return {"ok": False, **out["_meta"], "error": text, "error_kind": out["_meta"]["rhystic/errorKind"]}
+    return {"ok": True, **out.get("_meta", {}), "result": out["structuredContent"].get("result", out["structuredContent"])
             if isinstance(out["structuredContent"], dict) else out["structuredContent"]}
 
 
@@ -129,6 +129,12 @@ def list_divisions() -> list[dict]:
 def search_functions(query: str = "", division: str = "", limit: int = 8) -> list[dict]:
     """Rank functions by how many query words occur in the name or description."""
     words = [w for w in str(query).lower().replace("_", " ").split() if len(w) > 1]
+    concepts = {"diversification": "portfolio concentration", "uncertainty": "variance volatility",
+                "drawdown": "drawdown equity", "dispersion": "variance", "hedging": "delta",
+                "likelihood": "probability", "bankruptcy": "ruin", "tail risk": "shortfall var"}
+    for term, expansion in concepts.items():
+        if term in " ".join(words):
+            words.extend(expansion.split())
     wanted = str(division).lower().replace("_", " ").strip()
     scored = []
     for d in DIVISIONS:
@@ -150,10 +156,10 @@ def describe_function(name: str) -> dict:
     if entry is None:
         return {"error": f"unknown function '{name}'", "similar": [r["name"] for r in search_functions(name, limit=5)]}
     from .. import metadata
-    from .registry import status_of
+    from .registry import record, status_of
 
     meta = metadata.get(name)
-    return {"name": name, "description": entry["tool"]["description"], "input_schema": entry["tool"]["inputSchema"],
+    return {**record(name), "name": name, "description": entry["tool"]["description"], "input_schema": entry["tool"]["inputSchema"],
             "output_unit": meta["output_unit"], "domain": meta["domain"], "assumptions": meta["assumptions"],
             "failure_cases": meta["failure_cases"], "verification": status_of(name)}
 
@@ -173,7 +179,7 @@ DISCOVERY_TOOLS = [
 ]
 
 
-def dispatch(tool: str, arguments: Any) -> dict:
+def dispatch(tool: str, arguments: Any, policy=None) -> dict:
     """Execute one discovery tool call from a model, never raising."""
     try:
         if isinstance(arguments, str):
@@ -190,7 +196,7 @@ def dispatch(tool: str, arguments: Any) -> dict:
             inner = arguments.get("arguments", {})
             if isinstance(inner, str):
                 inner = json.loads(inner or "{}")
-            return execute(str(arguments.get("name", "")), inner)
+            return (policy.run if policy else execute)(str(arguments.get("name", "")), inner)
         return {"ok": False, "error": f"unknown tool '{tool}'; use one of {[t['name'] for t in DISCOVERY_TOOLS]}"}
     except (ValueError, TypeError) as exc:
         return {"ok": False, "error": f"{type(exc).__name__}: {exc}", "error_kind": "invalid_input"}

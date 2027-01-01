@@ -29,3 +29,5 @@ None recorded yet. An entry here needs work the maintainer did and can explain, 
 
 ## Open research questions
 [research/open-questions.md](../research/open-questions.md)
+
+- M009 and M009.1 added optional host approvals, adapter metadata, session controls, evaluation and setup guidance. Windows Python 3.12 passed 475 tests. Generated and tested with OpenAI Codex. No human review claimed.
